@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; font-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Small Circles, Shared Maps | HOST · Volume 02 | Session Companion</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#232B22;--leaf:#425E3B;--deep:#2C3F27;--paper:#F7F1E3;--gold:#A5762F;--white:#fffdf7;--mute:#4b5845;--sage:#e6ebdc;--line:#b6b8a2;--display:Georgia,'Times New Roman',serif;font-size:18px;font-family:Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,ol,ul{margin:0}
+body{overflow-wrap:anywhere}
+.wrap{width:min(1140px,92%);margin:auto}
+h1,h2,h3,.serif{font-family:var(--display);line-height:1.12;font-weight:normal;color:var(--deep);text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.6vw,4rem);letter-spacing:-.035em}
+h2{font-size:clamp(1.75rem,3.2vw,2.25rem);letter-spacing:-.02em}
+h3{font-size:1.55rem}
+button,input,textarea,select{font:inherit;color:inherit;min-height:54px;min-width:54px;box-shadow:none;border-radius:8px;border:1.5px solid var(--leaf);padding:10px 16px;background:var(--white);max-width:100%}
+button,select{cursor:pointer;color:var(--deep);font-weight:bold;line-height:1.25}
+button:hover{background:var(--sage)}
+:focus-visible{outline:4px solid #764810;outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+button.primary,button[aria-pressed=true]{color:var(--white);background:var(--deep);border-color:var(--deep)}
+button.primary:hover,button[aria-pressed=true]:hover{background:var(--leaf)}
+button:disabled{cursor:default;background:#edece2;color:#54554c}
+input,textarea{width:100%;background:white}
+textarea{resize:vertical}
+textarea::placeholder{color:var(--mute);opacity:1}
+#mini{position:fixed;bottom:14px;right:4%;z-index:2;background:var(--deep);color:var(--white);box-shadow:0 2px 14px #232b2233;border:2px solid var(--paper)}
+body:has(#mini:not([hidden])){padding-bottom:80px}
+@media(min-width:761px) and (min-height:700px){aside{position:sticky;top:12px}}
+svg{display:block;flex:none;pointer-events:none}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.stack>*+*{margin-top:18px}
+.cap{color:var(--leaf);font-weight:700;letter-spacing:.065em;font-size:1rem}
+.sub{color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+header{background:var(--deep);color:var(--paper);border-bottom:4px solid var(--gold)}
+header .row{padding:15px 0;gap:4px}
+header .serif{color:var(--paper);font-weight:bold;font-size:1.35rem;letter-spacing:-.03em}
+header strong{font-size:1rem}
+footer{border-top:1px solid var(--line);padding:24px 0 36px;margin-top:44px;color:var(--mute)}
+main{padding-top:24px}
+.hero{display:grid;grid-template-columns:1fr 225px;gap:30px;align-items:center;padding:8px 0 28px}
+.hero svg{width:100%}
+.hero .cap{margin-bottom:8px}
+.hero .sub{margin-top:13px;max-width:640px;font-size:1.1rem}
+#alert,.msg{font-weight:bold;color:var(--deep);margin:16px auto}
+#alert{padding:12px;background:#fff6d4;border:2px solid #764810}
+.panel{background:var(--white);border:1px solid var(--line);padding:clamp(16px,2vw,28px);border-radius:14px}
+.access{display:grid;grid-template-columns:minmax(230px,1fr) auto;gap:20px;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}
+.track{border-radius:4px;height:9px;background:#d3d5c3;margin-top:9px;overflow:hidden;max-width:400px}
+.track div{background:var(--leaf);height:100%;width:0}
+#gate{margin-top:16px;border-left:6px solid var(--gold)}
+#gate input{width:136px;letter-spacing:3px}
+#gate label{font-weight:bold}
+#wrong{color:#803316;font-weight:bold;margin-top:10px}
+#filters{margin:26px 0 16px}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;justify-content:flex-start;gap:12px;text-align:left;font-weight:400;line-height:1.45;border-radius:14px;padding:20px;border-color:var(--line);color:var(--ink);width:100%}
+.card.open{border-top:4px solid var(--leaf);padding-top:17.5px}
+.card.lock{background:#f9f7ef}
+.card:hover{border-color:var(--leaf);background:white}
+.card .row{width:100%;gap:8px}
+.card .serif{font-size:1.65rem}
+.card .foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-weight:bold;color:var(--leaf)}
+.num{font-weight:bold;color:var(--leaf)}
+#head{margin:20px 0 22px}
+#head h1{font-size:clamp(2.1rem,4.6vw,3rem);margin:5px 0 10px}
+.sessionGrid{display:grid;grid-template-columns:310px 1fr;gap:22px;align-items:start}
+.timer{background:var(--deep);color:var(--paper);padding:20px;border-radius:14px}
+.timer .cap,.timer h2{color:var(--paper)}
+.timer .cap{letter-spacing:.02em}
+#clock{font:700 clamp(2.75rem,6vw,3.3rem)/1.2 var(--display);font-variant-numeric:tabular-nums;display:block}
+#phase{font-size:1.3rem;font-weight:bold}
+.timer .row{margin:14px 0;gap:10px}
+.timer button{flex:1;border-color:var(--white)}
+.timer button:focus-visible{outline-color:var(--paper)}
+.timer .track{background:#62745b}
+.timer .track div{background:var(--paper)}
+#next{margin-top:4px}
+#jump{display:grid;gap:8px;margin-top:12px}
+#jump button{display:flex;align-items:center;gap:8px;justify-content:space-between;text-align:left}
+#jump button[aria-current=step]{border:2px solid var(--deep);background:var(--sage);box-shadow:inset 6px 0 var(--leaf)}
+#steps{display:grid;gap:18px}
+.step .cap{margin-bottom:8px;letter-spacing:.025em}
+.step .quote{font:normal 1.4rem/1.4 var(--display);margin-top:12px}
+.step h3{font:700 1.05rem/1.4 Arial,sans-serif;margin:24px 0 8px}
+.step ol{margin-top:16px;padding-left:1.7rem}
+.step li{font-size:1.1rem;padding:7px 0 7px 4px}
+.step li::marker{font-weight:bold;color:var(--leaf)}
+.step.active{border-top:5px solid var(--leaf)}
+.choice{background:var(--sage);border-radius:8px;padding:14px;display:flex;gap:14px;align-items:baseline}
+.choice+.choice{margin-top:8px}
+.examples{display:flex;gap:6px;flex-wrap:wrap}
+.examples span{border:1px solid var(--line);padding:4px 10px;border-radius:6px}
+#saveState{font-weight:bold;color:var(--leaf)}
+.sheet .drawing{position:relative;border:2px solid var(--leaf);border-radius:8px;background:radial-gradient(circle,#dadfcf 1px,transparent 1px) 50% 50% / 22px 22px white;overflow:hidden}
+canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+.drawing svg{position:absolute;right:8px;top:6px}
+.placeGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.placeGrid label{display:flex;align-items:center;gap:8px;font-weight:bold}
+.placeGrid span{width:1.25em;flex:none;text-align:center;color:var(--deep)}
+.sheet label[for=walk]{display:block;font-size:1.55rem;font-family:var(--display)}
+.printOnly{display:none}
+dialog{color:var(--ink);background:var(--white);border:2px solid var(--leaf);width:min(490px,92%);border-radius:14px;padding:24px}
+dialog::backdrop{background:#232b22b8}
+@media(max-width:950px){
+#cards{grid-template-columns:1fr 1fr}
+.hero{grid-template-columns:1fr 145px}
+.sessionGrid{grid-template-columns:260px 1fr;gap:14px}
+.placeGrid{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+.hero{display:block;padding:0 0 18px}
+.hero svg{display:none}
+.sessionGrid{display:block}
+#jump{display:none}
+#panes{margin-top:15px}
+.timer{display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;padding:16px}
+.timer .row{margin:6px 0}
+.timer .row,.timer .track,#next{grid-column:1/-1}
+#clock{font-size:2.25rem;grid-row:1/3;grid-column:2}
+#phase{font-size:1.15rem}
+#head{margin:14px 0}
+}
+@media(max-width:620px){
+#cards{grid-template-columns:1fr;gap:12px}
+#filters{margin:18px 0 12px}
+#filters select{width:100%}
+.access{display:block;padding:16px 0}
+#toggleGate{width:100%;margin-top:14px}
+#allSet{margin-top:10px}
+header .serif{font-size:1.13rem}
+header strong{font-size:1rem}
+main{padding-top:18px}
+.hero .sub{font-size:1rem}
+#nav{gap:8px}
+button{padding:10px 12px}
+.card{gap:8px;padding:16px}
+.card .serif{font-size:1.52rem}
+.card .foot{padding-top:10px}
+#gate input{width:120px}
+#gate .row{gap:8px}
+#mode{width:100%}
+#mode button{flex:1}
+}
+@media(max-width:355px){
+.timer{display:block}
+#clock{font-size:2.35rem}
+}
+@media print{
+@page{size:letter portrait;margin:0.55in}
+body,html{background:white!important;font-size:14pt;color:black}
+.wrap,main{width:100%;padding:0;margin:0}
+header,footer,#mini,#alert,#nav,#head,aside,.noPrint,#finish,#steps,.sheet input,.sheet textarea{display:none!important}
+.printOnly{display:block}
+.sessionGrid{display:block}
+#panes{margin:0}
+.sheet{padding:0;border:none;background:white}
+#map{display:block!important}
+.sheet>*+*{margin-top:10pt}
+.sheet h2{font-size:22pt}
+.sheet .drawing{max-width:6.9in;margin:10pt auto;border:1pt solid black;break-inside:avoid}
+.placeGrid{grid-template-columns:1fr 1fr;gap:8pt 14pt}
+.placeGrid label{border-bottom:1px solid black;min-height:23pt;align-items:start;break-inside:avoid}
+.placeGrid strong{font-weight:normal}
+#walkPrint{white-space:pre-wrap;min-height:35pt;border-bottom:1pt solid #333}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap row between"><span class="serif">Wren &amp; Reason</span><strong>HOST · Volume 02</strong></div></header>
+<div id="alert" class="wrap" role="alert" hidden></div>
+<p id="live" class="sr" role="status" aria-live="polite" aria-atomic="true"></p>
+<main class="wrap">
+<section id="library">
+<div class="hero">
+<div><p class="cap">SESSION COMPANION</p><h1 id="title" tabindex="-1">Small Circles, Shared Maps</h1><p class="sub">Pick a neighborhood. In twenty minutes, two to six people can draw a place they’d love to walk through together.</p></div>
+<svg viewBox="0 0 220 145" aria-hidden="true"><path d="M11 36 77 13 143 36 209 13V113L143 136 77 113 11 136Z" fill="#fffdf7" stroke="#425e3b" stroke-width="3" stroke-linejoin="round"/><path d="M77 15 143 37V134L77 112Z" fill="#e6ebdc"/><path d="M77 14V114M143 37V135" stroke="#425e3b" stroke-width="2"/><path d="M34 103C33 62 75 36 99 74S167 112 178 60" fill="none" stroke="#a5762f" stroke-width="4" stroke-dasharray="5,7" stroke-linecap="round"/><circle cx="34" cy="103" r="7" fill="#425e3b"/><path d="M178 63Q158 43 158 30A20 20 0 0 1 198 30Q198 43 178 63Z" fill="#2c3f27"/><circle cx="178" cy="30" r="8" fill="#f7f1e3"/></svg>
+</div>
+<div class="access">
+<div><strong id="progress"></strong><div class="track" aria-hidden="true"><div id="fill"></div></div></div>
+<button id="toggleGate" aria-expanded="false" aria-controls="gate">Unlock all 24 sessions</button><strong id="allSet" hidden>All 24 sessions are open</strong>
+</div>
+<div id="gate" class="panel stack" hidden>
+<p id="guide">Find the four-digit code on the Digital Companion page of your HOST book (page 184).</p>
+<label for="code">Book code</label>
+<div class="row"><input id="code" inputmode="numeric" autocomplete="off" aria-describedby="guide wrong" enterkeyhint="done" size="6"><button id="unlock" class="primary">Unlock</button><button id="cancel">Close</button></div>
+<p id="wrong" role="alert"></p>
+</div>
+<div class="row between" id="filters">
+<h2>Choose a session</h2>
+<select id="filter" aria-label="Show sessions"><option value="all">All sessions</option><option value="open">Available now</option><option value="done">Completed</option><option value="todo">Still to explore</option></select>
+</div>
+<p id="try" style="margin-bottom:16px">Try sessions 01 and 02 without a code.</p>
+<div id="cards"></div>
+<p id="empty" hidden></p>
+</section>
+<section id="session" hidden>
+<nav class="row between" id="nav" aria-label="Session views"><button id="back">← All sessions</button><div class="row" id="mode"><button id="lead" aria-pressed="true">Host guide</button><button id="showMap" aria-pressed="false">Map sheet</button></div></nav>
+<div id="head"><p class="cap" id="number"></p><h1 id="name" tabindex="-1"></h1><p id="theme"></p></div>
+<div class="sessionGrid">
+<aside>
+<div class="timer">
+<p class="cap">Time left</p><output id="clock" role="timer" aria-live="off">20:00</output>
+<p id="phase"></p>
+<div class="track" aria-hidden="true"><div id="elapsed"></div></div>
+<div class="row"><button id="start">Start</button><button id="resetTimer" aria-label="Reset timer">Reset</button></div>
+<p id="next"></p>
+</div>
+<nav id="jump" aria-label="Go to a stage"></nav>
+</aside>
+<div id="panes">
+<div id="steps"></div>
+<div id="map" class="sheet panel stack" hidden>
+<p class="cap" id="sheetNumber"></p><h2 id="sheetTitle"></h2>
+<p class="noPrint" id="saveState"></p>
+<p class="noPrint" id="drawHelp">Sketch with a finger or mouse. Mark places with numbers, then connect them. You can also skip the sketch and describe the route below.</p>
+<div class="drawing">
+<canvas width="1000" height="720" id="canvas" aria-label="Optional neighborhood sketch" aria-describedby="drawHelp"></canvas>
+<svg width="40" height="66" viewBox="0 0 40 66" aria-hidden="true"><text x="20" y="18" font-weight="bold" text-anchor="middle" fill="#232b22">N</text><path d="M20 24 34 60 20 51 6 60Z" fill="#425e3b" stroke="#232b22"/><path d="M20 28 20 49 9 56Z" fill="white"/></svg>
+</div>
+<div class="row between noPrint"><button id="undo">Undo last line</button><button id="print">Print map</button></div>
+<h3>Our Places</h3><div class="placeGrid" id="places"></div>
+<label for="walk">Our Walk</label><textarea rows="4" id="walk" placeholder="Where do we start, stop and end?"></textarea><div class="printOnly" id="walkPrint"></div>
+<div class="row between noPrint"><button id="clearMap">Clear this map</button><button id="toGuide">Back to guide</button></div>
+</div>
+<div id="finish" class="row between" style="margin-top:18px"><button id="complete" class="primary">Mark complete</button><button id="switchPane">Open map sheet</button></div>
+</div>
+</div>
+</section>
+</main>
+<footer><div class="wrap row between"><div>Wren &amp; Reason · Eunju Song<br><span id="local">Your work stays in this browser.</span></div><button id="resetAll">Reset all data</button></div></footer>
+<button id="mini" aria-label="Go to timer" hidden></button>
+<dialog aria-labelledby="ask" aria-describedby="detail" id="confirm"><div class="stack"><h2 id="ask"></h2><p id="detail"></p><div class="row"><button id="no" autofocus>Cancel</button><button id="yes" class="primary">Continue</button></div></div></dialog>
+<script id="sessions" type="application/json">[{"title":"Willow Bend","theme":"Draw a river bend with a reason to visit each bank.","welcome":"I'll start us off with a curve for the river. There's room on both sides for whatever we dream up.","rounds":[{"q":["What would you add right at the water's edge?","Which bank could use a shady spot?","What would catch your eye across the river?","Where might someone pull a canoe ashore?"],"examples":["Willow grove","Canoe landing","Picnic shelter","Bait shop"]},{"q":["How shall we get from one side to the other?","Where does the river path leave the water for a bit?","Which two stops could share a stretch of trail?","What would tell us we've come to the turn for home?"],"examples":["Ferry dock","Wooden footbridge","Trail by the reeds","Bend in the road"]},{"q":["Where should we all meet for our river walk?","Which stop would you point out to us first?","Where can we see both banks at once?","Which way back would give us a different view?"],"examples":["View from a bluff","Bench by the dock","Shady return path","Last ferry home"]}],"pairs":[["The near bank has a little café with outdoor tables.","The far bank has a garden that slopes down to the water."],["We can take a ferry straight across the bend.","We can follow the bank to a narrow footbridge."]],"close":"If we sent a postcard from the bend, what would be in the picture?","carry":"Give the crossing a name that tells a little story about both banks.","action":"Leave room for a landing on each bank.","walk":"Choose a crossing. Take a different way back, or turn around and enjoy the view from the other bank."},{"title":"Seven Streets on a Hill","theme":"Make a hillside neighborhood with a view halfway up.","welcome":"Picture a hill with seven streets running across it. We can draw just the ones we'd like to explore.","rounds":[{"q":["What place would you tuck into the hillside?","Where could we look out over the rooftops?","What belongs on the lowest street?","Who might open a shop halfway up the hill?"],"examples":["Corner deli","Stone terrace","Flower stand","Hillside park"]},{"q":["How could we link two streets at different heights?","Which way would a neighbor with a cart go?","Where might a path double back on itself?","What should peek over the wall along our route?"],"examples":["Sloping lane","Garden steps","Ramp by the wall","Lilac hedge"]},{"q":["Which street shall we explore together first?","How far up would we go for a good view?","Where could we stop and spot our starting point?","Which way down gives us something new to see?"],"examples":["Rooftop overlook","Level side street","Cable car stop","Winding lane"]}],"pairs":[["A bakery opens onto a level stretch halfway up.","A small park sits high above the roofs."],["We can wind uphill past a row of front porches.","We can ride a little cable car up the steep part."]],"close":"What can we see from halfway up that we'd miss at the top?","carry":"Pick a detail from the view and sketch it in the margin.","action":"Mark the hilltop with a small triangle.","walk":"Start low and stop halfway up. Point out a roof below you, then choose a way down that passes a neighbor’s suggestion."},{"title":"Market Alley","theme":"Plan an alley where the morning market spills into a little square.","welcome":"The awnings are going up, and somebody's wheeling in a cart. Let's give the first vendors a spot.","rounds":[{"q":["What stall would you bring to our market?","Which two vendors might like to be neighbors?","Where would a musician set out a folding chair?","What could stay open after the stalls pack up?"],"examples":["Pear stand","Bread cart","Button shop","Coffee counter"]},{"q":["Where should the alley open into the square?","How can we leave room for carts and shoppers?","Which two stalls could we link with an awning?","What side passage would be worth a look?"],"examples":["Wide center aisle","Covered arcade","Gap by the carts","Courtyard arch"]},{"q":["Which end of the market should we enter together?","What scent would lead us to our first stop?","Where would we pause to watch the crowd go by?","Where shall we meet again with our bags?"],"examples":["Flower buckets","Fresh bread","Fountain ledge","Long lunch table"]}],"pairs":[["A flower seller takes the bright corner by the square.","A spice stall goes under a striped awning in the alley."],["We can keep the middle open from end to end.","We can make a loop around an island of stalls."]],"close":"What would you save room for in your market bag?","carry":"Pick two things from different stalls to pack for lunch.","action":"Give the market square one wide entrance.","walk":"Go in through the alley. Stop for something to eat, then follow the edge of the square to meet the rest of the group."},{"title":"Station Square","theme":"Lay out an inviting first walk for someone getting off a train.","welcome":"A train has just pulled in. Let's imagine a visitor stepping outside with a whole afternoon to spare.","rounds":[{"q":["What would you put across from the station?","Where could two friends spot each other in a crowd?","What might tempt a traveler to linger?","Which place needs room for a suitcase or two?"],"examples":["Clock tower","Newsstand","Bag check","Lunch counter"]},{"q":["Where does the first path from the station lead?","How would we get around a line of waiting taxis?","Which way could we go under cover in the rain?","Where would a street sign be most useful?"],"examples":["Crosswalk","Glass canopy","Taxi lane","Tree-lined path"]},{"q":["How shall we show our visitor around the square?","Where could we stop long enough for a sandwich?","When would we get a glimpse of the trains again?","Where should we stop just before we head back?"],"examples":["Window seats","Platform overlook","Old ticket booth","Station steps"]}],"pairs":[["A tall clock marks the middle of the square.","A bright red bench stands outside the main doors."],["A straight walk runs from the doors to the far curb.","A curved path takes us past the shop windows."]],"close":"What would our visitor tell a friend about the first five minutes here?","carry":"Try giving directions from the station in a single friendly sentence.","action":"Mark the station doors with a pair of lines.","walk":"Start at the station doors. Show the visitor one place to linger and a landmark that will guide the way back."},{"title":"Orchard Row","theme":"Sketch a village where the streets run between rows of fruit trees.","welcome":"A crate of pears just arrived at the front gate. Let's see where the fruit goes from here.","rounds":[{"q":["What would you add to a village full of fruit trees?","Where should we stack the empty crates?","Which spot could use a little afternoon shade?","What might the neighbors make with ripe fruit?"],"examples":["Packing shed","Pie kitchen","Farm stand","Cider press"]},{"q":["Where should a lane cut across the rows?","Which two places need a path wide enough for a wagon?","How would we mark the way to the oldest tree?","Where could a footpath slip through a fence?"],"examples":["Wagon road","Orchard gate","Stone path","Painted arrow"]},{"q":["Which way shall we go together from the gate?","What would we like to see being made along the way?","Where can we look back down a whole row of trees?","Which stop would suit a shared slice of pie?"],"examples":["Barn porch","Open kitchen door","End of a row","Picnic table"]}],"pairs":[["A barn holds a long table for sorting fruit.","A roadside stand sells fruit by the basket."],["We can follow a single row all the way to the gate.","We can zigzag between the trees on a narrow trail."]],"close":"Which part of our village would look most different in blossom time?","carry":"Name a lane after a fruit you'd like to grow.","action":"Start with two rows of dots for the fruit trees.","walk":"Take the pears from the gate to a place that can use them. Pick a shady spot for the return trip."},{"title":"Mirror Lake","theme":"Trace a lakeside walk with a few surprises tucked into the coves.","welcome":"From here the lake looks perfectly still. Let's draw a wavy shoreline and see what we can hide around a point.","rounds":[{"q":["What place would you put beside a quiet cove?","Where might the first sailboat appear?","What would make a fine reflection in the water?","Which spot would you set aside for the birds?"],"examples":["Boathouse","Sailing club","Reed beds","Lakeside inn"]},{"q":["How could we connect two coves along the shore?","Where would our path turn inland to skirt a marsh?","Which stretch could run out over the water?","Where might the lake slip out of sight?"],"examples":["Raised boardwalk","Trail in the trees","Shore road","Long pier"]},{"q":["Where would we like to start our lakeside stroll?","What might we spot just around the next bend?","Which cove would we choose for a quiet minute?","How shall we end our walk with a view of the lake?"],"examples":["Small beach","Sailboat dock","Lookout bench","Sunset terrace"]}],"pairs":[["A round pavilion stands out on a point.","A low bird blind sits among the reeds."],["The trail hugs every curve of the shore.","The trail cuts across the point through the woods."]],"close":"What would you like to see reflected beside your own face in this lake?","carry":"Draw a tiny ripple beside the spot where you'd stay a little longer.","action":"Draw a point of land between two coves.","walk":"Follow the shore until the lake slips out of sight. Let someone else point to the place where it comes back into view."},{"title":"The Potters' Block","theme":"Follow a piece of clay from a workbench to a shop window.","welcome":"Imagine a potter lifting a bowl off the wheel. Let's make a block where we can see how that bowl gets to a table.","rounds":[{"q":["What place would you add for someone who works with clay?","Where might a new batch of bowls sit out to dry?","Which neighbor could put odd tiles to good use?","What belongs in the biggest shop window?"],"examples":["Open studio","Drying porch","Tile shop","Kitchen store"]},{"q":["How do we get from the workbench to the shop?","Where would a cart full of dishes need a smooth path?","What could we pave with bits of leftover tile?","Which doorways would you join with a covered walk?"],"examples":["Smooth alley","Mosaic path","Covered passage","Double doors"]},{"q":["What would we like to see first on our studio walk?","Where could we all watch a bowl take shape?","Which window would draw us in for a closer look?","Where would we like to find our bowl in use?"],"examples":["Studio doorway","Potter's wheel","Mugs on display","Table for lunch"]}],"pairs":[["A workshop faces a sunny courtyard.","A little diner serves soup in handmade bowls."],["A tiled path circles the potters' courtyard.","A wide lane links the workshops along the back."]],"close":"If this block had a signature tile, what would be on it?","carry":"Pick a mark a potter might press into the bottom of a bowl.","action":"Leave a square of sunshine for drying pots.","walk":"Trace a bowl’s journey from the wheel to the kiln. Find a table where it might turn up weeks later."},{"title":"Lockside Lane","theme":"Build a neighborhood around a canal where boats change levels.","welcome":"A boat is waiting at a lock, a short stretch of canal with a gate at each end. Let's give the crew a view.","rounds":[{"q":["What place would you put beside the lock?","Where might a boat tie up for the afternoon?","What could a boat crew pick up on shore?","Where would you sit to watch the gates open?"],"examples":["Lock house","Mooring posts","Grocery store","Viewing deck"]},{"q":["What two places could we link with a canal path?","Where would a bridge be handy for people on foot?","How can we reach the houses above the lock?","What landmark could guide us back to the water?"],"examples":["Canal towpath","High footbridge","Uphill lane","Striped post"]},{"q":["Shall we meet at the high end of the lock or the low end?","Where can we watch the water rise around a boat?","Which stretch could we walk alongside the crew?","Where should we gather to wave goodbye?"],"examples":["Upper gate","Lock railing","Grassy bank","Bridge lookout"]}],"pairs":[["A small store sells fresh milk and bread beside the lock.","A terrace looks down on the boats between the gates."],["We can follow the towpath past both gates.","We can cross the canal and look back at the lock."]],"close":"What might we call out to the crew as the boat moves on?","carry":"Imagine a name painted on the boat and add it to the map.","action":"Put two short lines across the canal for gates.","walk":"Meet the boat at one gate. Follow it to the other end and choose a place to wave as it pulls away."},{"title":"Marquee Row","theme":"Design a theater district for a walk just before the show.","welcome":"It's an hour before curtain time. The lights over the theater doors are coming on, one by one.","rounds":[{"q":["What would you put next door to a theater?","Where could we find out what's playing tonight?","Which place might be busy long before the show?","Where might an actor go for a quick bite?"],"examples":["Poster kiosk","Costume shop","Corner diner","Ticket window"]},{"q":["How should we link the stage door and the main street?","Where could people line up and still leave a path?","Which way would we follow the theater lights?","What could we see down a backstage alley?"],"examples":["Side entrance","Roped line","Lighted walkway","Scenery workshop"]},{"q":["Where shall we all meet before the show?","Which poster would make us cross the street?","Where could we linger if we had ten minutes to spare?","Which entrance should we use when the lobby bell rings?"],"examples":["Lobby clock","Poster wall","Sidewalk tables","Lobby staircase"]}],"pairs":[["A café has a view of the theater doors.","A costume shop displays a row of tall hats."],["A row of lights leads us under the marquees.","A side lane takes us past the scenery workshop."]],"close":"What title would you put in lights above the theater tonight?","carry":"Picture our walk as the opening scene and choose its first sound.","action":"Set a star beside the theater entrance.","walk":"Find a bite to eat before the show. Trace a path past a poster and arrive at the doors just as the bell rings."},{"title":"Pine Needle Lane","theme":"Fit a few houses and gathering spots into a stand of tall pines.","welcome":"Let's put a few tall pines on the page first. We can build our neighborhood in the spaces between them.","rounds":[{"q":["What place would you put in the first clearing?","Where would the morning sun reach a porch?","What could we share at the edge of the woods?","Which tree would make a good meeting spot?"],"examples":["Cabin porch","Tool shed","Reading bench","Twin pines"]},{"q":["How can our trails weave around the tallest trees?","Where could two narrow trails become one?","Which turn could use a trail marker?","What would help us spot the path after dark?"],"examples":["Fork in the trail","Painted post","Porch light","Split-rail fence"]},{"q":["Where should our group step into the woods?","Which path would let us walk side by side?","Where might we stop to hear the wind in the branches?","What would lead us back out into the sunshine?"],"examples":["Trail entrance","Quiet grove","Gap in the trees","Warm front steps"]}],"pairs":[["A picnic shelter fills the widest gap in the trees.","A row of cottages faces a sunny clearing."],["A soft trail winds between the pines.","A plank walk runs along the edge of the clearing."]],"close":"Which spot on our map would sound different on a windy day?","carry":"Choose a landmark you could describe to a friend without naming a street.","action":"Leave a clearing between two groups of trees.","walk":"Enter by a gap in the pines. Let each person pick a turn until the trail comes out into the light again."},{"title":"Kite Meadow","theme":"Arrange a neighborhood around an open field on a breezy day.","welcome":"A bright kite is up over the rooftops. Let's leave the middle of our map wide open and build around the edges.","rounds":[{"q":["What would you add at the edge of the meadow?","Where could a neighbor mend a torn kite?","Which corner gets the steadiest breeze?","Where could we watch from a sheltered seat?"],"examples":["Kite shop","Mending table","Windsock pole","Covered bleachers"]},{"q":["How could we link our places around the field?","Where might the path dip out of the wind?","Which gate would fit a kite as wide as a door?","Where would a ribbon help us find the right turn?"],"examples":["Perimeter path","Low hedge","Double gate","Ribbon on a post"]},{"q":["Where shall we gather to start our kite walk?","Which way gives us a view of the kite tails?","Where could we pause to see a kite take off?","Which spot would we pick for a group photo?"],"examples":["Meadow gate","Windy corner","Hilltop bench","Broad steps"]}],"pairs":[["A long worktable sits under an awning.","A grassy bank gives everyone a view of the kites."],["We can circle the field just inside the fence.","We can wind through the gardens behind the bleachers."]],"close":"If one kite carried a picture of this neighborhood, what would it show?","carry":"Give our highest kite a tail long enough to trace part of our walk.","action":"Keep the center open for the kite flyers.","walk":"Follow the edge of the field. Stop to watch a kite rise, then point to its shadow on the walk back."},{"title":"Last Boat Harbor","theme":"Map a waterfront that changes as the harbor lights come on.","welcome":"The last fishing boat is coming in. Let's give it a familiar light to steer by and a lively place to land.","rounds":[{"q":["What would you build by the fishing docks?","Where would a crew store nets between trips?","Which window might stay bright after sunset?","Where should the harbor light stand?"],"examples":["Net shed","Fish market","Dockside diner","Lighthouse"]},{"q":["How do we get from the docks to the rest of town?","Which path gives us a good look at the boats?","Where would a flight of steps meet a longer ramp?","What could light the last turn along the water?"],"examples":["Pier walkway","Harbor promenade","Ramp to town","Lantern post"]},{"q":["Where shall we meet to watch the boats come in?","Which stop would we visit while it's still light?","Where could we all hear the rigging tap the masts?","What light would we follow to our final stop?"],"examples":["End of the pier","Market stalls","Sailboat slips","Diner sign"]}],"pairs":[["A net shed stands at the foot of the pier.","A diner keeps a window lit above the docks."],["A row of lanterns leads along the waterfront.","A rising lane leads to a view over the harbor."]],"close":"Which light would tell someone out on the water that they're almost home?","carry":"Mark the first light we'd spot from a boat coming into the harbor.","action":"Make a small hook of land around the boats.","walk":"Watch a boat tie up. Pass one place that closes at dusk and end at a window that stays bright."},{"title":"Juniper Court","theme":"Give a circle of neighbors a place to meet just outside their doors.","welcome":"Someone has carried two chairs out into the courtyard. Let's see what grows up around them.","rounds":[{"q":["What would you add just outside your front door?","Where could two neighbors sit for a long talk?","Which corner gets the first patch of sun?","What would you put in the middle for everyone to use?"],"examples":["Grape arbor","Sewing table","Sunny stoop","Birdbath"]},{"q":["How would you link our doorsteps to the center?","Where could we leave a gap in the hedge?","Which two doors might share a little stretch of path?","What should we draw along the edge of the paving?"],"examples":["Brick ring","Garden arch","Low rail","Row of pots"]},{"q":["Which door should our whole circle set out from?","Whose addition would we see first from there?","How could we visit every doorway without doubling back?","Where shall we pull up our chairs at the end?"],"examples":["East steps","Shady wall","Inner loop","Porch swing"]}],"pairs":[["Let's set a long table in the sun.","Let's put a pair of chairs under the vines."],["One wide path could circle the courtyard.","Short paths could meet like spokes in the middle."]],"close":"If we moved the two chairs tomorrow, where would we put them?","carry":"Picture the view from a neighbor's chair across the way.","action":"Place two chairs somewhere near the center.","walk":"Leave the two chairs behind for a moment. Pass each doorway and bring one new neighbor back to the center."},{"title":"The Patchwork Garden","theme":"Fit a shared corner into a garden full of little plots.","welcome":"There's a square of bare ground left between the tomatoes and the beans. We get to decide what goes there.","rounds":[{"q":["Which garden spot would you claim on our map?","What might we share with the people in the next plot?","Could a rain barrel fit beside our new plot?","Which scent would draw us in from the gate?"],"examples":["Basil bed","Tool shed","Potting bench","Pea trellis"]},{"q":["How can a wheelbarrow get from one plot to the next?","Which rows could share a strip of grass?","Where would a plank help us cross a muddy patch?","How should we mark the turn for the water barrel?"],"examples":["Gravel lane","Strip of mulch","Wood plank","Painted stake"]},{"q":["Which plot should our group visit first?","Where would we stop to pick a few sprigs of mint?","Which turn takes us past each gardener's contribution?","Where could we divide up today's harvest?"],"examples":["Garden gate","Mint patch","Squash arch","Produce cart"]}],"pairs":[["We could use the open plot for flowers to cut.","We could grow a row of herbs for the whole block."],["Let's run the main lane between two rows of beans.","Let's take it around the edge of the garden."]],"close":"What would you tuck into a neighbor's basket for the trip home?","carry":"Imagine a small bundle of herbs tied with a piece of string.","action":"Give the last empty plot a dotted border.","walk":"Start at the gate and pick a little of what’s growing along the way. End where you can share the harvest."},{"title":"Red Brick Mill","theme":"Find a new use for an old mill and draw a town around it.","welcome":"The mill wheel has stopped turning. The big windows still let in plenty of light. Who could use that space?","rounds":[{"q":["What new place would you open inside the mill?","Which old feature would you like to keep?","What belongs in the yard beside the loading dock?","Where could visitors look in on work in progress?"],"examples":["Weaving studio","Tall chimney","Repair shop","Glass porch"]},{"q":["How could we join the mill yard to the rest of town?","Which passage would give us a view of the wheel?","Where might an old cart track lead today?","What would you paint on the brick wall to point the way?"],"examples":["Open arch","Canal path","Cobbled lane","Bright arrow"]},{"q":["Where should our group gather for a tour of the mill?","Which workshop would we linger in?","How do we get a good look at both sides of the building?","Where can we end up in time to hear the noon bell?"],"examples":["Clock tower","Dye room","Riverside deck","Mill green"]}],"pairs":[["The big windows would suit a painter's studio.","The old floor could hold a dance hall."],["We could follow the old tracks to the yard.","We could go through the arch under the clock."]],"close":"Which trace of the old mill would you show a first-time visitor?","carry":"Pick a sound that might fill the mill now.","action":"Draw a wheel at one end of the mill.","walk":"Walk around the old wheel to the busiest room in the mill. Leave by a different door and see where it leads."},{"title":"Low Tide Point","theme":"Trace a shore walk with a different view at each tide pool.","welcome":"The water has slipped back from the rocks. Little pools now hold pieces of the sky. Let's give a few of them names.","rounds":[{"q":["Which spot along the shore would you add to our map?","What shape would you give the biggest pool?","Where might we see a small crab disappear?","What name suits a pool with a bright green bottom?"],"examples":["Shell cove","Crescent pool","Rocky ledge","Ribbon of kelp"]},{"q":["What kind of path should connect our views of the pools?","Where could a railing follow the curve of the shore?","Which bend brings the open sea back into view?","What mark would you use for the high tide line?"],"examples":["Plank walk","Curved rail","Low bluff","Dotted line"]},{"q":["Where can we all start with a wide view of the coast?","Which pool should we look down into first?","Where would we pause to watch the water come back?","How can we finish our walk above the high tide line?"],"examples":["Bluff top","Viewing deck","Quiet inlet","Dune trail"]}],"pairs":[["Let's add a pool shaped like a thumbprint.","Let's draw a long pool with a rock in the middle."],["A boardwalk could hug the edge of the bluff.","A sandy trail could wind behind the dunes."]],"close":"Which name on the map would make you curious enough to stop?","carry":"Keep one tiny scene from the shore, down to the color of a shell.","action":"Outline a pool with a shape all its own.","walk":"Look down at a favorite pool. Follow the coast with your pencil and finish where the whole shore comes into view."},{"title":"Fiddle Street","theme":"Draw a street where one sound leads us to the next.","welcome":"A bass player is tuning up by an open window. Across the street, someone taps a foot. Let's fill in the block.","rounds":[{"q":["Where would you put a little music spot on this street?","Which window could swing open for a sidewalk concert?","Where might a person take a first drum lesson?","What place would you save for a quiet break?"],"examples":["Piano shop","Front porch","Drum studio","Garden café"]},{"q":["How should we link the places where people play?","Where could a narrow alley carry a tune across the block?","Which path might lead behind the stage?","What would tell us we're near the quiet end of town?"],"examples":["Alley of flags","Stage door","Hedge tunnel","Tree-lined lane"]},{"q":["Which sound should set the pace for our group walk?","Where could we all stop to listen to a solo?","Which turn gives us a little quiet between tunes?","Where shall we gather for the last song?"],"examples":["Steady beat","Open window","Side garden","Bandstand"]}],"pairs":[["We could set a piano under the porch roof.","We could give the corner to a trio of fiddlers."],["Let's draw a path along the shop windows.","Let's cut through the gardens behind the shops."]],"close":"What would we hear if we stood in the middle of our map?","carry":"Choose a rhythm for the last few steps home.","action":"Put a musical note by the first open window.","walk":"Follow a sound to its source. Pass through a quiet spot, then let someone choose the music at the last stop."},{"title":"The Bookshop Block","theme":"Build a block of bookshops around a favorite reading spot.","welcome":"An empty shop has a deep window seat. A reader could spend a whole afternoon there. What should go on the shelves?","rounds":[{"q":["What kind of bookshop would you add to the block?","Where could we set a chair for someone with a new book?","Which shop might keep a cat in the window?","What else would bring people down this street?"],"examples":["Mystery shop","Reading nook","Poetry room","Coffee cart"]},{"q":["How could we connect two shops with a common wall?","Which storefronts should share an awning?","Where would a passage lead to more shelves outdoors?","What sign could point us to the window seat?"],"examples":["Sliding door","Striped canopy","Book alley","Wooden arrow"]},{"q":["Which display would get our group to stop first?","Where can we each browse at our own pace?","How would we find one another again after browsing?","Where could we sit together and read a line aloud?"],"examples":["Sale table","Cookbook shelf","Shop clock","Circle of chairs"]}],"pairs":[["Let's fill the window with books about the sea.","Let's give the window to a row of old cookbooks."],["We could join the shops with an inside doorway.","We could put a covered walk out front."]],"close":"Which shelf would you go back to before the shops close?","carry":"Think of a title for a book set on our block.","action":"Draw a seat in the deepest shop window.","walk":"Let each person point to a shelf. Trace a path from each shelf to the spot where you’ll trade favorite finds."},{"title":"Mesquite Flats","theme":"Map a desert neighborhood by the shade it offers at noon.","welcome":"A striped awning casts a narrow band of shade. Let's stretch that shade all the way across town.","rounds":[{"q":["What shady place would you add to this desert town?","Where could we fill our glasses with cool water?","Which building would you give a deep porch?","What might bloom beside a sunlit wall?"],"examples":["Mesquite grove","Water fountain","Porch café","Cactus garden"]},{"q":["How can we link our shady spots across the square?","Which wall casts a long shadow in the morning?","Where might a canvas roof span a gap between buildings?","What pattern could we use to show shade on the map?"],"examples":["Roofed walkway","High wall","Fabric canopy","Pencil stripes"]},{"q":["Where would we all meet for an early stroll?","Which stop would give us a view out into the desert?","What part of our walk would we change at noon?","Where should the group settle in for a cool drink?"],"examples":["Stone arch","Lookout bench","Shaded detour","Tiled patio"]}],"pairs":[["A grove of small trees could shade the plaza.","A long porch could shade a whole row of shops."],["We could skirt the square under the eaves.","We could cross the square beneath a cloth canopy."]],"close":"Which shadow on our map would move the most by evening?","carry":"Picture a patch of bright sky between two strips of canvas.","action":"Shade one side of a street with pencil strokes.","walk":"Trace a morning walk across the plaza. At noon, change one stretch so you can stay in the shade."},{"title":"The Rainy Arcade","theme":"Connect a row of shops under one long roof on a rainy day.","welcome":"Rain is drumming on the glass roof that runs the length of the block. We can leave our umbrellas folded.","rounds":[{"q":["Which shop would you add under the glass roof?","Where can people leave a dripping umbrella?","What would you like to see in a steamy window?","Where could a vendor set out a bucket of flowers?"],"examples":["Hat shop","Umbrella stand","Soup counter","Flower stall"]},{"q":["How could we join two wings of the arcade?","Which roof edge would send rain into a little channel?","Where should we leave an opening to the street?","What could mark the point where the wings meet?"],"examples":["Covered bend","Rain chain","Side entrance","Tile star"]},{"q":["Which entrance should our group use to get out of the rain?","Where would we pause to hear the drops overhead?","How can we see the street without stepping out?","Where shall we end our walk if the sun comes out?"],"examples":["Corner doors","Glass dome","Window booth","Open square"]}],"pairs":[["We could put a flower stand right by the door.","We could welcome people in with a warm bowl of soup."],["Let's join the wings under a round glass dome.","Let's link them with a narrow row of stalls."]],"close":"Which part of our route would sound different in a downpour?","carry":"Imagine the first stripe of sunlight on the wet tiles.","action":"Draw two rows of shops under a single roof.","walk":"Follow the roofline between shops. Stop under glass to hear the rain, then find a way out when the sky clears."},{"title":"Lantern Lanes","theme":"Use pools of lantern light to guide an evening walk.","welcome":"One shopkeeper has just lit a paper lantern. Let's turn on a few more lights and see where they lead.","rounds":[{"q":["What spot would you light up first on our map?","Which doorway could use a pair of lanterns?","Where might a light make a reflection?","What landmark could we still see against the sky?"],"examples":["Noodle shop","Double gate","Fountain basin","Tall rooftop"]},{"q":["How could we link the lighted doorways?","Where should a row of lanterns bend out of sight?","Which corner needs one light that stands out?","How would you draw a patch of light on the ground?"],"examples":["String of bulbs","Curved lane","Star lantern","Pale circle"]},{"q":["Where can we meet while the sky is still pink?","Which light should our group follow as dusk falls?","Where could we look back at the whole row of lanterns?","What glow would tell us we've reached our last stop?"],"examples":["West gate","Golden globe","High terrace","Cafe window"]}],"pairs":[["We might hang a lantern over a garden gate.","We might float a light in the fountain."],["A row of lights could lead us around the pond.","A single bright lamp could lead us across the bridge."]],"close":"Which lantern would you leave lit for a late arrival?","carry":"Give the last light on the lane a color and a shape.","action":"Circle the glow from the first lantern.","walk":"Start where the sky is still pink. Pass a lantern at every turn until you see the glow of your last stop."},{"title":"The Snowy Green","theme":"Draw a village green where fresh tracks connect warm doorways.","welcome":"Snow has covered the green overnight. The first set of tracks goes straight to the bakery. Let's add a few more.","rounds":[{"q":["What place would you draw across from the bakery?","Where might the village gather to build a snow figure?","Where would the windows fog up from the warmth inside?","What tree would still show a bit of green?"],"examples":["Wool shop","Snow circle","Warm kitchen","Tall spruce"]},{"q":["How would you join our doors with a cleared path?","Where do two sets of tracks meet in the snow?","Which hedge would keep the wind off our walk?","How could we show the edges of a path under snow?"],"examples":["Wide curve","Snowy crossing","Evergreen wall","Pairs of stakes"]},{"q":["Where shall we gather before setting out across the green?","Whose tracks would we follow for the first few steps?","Which loop takes us past everyone's snowy scene?","Where could we warm our hands at the end?"],"examples":["Bakery steps","Dog's paw prints","Spruce loop","Cocoa shop"]}],"pairs":[["A wool shop could display a row of red mittens.","A kitchen could have a pot of soup on the stove."],["We could clear a path right across the green.","We could follow the line of trees along the edge."]],"close":"Which set of tracks would make a good beginning for a story?","carry":"Put a few words to the sound of a quiet street after snow.","action":"Start a set of tracks at the bakery door.","walk":"Follow one set of tracks until another crosses it. Take the new trail to a warm doorway."},{"title":"The Old Fairgrounds","theme":"Give an old fairground a second life as a neighborhood park.","welcome":"The ticket windows are shut, but the striped booths are still here. How could we use them all year?","rounds":[{"q":["What would you put in an empty booth by the gate?","Which fairground building would you keep just as it is?","Where could neighbors bring something to swap?","What would fit inside the old racetrack?"],"examples":["Seed exchange","Dance pavilion","Swap table","Picnic lawn"]},{"q":["How can we connect the booths to the track?","Where might an old line of fence posts guide us?","Which gate opens onto the widest path?","What could we draw where the ticket line used to be?"],"examples":["Central path","Rail fence","Double gate","Winding garden"]},{"q":["Where does our first group tour of the new park begin?","Which booth would we visit on the way to the track?","How much of the old oval should we follow together?","What place feels right for a picnic at the end?"],"examples":["Ticket booth","Craft stall","Half a lap","Grassy bank"]}],"pairs":[["Let's turn a booth into a lending desk for games.","Let's make it a place to trade garden seeds."],["One lane could lead straight to the track.","We could weave a trail between the booths."]],"close":"What would you put on a new sign above the old entrance?","carry":"Choose one detail that still gives the park a fairground feel.","action":"Give the old racetrack an oval outline.","walk":"Start at a booth you’ve put to a new use. Walk partway around the old track and pick a spot for a picnic."},{"title":"The Bridge Islands","theme":"Join a handful of little islands into one walkable neighborhood.","welcome":"The morning mail boat just pulled in. Let's take a bag of letters from island to island on foot.","rounds":[{"q":["What place would you give an island of its own?","Which island should have the post office?","What two places would you like to have on the same shore?","Where could people watch the boats pass?"],"examples":["Tiny inn","Mail dock","Boat shed","Lookout point"]},{"q":["Which two islands should we join with our first bridge?","Where would we need a high arch for the boats?","How could a path carry on from one bridge to the next?","What would help us tell our bridges apart?"],"examples":["Wooden span","Stone arch","Shore path","Painted rails"]},{"q":["Where would we all meet to pick up the mail?","Which crossing should come first on our delivery walk?","How could we deliver a letter to every island on one walk?","Where shall we gather to read the last letter?"],"examples":["Mail counter","Footbridge","Bridge loop","Harbor bench"]}],"pairs":[["We could put the post office on the smallest island.","We could give it a spot beside the busiest dock."],["We could link the islands in a chain.","We could give each island a bridge to the center."]],"close":"What would you tell the next mail carrier about our route?","carry":"Think of a first line for a note from our islands.","action":"Draw two or more islands with space between.","walk":"Pick up the letters. Cross a bridge to each island and retrace the last part of the route with an empty mailbag."}]</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), D=JSON.parse($('sessions').textContent), KEY='wr.host.vol02.v1';
+const timed=['Welcome','Round One','Round Two','Round Three','Closing'], labels=['Welcome',"A Place You'd Add",'The Paths Between',"The Walk We'd All Take",'The Map on the Table'], durations=[120,300,360,300,120], total=durations.reduce((a,b)=>a+b,0);
+const pad=x=>String(x).padStart(2,'0'), stamp=x=>Math.floor(x/60)+':'+pad(x%60);
+let fresh=()=>({open:false,done:[],sheets:{}}), clean=()=>({places:Array(8).fill(''),walk:'',lines:[]}), data=fresh(), id=0, sheet, stored=true;
+const tell=s=>$('live').textContent=s;
+function trouble(){
+  stored=false;$('alert').hidden=false;$('alert').textContent='This browser cannot save your work right now. Keep this page open and print your maps to keep a copy.';
+  $('local').textContent='Saving is unavailable.';$('saveState').textContent='This map is only available while the page is open.';
+}
+try{const old=JSON.parse(localStorage.getItem(KEY));if(old&&Array.isArray(old.done)&&old.sheets)data=old;}catch{trouble()}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(data));stored=true;$('alert').hidden=true;$('local').textContent='Your work stays in this browser.';$('saveState').textContent='Saved in this browser.'}
+  catch{trouble()}
+}
+const allowed=i=>i<2||data.open;
+function node(tag,cls,txt){
+ const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el
+}
+const go=el=>{el.focus();el.scrollIntoView({block:'center'})};
+function listing(){
+ $('progress').textContent=data.done.length+' of 24 complete';
+ $('fill').style.width=data.done.length/24*100+'%';
+ $('toggleGate').hidden=$('try').hidden=!!data.open;$('allSet').hidden=!data.open;
+ const list=$('cards'),filter=$('filter').value;list.replaceChildren();
+ D.forEach((s,i)=>{
+  const active=allowed(i),done=data.done.includes(i);
+  if(filter==='open'&&!active||filter==='done'&&!done||filter==='todo'&&done)return;
+  const b=node('button','card '+(active?'open':'lock')),top=node('span','row between'),bottom=node('span','row between foot');
+  b.id='card'+i;
+  top.append(node('span','num','Session '+pad(i+1)),node('span','sub','20 min'));
+  bottom.append(node('span','',active?(done?'✓ Completed':'Open session'):'Locked · Enter code'),node('span','',active?'→':'+'));
+  b.append(top,node('span','serif',s.title),node('span','sub',s.theme),bottom);
+  b.onclick=()=>active?openSession(i):gate(true);list.append(b);
+ });
+ $('empty').hidden=!!list.childElementCount;
+ $('empty').textContent=filter==='done'?'No sessions marked complete yet. Choose All sessions to begin.':'You’ve tried them all. Choose All sessions to revisit a map.';
+}
+function gate(on){
+ $('gate').hidden=!on;$('toggleGate').setAttribute('aria-expanded',String(on));$('code').value='';$('wrong').textContent='';$('code').removeAttribute('aria-invalid');
+ if(on)go($('code'));else if(!data.open)$('toggleGate').focus();
+}
+$('filter').onchange=()=>{listing();tell($('cards').childElementCount+' sessions shown.')};
+$('toggleGate').onclick=()=>gate($('gate').hidden);
+$('cancel').onclick=()=>gate(false);
+$('code').onkeydown=e=>{if(e.key==='Enter')$('unlock').click()};
+$('unlock').onclick=()=>{
+ if($('code').value.trim()!=='4102'){
+   $('wrong').textContent='That code didn’t work. Check the four digits on page 184 and try again.';$('code').setAttribute('aria-invalid','true');$('code').select();return
+ }
+ data.open=true;save();gate(false);$('filter').value='all';listing();$('allSet').tabIndex=-1;go($('allSet'));tell('All 24 sessions are open.')
+};
+function buildGuide(s){
+ $('steps').replaceChildren();$('jump').replaceChildren();
+ timed.forEach((t,k)=>{
+  const step=node('section','step panel'),name=node('h2','',labels[k]),link=node('button');
+  step.tabIndex=-1;step.id='part'+k;
+  link.append(node('span','',t),node('span','',stamp(durations[k])));link.onclick=()=>{pane(false);step.focus();step.scrollIntoView({block:'start'})};$('jump').append(link);
+  step.append(node('p','cap',t+' · '+stamp(durations[k])),name);
+  if(k===0)step.append(node('p','quote',s.welcome),node('h3','','On the map'),node('p','action',s.action),node('p','','Invite each person to add a place, point to a spot or simply listen.'));
+  else if(k===4)step.append(node('p','quote',s.close),node('h3','','One thing to carry home'),node('p','',s.carry));
+  else{
+    const r=s.rounds[k-1],l=node('ol','questions'),e=node('div','examples');
+    r.q.forEach(q=>l.append(node('li','',q)));r.examples.forEach(x=>e.append(node('span','',x)));
+    step.append(node('h3','','Choose a question to ask'),l,node('h3','','A few ideas'),e);
+    if(k===3)step.append(node('h3','','Trace the walk together'),node('p','walkCue',s.walk));
+    if(k<3){
+      step.append(node('h3','','Two ways to begin'));
+      s.pairs[k-1].forEach((p,j)=>{const v=node('div','choice');v.append(node('strong','',j?'B':'A'),node('span','option',p));step.append(v)})
+    }
+  }
+  const n=node('button','',k<4?'Next · '+timed[k+1]:'See our map');n.style.marginTop='22px';
+  n.onclick=()=>{if(k===4){pane(true);go($('name'))}else{const el=$('part'+(k+1));el.focus();el.scrollIntoView({block:'start'})}};step.append(n);
+  $('steps').append(step)
+ })
+}
+function pane(map){
+ $('steps').hidden=map;$('map').hidden=!map;
+ $('showMap').setAttribute('aria-pressed',String(map));$('lead').setAttribute('aria-pressed',String(!map));$('switchPane').textContent=map?'Back to guide':'Open map sheet'
+}
+$('lead').onclick=()=>pane(false);$('showMap').onclick=()=>pane(true);
+$('switchPane').onclick=()=>{pane($('map').hidden);go($('name'))};
+$('toGuide').onclick=()=>{pane(false);go($('name'))};
+let running=false, left=total*1000, deadline=0, stage=-1;
+function miniClock(){
+ const b=$('mini');b.hidden=!running||$('session').hidden||$('clock').getBoundingClientRect().bottom>0||document.activeElement.matches('input,textarea');
+ if(!b.hidden)b.textContent=timed[stage]+' · '+$('clock').textContent+' ↑'
+}
+$('mini').onclick=()=>go($('start'));
+window.addEventListener('scroll',miniClock,{passive:true});
+function tick(){
+ if(running)left=Math.max(0,deadline-Date.now());
+ const sec=Math.ceil(left/1000);
+ let idx=0,remain=total-sec;
+ while(idx<durations.length&&remain>=durations[idx])remain-=durations[idx++];
+ const end=sec===0;
+ if(end)running=false;
+ $('clock').textContent=end?'Time':stamp(sec);
+ $('elapsed').style.width=(total-sec)*100/total+'%';
+ $('start').textContent=running?'Pause':end?'Start again':left<total*1000?'Resume':'Start';
+ $('phase').textContent=end?'Walk complete':timed[idx];
+ $('next').textContent=end?'Take a last look at your map.':stamp(durations[idx]-remain)+' in this stage · Next: '+(timed[idx+1]||'Time');
+ if(idx!==stage){
+  stage=idx;
+  [...$('jump').children].forEach((b,k)=>{if(k===idx)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');$('part'+k).classList.toggle('active',k===idx)});
+  tell(end?'Time. Take a last look at your map.':timed[idx]+'. '+stamp(durations[idx])+' in this stage.')
+ }
+ miniClock()
+}
+function resetClock(){running=false;left=total*1000;stage=-1;tick()}
+$('start').onclick=()=>{
+ if(running){tick();running=false}else{if(left===0)left=total*1000;deadline=Date.now()+left;running=true}
+ tick();tell((running?'Timer running. ':'Timer paused. ')+$('clock').textContent)
+};
+$('resetTimer').onclick=resetClock;setInterval(()=>{if(running)tick()},200);
+document.addEventListener('visibilitychange',()=>{if(running)tick()});
+function completeLabel(){
+ const done=data.done.includes(id);$('complete').textContent=done?'✓ Completed · Undo':'Mark complete';$('complete').setAttribute('aria-pressed',String(done))
+}
+$('complete').onclick=()=>{
+ if(data.done.includes(id))data.done=data.done.filter(x=>x!==id);else data.done.push(id);
+ save();completeLabel();tell(data.done.length+' of 24 sessions complete.')
+};
+function openSession(i){
+ if(!allowed(i))return;
+ id=i;const s=D[i];$('library').hidden=true;$('session').hidden=false;
+ $('name').textContent=s.title;$('number').textContent='SESSION '+pad(i+1)+' · PAGE '+(16+6*i);$('theme').textContent=s.theme;
+ buildGuide(s);loadMap();pane(false);resetClock();completeLabel();window.scrollTo(0,0);$('name').focus()
+}
+function back(){
+ running=false;$('mini').hidden=true;$('session').hidden=true;$('library').hidden=false;listing();
+ const b=$('card'+id);if(b)go(b);else go($('filter'))
+}
+let action;
+function ask(title,detail,yes,fn){
+ $('ask').textContent=title;$('detail').textContent=detail;$('yes').textContent=yes;action=fn;$('confirm').showModal()
+}
+$('no').onclick=()=>$('confirm').close();
+$('yes').onclick=()=>{$('confirm').close();action()};
+$('back').onclick=()=>running||left>0&&left<total*1000?ask('Leave the session?','The timer will reset. Your map and completion marks stay here.','Leave',back):back();
+$('resetAll').onclick=()=>ask('Reset all data?','This clears every sketch, place, walk and completion mark in this browser. You’ll need the book code again for sessions 03 to 24.','Reset all data',()=>{
+ data=fresh();save();$('filter').value='all';gate(false);back();go($('title'));tell('All session data has been reset.')
+});
+const canvas=$('canvas'),ctx=canvas.getContext('2d');
+let line=null,pen=null;
+function keep(){data.sheets[id]=sheet;save()}
+function ink(points){
+ if(!points.length)return;
+ ctx.beginPath();ctx.lineWidth=6;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#2C3F27';ctx.moveTo(...points[0]);points.forEach(p=>ctx.lineTo(...p));ctx.lineTo(points.at(-1)[0]+0.1,points.at(-1)[1]);ctx.stroke()
+}
+function redraw(){ctx.clearRect(0,0,1000,720);sheet.lines.forEach(ink);$('undo').disabled=!sheet.lines.length}
+function position(e){const r=canvas.getBoundingClientRect();return [Math.round((e.clientX-r.left)*1000/r.width),Math.round((e.clientY-r.top)*720/r.height)]}
+canvas.onpointerdown=e=>{
+ if(pen!==null||e.button!==0)return;
+ pen=e.pointerId;canvas.setPointerCapture(pen);line=[position(e)];ink(line)
+};
+canvas.onpointermove=e=>{if(e.pointerId===pen&&line){line.push(position(e));ink(line.slice(-2))}};
+canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{
+ if(pen!==e.pointerId||!line)return;
+ sheet.lines.push(line);line=null;pen=null;$('undo').disabled=false;keep()
+};
+$('undo').onclick=()=>{sheet.lines.pop();redraw();keep();tell('Last line removed.')};
+function loadMap(){
+ sheet=data.sheets[id]||clean();line=null;pen=null;
+ $('sheetNumber').textContent='Neighborhood Map Sheet '+pad(id+1)+' · Page '+(21+6*id);
+ $('sheetTitle').textContent=D[id].title;$('places').replaceChildren();
+ if(stored)$('saveState').textContent='Changes save in this browser.';
+ sheet.places.forEach((v,k)=>{
+  const label=node('label'),box=node('input'),copy=node('strong','printOnly',v);
+  box.value=v;box.setAttribute('aria-label','Place '+(k+1));box.autocomplete='off';
+  box.oninput=()=>{sheet.places[k]=copy.textContent=box.value;keep()};
+  label.append(node('span','',k+1),box,copy);$('places').append(label)
+ });
+ $('walk').value=$('walkPrint').textContent=sheet.walk;redraw()
+}
+$('walk').oninput=()=>{sheet.walk=$('walkPrint').textContent=$('walk').value;keep()};
+$('print').onclick=()=>window.print();
+$('clearMap').onclick=()=>ask('Clear this map?','This removes the sketch, eight places and walk for this session only.','Clear map',()=>{
+ delete data.sheets[id];save();loadMap();tell('This map has been cleared.')
+});
+listing();
+</script>
+</body>
+</html>
