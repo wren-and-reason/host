@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; font-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#2C3F27">
+<link rel="icon" href="data:,">
+<title>How We Got There · HOST Volume 04 · Session Companion</title>
+<style>
+:root{--paper:#F7F1E3;--leaf:#425E3B;--deep:#2C3F27;--gold:#A5762F;--ink:#232B22;--white:#FFFDF7;--soft:#e6ebdd;--line:#c8c9b8;--serif:Georgia,"Times New Roman",serif;font:112.5%/1.45 system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-wrap:anywhere}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ol{margin:0}
+body:has(dialog[open]){overflow:hidden}
+[hidden]{display:none!important}
+button,input,summary{font:inherit;color:inherit;min-height:52px;min-width:52px;touch-action:manipulation}
+button,input{border:2px solid var(--leaf);border-radius:10px;padding:.52rem .85rem;background:var(--white);max-width:100%}
+button,summary{font-weight:650;cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:.45rem;color:var(--deep);line-height:1.3}
+button.primary{color:var(--white);background:var(--leaf)}
+button.plain{border-color:transparent;background:transparent;text-decoration:underline;text-underline-offset:.2em}
+button:disabled{cursor:default;border-style:dashed}
+:focus-visible{outline:3px solid #111;outline-offset:3px;box-shadow:0 0 0 7px white}
+h1,h2,h3,.brand,.question,.title,.count{font-family:var(--serif);line-height:1.1;color:var(--deep)}
+h1{font-size:clamp(1.92rem,5vw,3.6rem);font-weight:600;letter-spacing:-.038em;text-wrap:balance}
+h2{font-size:clamp(1.6rem,4vw,2.15rem);font-weight:600;letter-spacing:-.02em}
+h3,.title{font-size:1.42rem;font-weight:bold}
+h1:focus,h2:focus{outline:none;box-shadow:none}
+svg{display:block;flex:none}
+svg.icon{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(100% - 2.4rem,63rem);margin-inline:auto}
+.flex{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+.between{justify-content:space-between}
+.center{justify-content:center}
+.stack>*+*{margin-top:.8rem}
+.label{color:var(--leaf);font-weight:700;letter-spacing:.04em}
+header{background:var(--deep);color:var(--paper);padding:.68rem 0;border-bottom:4px solid var(--gold)}
+.brand{display:inline-flex;align-items:center;gap:.5rem;font-size:1.42rem;color:var(--paper);font-weight:bold}
+.brand img{border-radius:50%;padding:2px;background:white}
+#hero{padding:2.15rem 0 1.8rem;position:relative}
+#hero .stack{position:relative}
+#hero h1{margin-top:.35rem}
+#hero p+div{margin-top:1.25rem}
+#hero p{text-wrap:pretty}
+#map{width:34%;position:absolute;right:0;top:50%;transform:translateY(-50%);pointer-events:none}
+#hero .stack{max-width:62%}
+#meter{border-block:1px solid #a7ad99;padding:1rem 0;margin-bottom:1rem}
+progress{display:block;height:10px;width:100%;border:0;appearance:none;background:#d8dac9;border-radius:8px;margin-top:.55rem}
+progress::-webkit-progress-bar{background:#d8dac9;border-radius:8px}
+progress::-webkit-progress-value{background:var(--leaf);border-radius:8px}
+progress::-moz-progress-bar{background:var(--leaf);border-radius:8px}
+#shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.entry{display:flex;align-items:stretch;gap:.65rem;flex-direction:column;justify-content:flex-start;text-align:left;background:var(--white);border:1px solid #b9c1ad;padding:1.1rem;position:relative;box-shadow:0 3px 0 #2c3f270c}
+.entry.available{border:2px solid var(--leaf);padding:calc(1.1rem - 1px)}
+.entry .info{color:var(--ink);font-weight:400;flex-grow:1;line-height:1.45}
+.entry .status{display:flex;align-items:center;gap:.5rem;font-weight:650;color:var(--leaf);border-top:1px solid #d9dece;padding-top:.7rem}
+.entry .num{font-variant-numeric:tabular-nums}
+.entry .time{font-weight:500}
+.entry.done{background:var(--soft)}
+footer{padding:1.5rem 0 2rem;border-top:1px solid var(--line);margin-top:1.7rem;color:var(--deep)}
+.notice{background:var(--white);border-left:4px solid var(--gold);padding:.8rem;margin-block:1rem}
+#session{padding-top:1.25rem}
+#session h1{font-size:clamp(1.8rem,4vw,2.6rem);margin-top:.3rem}
+#session .heading{padding-block:1.2rem}
+#place{font-size:1.12rem;line-height:1.4}
+.sessionGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:1.4rem;align-items:start}
+#clock{background:var(--deep);border-radius:15px;padding:1.2rem;color:var(--white);position:sticky;top:1rem;text-align:center}
+#clock .label{color:var(--paper);letter-spacing:0}
+#total{font-size:clamp(3.4rem,8vw,4.4rem);font-variant-numeric:tabular-nums;line-height:1.2;font-weight:600;letter-spacing:-.03em}
+#phase{border-block:1px solid #879784;padding:.8rem 0;margin:.8rem 0}
+#phase strong,#phase time{font-size:1.13rem}
+#next{margin-top:.4rem}
+#clock button{border:2px solid var(--paper);background:var(--paper);flex:1}
+#clock #rewind{background:transparent;color:var(--white)}
+#clock button:focus-visible{outline-color:white;box-shadow:0 0 0 2px var(--ink)}
+#prompts>p{margin-bottom:.85rem}
+details{border-radius:12px;background:var(--white);border:1px solid #b9c1ad;margin-bottom:.85rem}
+details[open]{border:2px solid var(--leaf)}
+summary{padding:1rem;list-style:none;color:var(--deep);border-radius:10px;display:flex;align-items:center;gap:.55rem;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:1.5rem;font-weight:500;line-height:1;margin-left:auto}
+details[open] summary:after{content:'−'}
+summary .duration{font-variant-numeric:tabular-nums;font-weight:500}
+details[open] summary{background:var(--soft);border-radius:10px 10px 0 0}
+.body{padding:1.05rem}
+.body ol{padding-left:1.6rem}
+.body li,.body .question,.option{font-size:1.13rem;line-height:1.5}
+.body li+li,.option+.option{margin-top:.7rem}
+.body li::marker,.option strong{font-weight:bold;color:var(--leaf)}
+.choices{padding:.9rem 0 0;border-top:1px solid var(--line);margin-top:1.1rem}
+.choices .label{margin-bottom:.55rem}
+#finish{margin-top:1.1rem}
+#finish button{flex-grow:1}
+dialog{width:min(100% - 2rem,32rem);max-width:none;max-height:calc(100dvh - 2rem);border:0;border-radius:14px;background:var(--white);color:var(--ink);padding:1.4rem;box-shadow:0 18px 80px #09130750;overflow:auto}
+dialog::backdrop{background:#162716a8}
+#bookCode{width:7.4em;letter-spacing:.28em;font-weight:bold;font-size:1.15rem}
+#warning{font-weight:bold;color:#842917}
+#warning:empty{display:none}
+#deck{padding:0}
+#deck .inner{padding:1rem 1.3rem 1.3rem}
+#deck .banner{background:var(--deep);color:var(--paper);font-weight:bold;padding:.65rem 1.3rem}
+#deck .banner button{min-width:52px;padding:.45rem}
+#deck .route{font-size:1.3rem;text-wrap:balance;font-family:var(--serif);font-style:italic;line-height:1.3}
+#deck .question{text-wrap:pretty;font-size:clamp(1.55rem,4vw,2rem);font-weight:bold;line-height:1.2}
+#deck .hint{border-left:4px solid var(--gold);padding:.6rem .8rem;background:var(--paper)}
+#deck nav{border-top:1px solid var(--line);padding-top:.9rem}
+#deck nav button{flex-grow:1}
+#smallClock{position:fixed;inset:0 0 auto;z-index:4;padding:.42rem 0;background:var(--deep);color:var(--paper);border-bottom:3px solid var(--gold)}
+#smallClock .flex{max-width:38rem}
+#remaining{font-variant-numeric:tabular-nums}
+html:has(#smallClock:not([hidden])){scroll-padding-top:6.75rem}
+#cardTimer:empty{display:none}
+#flash{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(hover:hover){button:hover:not(:disabled),summary:hover{background:var(--soft);color:var(--deep)}.entry:hover{box-shadow:0 0 0 2px var(--leaf)}button.primary:hover:not(:disabled){background:var(--deep);color:var(--white)}}
+@media(max-width:54rem){#shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.sessionGrid{grid-template-columns:1fr;gap:1rem}#clock{position:static;padding:1rem}#map{display:none}#hero .stack{max-width:none}#hero{padding:1.4rem 0}#total{font-size:3.15rem}#phase{margin:.55rem 0;padding:.55rem 0}}
+@media(max-width:36rem){.wrap{width:calc(100% - 1.75rem)}.brand{font-size:1.1rem}header .flex{gap:.25rem}.brand img{width:1.96rem;height:1.96rem}#hero .stack>*+*{margin-top:.6rem}#hero p+div{margin-top:.9rem}#shelf{grid-template-columns:1fr;gap:.8rem}.entry{padding:1rem;gap:.45rem}.entry.available{padding:calc(1rem - 1px)}#meter{padding:.85rem 0}#meter h2{font-size:1.45rem}button{padding:.5rem .68rem}#session{padding-top:.8rem}#session nav{gap:.35rem}#session .heading{padding:.8rem 0}summary{padding:.85rem .75rem;font-size:1rem;gap:.45rem}dialog{width:calc(100% - 1.4rem);padding:1rem}#deck .inner,#deck .banner{padding-inline:1rem}#deck .banner{padding-block:.55rem}.body{padding:.9rem}#clock #phase strong{font-size:1.05rem}}
+@media(max-width:21rem){#session nav button{flex-grow:1}#hero button{flex-grow:1}.brand{font-size:1rem}.brand img{display:none}}
+@media(max-width:23rem){.brand img{display:none}}
+@media(max-height:36rem){#clock{position:static}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap flex between"><span class="brand"><img src="data:image/png;base64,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" alt="" width="42" height="42">Wren &amp; Reason</span><span>HOST · Volume 04</span></div>
+</header>
+<main class="wrap">
+ <div id="flash" role="status" aria-live="polite"></div>
+ <p id="storageAlert" class="notice" hidden>Storage is off. This tab will keep your place until you close or reload it.</p>
+ <section id="home" aria-labelledby="bookTitle">
+ <div id="hero">
+  <svg id="map" viewBox="0 0 360 220" fill="none" aria-hidden="true">
+   <defs><clipPath id="oval"><ellipse cx="180" cy="110" rx="175" ry="106"/></clipPath></defs>
+   <g clip-path="url(#oval)">
+    <path fill="#e1e5d1" d="M0 0h360v220H0z"/>
+    <path fill="#eee6cd" d="M0 0h360v79Q254 55 168 98T0 82z"/>
+    <g stroke="#b5bea2" stroke-width="1.4">
+     <path d="M10 54Q39 34 64 47T108 74T149 66T189 18M3 45Q50 3 98 49T178 3M26 20Q56 3 91 23T130 45T159 0M210 5Q217 52 187 83T151 146T199 224M227 4Q226 58 202 82T164 136T218 223M238 5Q237 64 210 96T181 148T241 229M104 232Q77 169 40 174T-5 189M128 236Q102 160 57 157T-5 169M146 242Q107 131 48 143T-2 151M236 222Q276 174 331 179T379 149M225 213Q266 157 313 164T381 124M217 201Q263 144 308 149T369 94"/>
+    </g>
+    <path stroke="#fffaf0" stroke-width="17" d="M-5 113C84 71 126 157 192 123S238 60 365 85"/>
+    <path stroke="#d1b680" stroke-width="1.8" d="M-5 113C84 71 126 157 192 123S238 60 365 85"/>
+    <path d="M66 136C20 63 211 39 164 106S129 208 226 157S277 122 286 71" stroke="#425e3b" stroke-dasharray="5 8" stroke-linecap="round" stroke-width="4"/>
+   </g>
+   <circle cx="66" cy="136" r="11" fill="#fffdf7" stroke="#425e3b" stroke-width="4"/>
+   <path d="M286 83C286 83 262 57 262 44a24 24 0 0 1 48 0C310 57 286 83 286 83" fill="#2c3f27"/>
+   <circle cx="286" cy="44" r="9" fill="#f7f1e3"/>
+  </svg>
+  <div class="stack">
+   <p class="label">Session Companion</p>
+   <h1 id="bookTitle" tabindex="-1">How We Got There</h1>
+   <p>Pick a place. Take turns telling how you’d get there, then and now.</p>
+   <div class="flex"><button class="primary" id="begin">Try session 01</button><button id="access">Unlock all</button></div>
+   <p id="accessText">Sessions 01 and 02 are open. Find the code on page 184.</p>
+  </div>
+ </div>
+ <div id="meter">
+  <div class="flex between"><h2>Sessions</h2><span aria-live="polite" id="count">0 of 24 complete</span></div>
+  <progress id="progress" max="24" value="0" aria-label="Completed sessions"></progress>
+ </div>
+ <div id="shelf"></div>
+ <footer class="flex between"><span>HOST · Volume 04 · Eunju Song</span><button id="clear" class="plain">Reset progress</button></footer>
+ </section>
+ <section id="session" hidden aria-labelledby="sessionTitle">
+  <nav class="flex between"><button id="list"><span aria-hidden="true">←</span> All sessions</button><button id="showDeck" class="primary"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="3" width="13" height="16" rx="2"/><path d="M4 7v12q0 3 3 3h9m-4-14h5m-5 4h4"/></svg>Route cards</button></nav>
+  <div class="heading stack"><p id="folio" class="label"></p><h1 id="sessionTitle" tabindex="-1"></h1><p id="place"></p></div>
+  <div id="smallClock" hidden><div class="flex between wrap"><span><strong id="remaining"></strong> · <span id="whichStep"></span></span><button id="smallToggle">Pause</button></div></div>
+  <div class="sessionGrid">
+   <section id="clock" aria-label="Session timer">
+    <div class="label" id="timing">Session timer</div>
+    <div id="total" role="timer" aria-label="Session time remaining">25:00</div>
+    <div id="phase">
+     <div class="flex center"><strong id="phaseName"></strong><time id="left"></time></div>
+     <div id="next"></div>
+    </div>
+    <div class="flex"><button id="toggle">Start</button><button id="rewind">Reset</button></div>
+   </section>
+   <div>
+    <div id="prompts"></div>
+    <div class="flex" id="finish"><button id="mark" class="primary">Mark complete</button><button id="back">All sessions</button></div>
+   </div>
+  </div>
+  <footer>Wren &amp; Reason · How We Got There</footer>
+ </section>
+</main>
+<dialog id="gate" aria-labelledby="gateLabel">
+ <div class="stack">
+  <h2 id="gateLabel">Unlock all 24 sessions</h2>
+  <p id="bookTip">Find the four-digit code on the Digital Companion page of your HOST book, page 184.</p>
+  <label for="bookCode" class="label">Book code</label>
+  <div class="flex"><input id="bookCode" type="text" inputmode="numeric" pattern="[0-9]{4}" autocomplete="off" aria-describedby="bookTip warning" autofocus><button class="primary" id="unlock">Unlock</button></div>
+  <p id="warning" role="alert"></p>
+  <button class="plain" id="cancel">Cancel</button>
+ </div>
+</dialog>
+<dialog id="confirmReset" aria-labelledby="resetLabel">
+ <div class="stack">
+  <h2 id="resetLabel">Reset progress?</h2>
+  <p>This clears the check marks on this device. Your unlocked sessions will stay open.</p>
+  <div class="flex"><button id="keep" autofocus>Keep progress</button><button id="erase" class="primary">Reset progress</button></div>
+ </div>
+</dialog>
+<dialog id="deck" aria-labelledby="cardName">
+ <div class="banner flex between"><span id="cardName"></span><button id="closeDeck" aria-label="Close route cards" autofocus>Close</button></div>
+ <div class="inner stack">
+  <div class="stack" id="cardText" aria-live="polite" aria-atomic="true">
+   <p class="label" id="route"></p>
+   <h2 id="destination"></h2>
+   <p class="route" id="invitation"></p>
+   <p class="question" id="cardQ"></p>
+   <p class="hint" id="hint"></p>
+  </div>
+  <nav class="flex"><button id="turn" class="primary">Show card B</button></nav>
+  <div id="cardTimer" aria-live="polite"></div>
+ </div>
+</dialog>
+<script type="application/json" id="sessions">[{"n":1,"title":"In Time for the Mail","place":"The post office lobby","intro":"You have a letter to mail and just enough time to meet a friend in the lobby.","old":["Where did you set out from with your letter?","How did you carry it on a rainy day?","Which other errand fit neatly into that trip?","What could you see from the last corner before the post office?","What sound told you someone else had just come into the lobby?"],"now":["How would you get to the post office with a box under one arm?","Which part of the trip takes longer than people expect?","What would you pass if you came from the other end of the block?","Which entrance would you suggest to a friend with a cart?","Where in the lobby could you wait without getting in line?"],"pairs":[["I went straight from work.","I stopped at the store first."],["I take the ramp by the flagpole.","I come in from the parking lot."]],"meet":"At what point could both of you have seen the post office doors?","close":"What would you write on the back of an envelope to get me there?","cards":[{"q":"What did you hurry past to catch the last pickup?","hint":"Picture the last block."},{"q":"How would you guide me from the curb to our spot inside?","hint":"Give me one turn at a time."}]},{"n":2,"title":"Meet Me on This Side","place":"The near end of the footbridge","intro":"Two friends on opposite banks have both agreed to meet on “this side” of the bridge.","old":["Which bank did people in your neighborhood call “this side”?","How did you get down to the water from the main road?","What came into view first, the river or the bridge?","Where did you stop to look at the water on the way?","What name did you use for the far end of the bridge?"],"now":["Where should we start so the same end is near for both of us?","Which path gives you the longest look at the river?","How does the route change when the water is high?","What landmark would tell a visitor to leave the river path?","How would you let someone on the far bank know you had arrived?"],"pairs":[["I came down by the old mill.","I followed the bend in the river."],["I start from the picnic tables.","I take the trail from town."]],"meet":"Which landmark would put both travelers on the same bank?","close":"What would you call your end of the bridge from now on?","cards":[{"q":"Where did the path first bring you close enough to hear the river?","hint":"Listen for a change in sound."},{"q":"How would you tell me which end to meet you at without saying left or right?","hint":"Name a building on your bank."}]},{"n":3,"title":"Under the Station Clock","place":"The brass clock at the station","intro":"One of you is getting off a train and the other is coming in from the street.","old":["What was the first thing you saw when you stepped off the train?","How did you find your way from the platform to the main hall?","Where could you put down your bag for a minute along the way?","Where did the people coming to meet a train usually gather?","Where did you first catch sight of the clock hands?"],"now":["Which street would you take to get to the station entrance?","What would you use to tell one set of doors from another?","How do you get around the lines at the ticket machines?","What sign would you follow if the crowd hid the clock?","Where could a traveler coming into the hall spot you right away?"],"pairs":[["I followed the luggage carts.","I took the tunnel under the tracks."],["I enter by the taxi stand.","I cross the plaza to the main doors."]],"meet":"Where would you have caught your first glimpse of each other?","close":"What sound from the station would you take home with you?","cards":[{"q":"How did you pick out the person meeting you under the clock?","hint":"Look for a familiar coat."},{"q":"How would you get me to the clock with a suitcase on wheels?","hint":"Try the smoothest route."}]},{"n":4,"title":"Across from the Diner","place":"The bus stop opposite the diner","intro":"The bus stops on both sides of the street, and only one side takes you downtown.","old":["Where did you usually start your trip to the bus stop?","Which shop window did you always find time to look in?","How did you know which side of the street you needed?","What did you have ready by the time you reached the stop?","Where could you wait out a shower and still see the bus coming?"],"now":["How do you decide when to leave for the downtown bus?","Which crosswalk would you use if you started at the diner?","What do you see on the pole that tells you this is your stop?","Where do people make room for someone joining the line?","How far down the road can you see from the seat in the shelter?"],"pairs":[["I cut through the shopping arcade.","I went around by the flower shop."],["I cross at the light by the diner.","I come along the shaded sidewalk."]],"meet":"From which corner could you both check the direction of the bus?","close":"Which detail about the stop would you give a first-time rider?","cards":[{"q":"How did you describe the stop before anyone mentioned a route number?","hint":"Use a sign across the street."},{"q":"Where should I turn if I can see the diner but not the bus shelter?","hint":"Start with the nearest corner."}]},{"n":5,"title":"As Far as the Big Oak","place":"The wide oak at the fork","intro":"There are three oaks along the lane, but only one has a path on each side.","old":["From how far away could you pick out the big oak?","Which way did the lane slope as you came up to the fork?","What grew along the fence on the way there?","How did you tell one oak from another when the leaves were gone?","Who usually reached the fork first, and where did they wait?"],"now":["Where would you start a short trip to the oak today?","What has changed along the lane since the tree was smaller?","How would you describe the fork to someone coming downhill?","Which side of the trunk would you pick on a hot afternoon?","If I went one tree too far, what would give it away?"],"pairs":[["I came up the lane from the fields.","I took the path behind the houses."],["I follow the fence to the fork.","I go downhill from the water tower."]],"meet":"Which bend would give both travelers a view of the split in the lane?","close":"What nickname would help us find this particular oak again?","cards":[{"q":"What used to mark the last stretch of the lane before the fork?","hint":"Think of a gate or a gap."},{"q":"How would you guide me to the right oak in the middle of winter?","hint":"Describe the shape of a branch."}]},{"n":6,"title":"Music in the Park","place":"The park gazebo","intro":"The first notes of a concert reach the park gate before you can see the musicians.","old":["What did you bring along for an evening of music in the park?","Which gate made that load easiest to carry?","Where on the path did the music get louder?","What came between you and your first good look at the gazebo?","How did you find your group once everyone had spread out blankets?"],"now":["How much time would you allow to get from the gate to the gazebo?","Which way would you go with a folding chair?","Where does the paved path come closest to the music?","How would you find the gazebo if you got there before the band?","Where could we meet and still hear each other speak?"],"pairs":[["I went by the pond with my blanket.","I carried a chair down the hill."],["I stay on the wide loop.","I take the path past the swings."]],"meet":"Where could you both have stopped to hear a song on the way in?","close":"What would you like to hear just as you round the last bend?","cards":[{"q":"What did you follow through the park when you couldn't see the band?","hint":"Pick out a single instrument."},{"q":"Which way should we come in if the lawn is full of chairs?","hint":"Try a path around the edge."}]},{"n":7,"title":"Books Under One Arm","place":"The library return slot","intro":"A stack of books is due back today, and the library has more than one entrance.","old":["Where did you pick up the last book you needed to return?","How many blocks could you go before switching arms?","Who might have joined you on the way to the library?","What did you pass on the way up to the main doors?","Where did the books go when the library was closed?"],"now":["How would you carry a stack of heavy books across town?","What route would you take on a day when the sidewalks are wet?","Which entrance is closest to the book return?","What would you look for to tell the book return from a mailbox?","How would you get from the slot to a quiet place to sit?"],"pairs":[["I walked over after school.","I rode in with a neighbor."],["I bring the books by bike.","I roll my cart along the side path."]],"meet":"Which part of the building would you both pass with books still in hand?","close":"What little sound would tell you the trip was over?","cards":[{"q":"What landmark told you it was almost time to put those books down?","hint":"Look up beyond the stack."},{"q":"How would you direct me to the return slot after hours?","hint":"Begin at the locked front doors."}]},{"n":8,"title":"Before the Bread Cools","place":"The old bakery's front window","intro":"The morning loaves are cooling in the window, and a line is forming outside.","old":["How early did you set out for the first batch of bread?","What other shops were open on the way that early?","How far up the street did the smell of baking bread reach?","Which way did the line usually wind around the corner?","What did you see in the glass besides the bread?"],"now":["How would you find the old bakery if the sign had come down?","Which street gives you a view of the front window from a distance?","What difference does the morning traffic make to your route?","Where would you step aside to let someone leave with a large box?","How would you describe our spot to a friend at the back of the line?"],"pairs":[["I followed the smell up the alley.","I came down the row of shops."],["I take the early bus into town.","I go around the busy intersection."]],"meet":"Which shop would you both pass just before you reached the bakery?","close":"What would make you take the long way home with a warm loaf?","cards":[{"q":"What did you see on the way to the bakery before the town woke up?","hint":"Think of one light left on."},{"q":"How do I get from the corner to the window without cutting through the line?","hint":"Trace the line along the wall."}]},{"n":9,"title":"The Last Tomato Stand","place":"The last tomato stand at the market","intro":"At a market with two entrances, the last stand depends on where you come in.","old":["Where did you enter the market with your empty bag?","Which seller would call out a greeting as you went by?","What did you pick up before you got to the tomatoes?","How could you tell when you were near the end of the aisle?","Where did you set your bag while you chose the ripe ones?"],"now":["Which entrance puts the tomatoes last on your shopping trip?","How do you get from the flower stalls to the produce aisle?","Where can two people with carts pass each other?","What do you look for above the stalls on a crowded morning?","How would you know if I had waited at the wrong tomato stand?"],"pairs":[["I worked my way in from the square.","I started by the fish counter."],["I take the aisle with the red roof.","I follow the outside row of stalls."]],"meet":"Which stall would you both use to count down to the last one?","close":"What could we say in place of “last” to make our directions clearer?","cards":[{"q":"What was already in your bag by the time you reached the tomato stand?","hint":"Make a shopping list in order."},{"q":"Which way should I go if the first thing I see is a pile of tomatoes?","hint":"Tell me what comes next."}]},{"n":10,"title":"Down to the Ferry","place":"The ticket window at the landing","intro":"A breeze carries the sound of the ferry horn all the way up the hill.","old":["Where did you start your trip on a day you had to catch the ferry?","How did you get from the top of the hill to the landing?","Where could you see whether the ferry was in yet?","What did the wind do to your clothes on the last stretch?","How did you know which line was for tickets and which was for boarding?"],"now":["When would you set out to catch a ferry that leaves at noon?","What route would spare someone the steepest part of the hill?","Which way do the cars go when the road splits near the water?","Where can a passenger on foot find the ticket window?","What would you tell a friend to look for if the boat had just left?"],"pairs":[["I took the stone steps down.","I rode the bus along the shore."],["I follow the road in long curves.","I take the shuttle to the dock."]],"meet":"At what point on both trips could you hear the ticket clerk?","close":"What would you linger to watch if we had ten minutes to spare?","cards":[{"q":"What told you on the way down whether you had time for a cup of coffee?","hint":"Watch the boat across the water."},{"q":"How would you guide a cyclist to the ticket window from town?","hint":"Look for a place to park a bike."}]},{"n":11,"title":"Under the Marquee","place":"The movie theater entrance","intro":"The lights come on above the sidewalk as people arrive for the evening show.","old":["How did you work out when to leave for the movies?","What was the first part of the theater you could see down the street?","Where along the way did you stop for something to eat?","How did you find your friends when two lines formed outside?","Where did you wait if the earlier show was just letting out?"],"now":["Which way would you come if the main street were closed to cars?","Which turn brings you out under the lights?","What would you look for if the theater shared a building with shops?","How long would it take to get from the bus stop to the entrance?","Where can we stand together and still leave the doors clear?"],"pairs":[["I took the street with all the neon.","I came over from the corner cafe."],["I cross the plaza by the fountain.","I approach from the side street."]],"meet":"At what point would the lights have fallen across both your paths?","close":"What would you notice on this street only after dark?","cards":[{"q":"How far away could you make out the name of the movie in lights?","hint":"Start a block or two back."},{"q":"What would you put in a short message to get me to the right door?","hint":"Give me a sign and a turn."}]},{"n":12,"title":"The Gate with the Bell","place":"The community garden gate","intro":"A little bell hangs from the gate where neighbors bring seedlings to trade.","old":["What did you carry your seedlings in on the way to the garden?","Which path kept your seedlings from getting jostled?","What could you see growing above the fence as you came closer?","How did you know which gate visitors used?","Who might have looked up from a garden bed when the bell rang?"],"now":["Where could we meet to carry a tray of plants together?","Which way would we turn at the end of the row of houses?","What would you do differently if the path were muddy?","How can you tell the garden gate from the one by the tool shed?","Where would you set down the tray to open the latch?"],"pairs":[["I wheeled a wagon down the lane.","I carried a box along the fence."],["I go past the rain barrels.","I come around by the compost bins."]],"meet":"Which patch of garden could you both see before you opened the gate?","close":"What would you plant along the path to show people the way?","cards":[{"q":"How did you get a new plant all the way to the gate in one piece?","hint":"Think about the bumpiest spot."},{"q":"If the bell is quiet, what would point me to the garden entrance?","hint":"Look at the latch or the posts."}]},{"n":13,"title":"Before the First Pitch","place":"The ballpark ticket window","intro":"Somewhere beyond the fence, a bat cracks while you're still a block away.","old":["Where did you meet up with friends on the way to the game?","Which way did you head when you saw the field lights?","What could you hear of the game from outside the park?","How did you find the ticket window in a crowd?","If you got there early, where did you wait for the others?"],"now":["Which side of the park would you approach on a busy evening?","How much time would you allow from the bus stop or parking lot?","What would you pass on the way around the outfield fence?","How would you tell the ticket line from the line to get in?","What would you wave so a friend could spot you by the window?"],"pairs":[["I cut across the schoolyard.","I went the long way with the team."],["I head toward the tallest lights.","I follow the jerseys around the block."]],"meet":"Where could you both hear the game before you could see the field?","close":"What would you shout to a friend who was one gate too far down?","cards":[{"q":"What told you it was game day on the way to the park?","hint":"Think of the front porches."},{"q":"How would you guide a late arrival to your spot in line?","hint":"Pick a landmark above the crowd."}]},{"n":14,"title":"Down to the Dock","place":"The blue bench on the lake dock","intro":"A gap in the trees gives you your first glimpse of the lake.","old":["Where did the road to the lake leave town?","What did you pack for the trip down to the dock?","How could you tell the lake was close, even with the trees in the way?","Where did you first feel the boards of the dock under you?","What did you do with your things when you reached the bench?"],"now":["Which path to the dock would you take with a full picnic basket?","Where would you stop for a look at the water?","What marks the turn for the public dock today?","How far along the dock do you go before you reach the bench?","Which way would you face to see a friend coming down the hill?"],"pairs":[["I took the lane behind the cabins.","I came over from the boat ramp."],["I wind down through the pines.","I stay on the level shore path."]],"meet":"From what point on both trips could you see the whole dock?","close":"Which part of that trip would you stretch out a little longer?","cards":[{"q":"What was the last thing you passed on land before you reached the dock?","hint":"Picture the water's edge."},{"q":"How would you describe the way to the bench from out on the lake?","hint":"Look back toward the shore."}]},{"n":15,"title":"Two Loads to Go","place":"The laundromat's folding table","intro":"With both hands full, you have a good reason to choose one door over another.","old":["What day of the week did you usually head to the laundromat?","How did you carry the wash from your door to the street?","Where did you stop to shift the weight of a heavy load?","What was right next door to the laundromat?","How did you get a basket through the entrance?"],"now":["What do you use to move a week's wash across town?","Where would you get off the bus or unload a car with two full bags?","Which stretch of sidewalk would you choose with a rolling cart?","How would you recognize the place from across the street?","Once inside, how would you get to the table without weaving through carts?"],"pairs":[["I bundled it all in a sheet.","I made two trips with a basket."],["I come in through the wide back door.","I use the ramp out front."]],"meet":"At which doorway would both of you welcome an extra pair of hands?","close":"What small kindness along the way would stay with you?","cards":[{"q":"How did a heavy load of towels change the way you got there?","hint":"Think about hills and stops."},{"q":"What directions would you give someone pushing a laundry cart?","hint":"Start with the smoothest block."}]},{"n":16,"title":"A Lap Around the Fountain","place":"The fountain in the town square","intro":"You both said you'd meet by the fountain, and the fountain is round.","old":["Which corner of the square did you usually come in from?","What shop did you look for as you crossed into the square?","How far off could you hear the splash of water?","What did people call the different sides of the fountain?","Where did you look first if your friend wasn't in sight?"],"now":["How would you describe your side of the fountain in a short message?","Which way around the square would you go if there were stalls in the middle?","What can you see over the fountain from the far side of the square?","How would you pick a spot with a clear view of the entrances?","If the water is off today, what would draw your eye instead?"],"pairs":[["I came in under the clock.","I crossed from the corner store."],["I go around by the cafe tables.","I take the path between the planters."]],"meet":"Which building could both travelers use to name the same side of the fountain?","close":"What would our group call that spot if we made up a name for it?","cards":[{"q":"What did you pass on your way around the rim to find a friend?","hint":"Go halfway around in your mind."},{"q":"How could someone on the other side of the water find you today?","hint":"Name the view behind you."}]},{"n":17,"title":"The Last Booth","place":"The corner booth at the diner","intro":"You can see the red vinyl seats through the window long before you can smell the coffee.","old":["When did you make the trip to the diner most often?","What else was open along the road at that hour?","From which direction could you see the sign best?","Who usually made it to the door ahead of you?","How did you get from the door to the booth when the counter was full?"],"now":["Where would you start a trip to the diner after a long day?","How does the lunch rush change your choice of streets?","Where's a good place to get dropped off near the entrance?","What do you see in the windows as you come up to the door?","How would you steer a friend to the corner booth from inside the diner?"],"pairs":[["I came down the alley on my break.","I took the bus to the newsstand."],["I take the quiet street out back.","I go past the shops on the avenue."]],"meet":"What could someone sitting in the booth see of both approaches?","close":"Whose arrival would you know just by the way the door swung open?","cards":[{"q":"What told you from the road that the diner was still serving?","hint":"Think of a light or a sign."},{"q":"How would you guide a friend to the booth without getting up?","hint":"Try the view from your seat."}]},{"n":18,"title":"Towels on the Fence","place":"The gate to the public pool","intro":"A row of bright towels hangs over the fence, each one marking somebody's spot.","old":["How did you carry a towel and a change of clothes to the pool?","Where did friends join you on the way over?","Which part of the trip was hottest underfoot?","What could you hear from the next street over?","When the line was long, how far back from the gate did it reach?"],"now":["Which route would give you the most shade on a hot afternoon?","How can you tell when you get to the side of the park with the pool?","How long does it take to get from the nearest stop to the gate?","What would you pass if you followed the fence from the shallow end?","Where could a friend wait out of the way of the line?"],"pairs":[["I followed the sound of the whistle.","I watched for a flash of blue."],["I go by the shady tennis courts.","I come straight across the grass."]],"meet":"At what spot on both routes would you first hear people in the water?","close":"Which towel on that fence would make you stop and look for its owner?","cards":[{"q":"Where did you slow down on the way to the pool, even on a hot day?","hint":"Think of a welcome patch of shade."},{"q":"How would you help a newcomer find the gate from outside the fence?","hint":"Start at one end of the pool."}]},{"n":19,"title":"Under the Great Arch","place":"The arch at the museum entrance","intro":"As the bus rounds the corner, a stone arch fills your window.","old":["Who gave you directions for your first trip to the museum?","What did you see on the block before the museum came into view?","How did you decide which entrance to try?","What happened to the street noise as you went under the arch?","If you arrived together, where did your group gather?"],"now":["What name or address would you use to look up the entrance today?","Which way would you go from the nearest transit stop?","How would you get to the arch without taking any stairs?","What would tell you the difference between the main door and the gift shop?","Where under the arch would you wait on a rainy day?"],"pairs":[["I went by the picture on a postcard.","I asked the bus driver where to turn."],["I follow the banners up the block.","I turn at the outdoor sculpture."]],"meet":"Where could you pause on either trip to see the arch from top to bottom?","close":"Which detail would you put on a postcard of the way in?","cards":[{"q":"What made you look up as you got close to the museum?","hint":"Picture the front of the building."},{"q":"How would you lead a friend from the curb to cover in the rain?","hint":"Look for an awning or a roof."}]},{"n":20,"title":"Buckets of Sunflowers","place":"The flower stand on the corner","intro":"The flower seller sets out a row of sunflowers just as the first bus pulls up.","old":["What other errand used to bring you past the flower stand?","Which street did you take to get there before the best bunches sold out?","What could you smell as you got close to the corner?","How did the stand look from the opposite sidewalk?","Where did you wait while the seller wrapped a bouquet?"],"now":["What time would you head out to catch the stand as it opens?","Which way would you come if you were also picking up groceries?","What would you look for if the flower buckets had moved indoors?","How close could you get to the stand on the bus?","Which side would you approach to stay clear of the delivery carts?"],"pairs":[["I passed the fruit stalls on the way.","I came down from the tailor's shop."],["I save the flowers for my last stop.","I go there first for the best pick."]],"meet":"Which shop near the stand would you both mention when giving directions?","close":"What color would you tell us to look for as we turned the corner?","cards":[{"q":"When did you know you were close enough to pick out a bunch?","hint":"Think of the view down the block."},{"q":"On a windy day, which way would you come up to the stand?","hint":"Picture the sheltered side."}]},{"n":21,"title":"One More Bend","place":"The stone wall at the overlook","intro":"Every bend on the hill promises a view, and then there's one more bend.","old":["Where did the climb to the overlook begin?","What did people call the sharpest turn on that hill?","At what point did the houses below start to look small?","Where did you stop to let someone catch up?","What did you spot first when you got to the stone wall?"],"now":["Which road or trail would you take for a gentler climb?","How much daylight would you allow for the trip up?","Where could you pull over for a first look at the valley?","What marks the last turn before the overlook?","How would you find our stretch of wall on a busy evening?"],"pairs":[["I took the steep way past the farms.","I rode up the winding road."],["I come up on the hilltop shuttle.","I follow the long ridge trail."]],"meet":"Which turn from either journey could you point out from the wall?","close":"What tiny detail down below would you like the rest of us to see?","cards":[{"q":"What made you think the next bend would be the last one?","hint":"Picture a gap in the trees."},{"q":"How would you give directions up the hill on a foggy day?","hint":"Choose a marker close to the road."}]},{"n":22,"title":"Five Minutes to Curtain","place":"The music hall lobby clock","intro":"There's just enough time to find each other under the clock before the lights dim.","old":["What time did you leave for an evening at the music hall?","Who set the pace on the way there?","Which stretch of the trip seemed to take forever?","What did the street outside the hall look like before a show?","When did you first see the clock above all those coats and hats?"],"now":["How early would you set out to have time for a chat in the lobby?","If you missed your stop, how would you get back to the hall?","Which door would you choose if the line stretched around the corner?","What sound would lead you from the entrance toward the auditorium?","How would you direct a friend from the box office to the clock?"],"pairs":[["I waited for the evening bus.","I shared a cab with neighbors."],["I use the doors under the canopy.","I come in by the box office."]],"meet":"Where could people on both trips stop to check how much time they had left?","close":"What would you say in that last minute before the lights went down?","cards":[{"q":"Where did you first run into other people dressed for the show?","hint":"Picture the crowd gathering."},{"q":"How would you spot your party under the clock in a packed lobby?","hint":"Choose a wave or a hat."}]},{"n":23,"title":"A Roof by the Creek","place":"The picnic shelter by the creek","intro":"You feel the first drops of rain on your sleeve just as the roof comes into view.","old":["What did you bring along to share at a picnic by the creek?","How did you keep a dish steady on the trip over?","Which path did you take when the grass was wet?","How did you tell one picnic shelter from another?","What did the rain sound like when you got under the roof?"],"now":["Where would you unload a cooler if the weather turned?","How would you find the right shelter on the park map?","Which route would keep a cart out of the mud?","What would you pass between the creek crossing and the covered tables?","Where would you wait so you could flag down the next arrivals?"],"pairs":[["I kept to the gravel by the creek.","I went the long way on the sidewalk."],["I follow the numbered signs.","I turn at the little footbridge."]],"meet":"Where could you both have stopped to stay dry for a minute?","close":"What would you be glad to see on the table when you came in out of the rain?","cards":[{"q":"What did you watch for on the way to the shelter with a full dish?","hint":"Think about dips in the path."},{"q":"How would you guide a friend to the shelter from the far bank of the creek?","hint":"Start with a way across."}]},{"n":24,"title":"A Light on the Point","place":"The gate at the lighthouse","intro":"The lighthouse slips out of sight behind the warehouses just when you think you're close.","old":["Where along the waterfront did you start toward the lighthouse?","How did the wind change as you went out toward the point?","What was the last building you passed before the open water?","When the tower slipped out of view, what did you follow?","What could you see through the gate when you got there?"],"now":["Where would you join the waterfront path today?","Which stretch would you choose for a close look at the boats?","How far is it from the last shop to the lighthouse gate?","Which landmark would help you find the path again after a detour?","What would you tell someone who could see the tower but not the gate?"],"pairs":[["I kept the harbor on my left.","I followed the old warehouse wall."],["I go around the marina.","I take the boardwalk past the pier."]],"meet":"Where along the water did the tower come back into view on both trips?","close":"From the gate, which part of our two journeys would you point out first?","cards":[{"q":"What did you use to find your way when the tower was hidden?","hint":"Listen for a sound from the docks."},{"q":"How would you describe the last turn before the lighthouse gate?","hint":"Pick something at eye level."}]}]</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('sessions').textContent);
+const labels=['The Older Route',"Today's Route" ,'Where the Roads Meet','Closing'];
+const lengths=[480,480,360,180],ends=lengths.map((v,i)=>lengths.slice(0,i+1).reduce((a,b)=>a+b,0)),full=ends[3];
+const pad=n=>String(n).padStart(2,'0');
+const fmt=s=>pad(Math.floor(s/60))+':'+pad(s%60);
+const txt=(id,s)=>{if($(id).textContent!==s)$(id).textContent=s};
+const speak=s=>txt('flash',s);
+const elem=(tag,cls,text)=>{const a=document.createElement(tag);a.className=cls;a.textContent=text;return a};
+const key='wren.host.vol04.progress.v1';
+let unlocked=false,done=new Set(),current=null,pending=0,side=0;
+try {
+ const saved=JSON.parse(localStorage.getItem(key)||'{}');
+ unlocked=saved.unlocked===true;
+ if(Array.isArray(saved.done))done=new Set(saved.done.filter(n=>Number.isInteger(n)&&n>=1&&n<=(unlocked?24:2)));
+}catch{$('storageAlert').hidden=false}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify({unlocked,done:[...done]}))}
+ catch{$('storageAlert').hidden=false}
+}
+function icon(kind){
+ const paths={open:'M4 12h16m-7-7 7 7-7 7',lock:'M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2m1 0V8a5 5 0 0 1 10 0v2m-5 5v2',done:'M3 12l6 6L21 6'};
+ return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[kind]+'"/></svg>';
+}
+function draw(){
+ txt('count',done.size+' of 24 complete');
+ $('progress').value=done.size;
+ $('access').hidden=unlocked;
+ txt('accessText',unlocked?'All 24 sessions and 48 route cards are open.':'Sessions 01 and 02 are open. Find the code on page 184.');
+ const first=data.find(d=>(unlocked||d.n<=2)&&!done.has(d.n))?.n||1;
+ txt('begin',(first===1&&!done.has(1)?'Try':'Open')+' session '+pad(first));
+ $('begin').onclick=()=>openSession(first);
+ $('shelf').replaceChildren();
+ data.forEach(d=>{
+  const allow=unlocked||d.n<=2,finished=done.has(d.n);
+  const b=elem('button','entry'+(allow?' available':'')+(finished?' done':''),'');
+  b.id='s'+d.n;
+  const row=elem('span','flex between label','');
+  row.append(elem('span','num','Session '+pad(d.n)),elem('span','time','25 min'));
+  const status=elem('span','status','');
+  status.innerHTML=icon(finished?'done':allow?'open':'lock')+(finished?'Complete · Open again':allow?'Open session':'Locked · Enter code');
+  b.append(row,elem('span','title',d.title),elem('span','info',d.intro),status);
+  b.onclick=()=>openSession(d.n);
+  $('shelf').append(b);
+ });
+}
+function askCode(n){
+ pending=n;
+ $('bookCode').value='';
+ $('bookCode').removeAttribute('aria-invalid');
+ txt('warning','');
+ $('gate').showModal();
+}
+function check(){
+ if($('bookCode').value.trim()!=='4104'){
+  txt('warning','That code didn’t match. Check the four digits on page 184 and try again.');
+  $('bookCode').setAttribute('aria-invalid','true');
+  $('bookCode').focus();
+  $('bookCode').select();
+  return;
+ }
+ unlocked=true;save();$('gate').close();draw();
+ if(pending)openSession(pending);
+ else{$('begin').focus();speak('All 24 sessions are now open.')}
+}
+$('access').onclick=()=>askCode(0);
+$('unlock').onclick=check;
+$('bookCode').onkeydown=e=>{if(e.key==='Enter')check()};
+$('cancel').onclick=()=>$('gate').close();
+$('clear').onclick=()=>$('confirmReset').showModal();
+$('keep').onclick=()=>$('confirmReset').close();
+$('erase').onclick=()=>{done.clear();save();$('confirmReset').close();draw();speak('All check marks cleared.')};
+function prompts(d){
+ const p=$('prompts');
+ p.replaceChildren(elem('p','','Open any step. Pick one question at a time. It’s fine to listen or pass.'));
+ labels.forEach((name,i)=>{
+  const part=elem('details','','');
+  part.id='step'+i;part.open=i===0;
+  const head=elem('summary','','');
+  head.append(elem('span','',(i+1)+'. '+name),elem('span','duration',fmt(lengths[i])));
+  const inner=elem('div','body stack','');
+  if(i<2){
+   const qs=elem('ol','','');
+   (i===0?d.old:d.now).forEach(q=>qs.append(elem('li','',q)));
+   const choices=elem('div','choices','');
+   choices.append(elem('p','label','Need a starting point? Try either one.'));
+   d.pairs[i].forEach((sentence,j)=>{
+    const line=elem('p','option','');
+    line.append(elem('strong','',j?'B. ':'A. '),elem('span','',sentence));choices.append(line);
+   });
+   inner.append(qs,choices);
+  }else{
+   inner.append(elem('h3','',i===2?'Where the Two Roads Meet':'Last look around the circle'),elem('p','question',i===2?d.meet:d.close));
+  }
+  part.append(head,inner);p.append(part);
+ });
+}
+let above=false;
+function compact(){
+ $('smallClock').hidden=!(current&&clock&&above&&(clock.started||clock.ms===0));
+}
+new IntersectionObserver(([entry])=>{
+ above=entry.boundingClientRect.bottom<=0;
+ compact();
+},{threshold:0}).observe($('clock'));
+const clocks=new Map();
+let clock,interval=null,active=-1;
+function updateClock(){
+ if(!current||!clock)return;
+ if(clock.end!==null){
+  clock.ms=Math.max(0,clock.end-Date.now());
+  if(!clock.ms)stop();
+ }
+ const rest=Math.ceil(clock.ms/1000),elapsed=full-rest,step=ends.findIndex(end=>end>elapsed);
+ txt('timing',!rest?'Time':clock.end!==null?'Time remaining':!clock.started?'Session timer':'Paused');
+ if($('total').textContent!==fmt(rest))txt('total',fmt(rest));txt('toggle',!rest?'Start again':clock.end!==null?'Pause':!clock.started?'Start':'Resume');
+ txt('phaseName',rest?labels[step]:'All four steps complete');
+ txt('left',rest?fmt(ends[step]-elapsed):'');
+ txt('next',!rest?'Take a moment to finish.':step<3?'Next: '+labels[step+1]:'Next: Finish the session');
+ txt('remaining',rest?fmt(rest):'Time');txt('whichStep',rest?'Step '+(step+1)+' of 4':'Finished');
+ txt('smallToggle',$('toggle').textContent);
+ compact();
+ if(step!==active){
+  active=step;
+  if(rest)$('step'+step).open=true;
+  const status=rest?'Step '+(step+1)+' of 4. '+labels[step]+'. '+$('next').textContent:'Time. All four steps complete.';
+  txt('cardTimer',clock.started?'Timer · '+status:'');speak(status);
+ }
+}
+function stop(){
+ if(interval!==null)clearInterval(interval);
+ interval=null;
+ if(clock)clock.end=null;
+}
+function pause(){updateClock();stop();updateClock()}
+$('toggle').onclick=()=>{
+ if(clock.end!==null){pause();speak('Timer paused.');return}
+ if(!clock.ms)clock.ms=full*1000;
+ clock.end=Date.now()+clock.ms;clock.started=true;active=-1;
+ interval=setInterval(updateClock,250);updateClock();speak('Timer running. '+$('phaseName').textContent);
+};
+$('smallToggle').onclick=()=>$('toggle').click();
+$('rewind').onclick=()=>{stop();clock.started=false;clock.ms=full*1000;active=-1;updateClock();speak('Timer reset to 25 minutes.')};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateClock()});
+function markLabel(){
+ const complete=done.has(current.n);
+ txt('mark',complete?'Completed · Undo':'Mark complete');
+ $('mark').setAttribute('aria-pressed',String(complete));
+}
+$('mark').onclick=()=>{
+ const n=current.n;
+ if(done.has(n))done.delete(n);else{done.add(n);pause()}
+ save();markLabel();speak('Session '+pad(n)+(done.has(n)?' marked complete.':' marked incomplete.')+' '+done.size+' of 24 complete.');
+};
+function openSession(n){
+ if(n>2&&!unlocked){askCode(n);return}
+ current=data[n-1];
+ $('home').hidden=true;$('session').hidden=false;
+ txt('folio','Session '+pad(n)+' · Page '+(16+6*(n-1)));
+ txt('sessionTitle',current.title);
+ $('place').replaceChildren(elem('strong','','Meeting place: '),elem('span','',current.place));
+ prompts(current);markLabel();
+ if(!clocks.has(n))clocks.set(n,{ms:full*1000,end:null});
+ above=false;clock=clocks.get(n);active=-1;updateClock();
+ $('sessionTitle').focus();window.scrollTo(0,0);
+}
+function home(){
+ const n=current.n;
+ pause();current=null;clock=null;compact();draw();$('session').hidden=true;$('home').hidden=false;
+ $('s'+n).focus();$('s'+n).scrollIntoView({block:'center'});
+}
+$('back').onclick=$('list').onclick=home;
+function card(){
+ const model=current.cards[side];
+ txt('cardName','Session '+pad(current.n)+' · Card '+(side?'B':'A'));
+ txt('route','ROUTE CARD '+(side?'B':'A')+' · '+labels[side]);
+ txt('destination',current.place);
+ txt('invitation',side?'Ask me how we get there now':'Ask me how we used to get there');
+ txt('cardQ',model.q);
+ $('hint').replaceChildren(elem('strong','','Hint: '),elem('span','',model.hint));
+ txt('turn',side?'Show card A':'Show card B');
+ $('deck').scrollTop=0;
+}
+$('showDeck').onclick=()=>{side=0;card();$('deck').showModal()};
+$('turn').onclick=()=>{side=1-side;card()};
+$('closeDeck').onclick=()=>$('deck').close();
+draw();
+</script>
+</body>
+</html>
