@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; font-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#F7F1E3">
+<link rel="icon" href="data:,">
+<title>A Sound to Start the Story · HOST Volume 05 · Session Companion</title>
+<style>
+:root {
+ --paper:#F7F1E3;--leaf:#425E3B;--deep:#2C3F27;--gold:#A5762F;
+ --ink:#232B22;--milk:#FFFDF7;--tint:#E9EDDD;--line:#B7BDAB;--sun:#F9D58E;
+ --serif:Georgia,"Times New Roman",serif;
+ color:var(--ink);background:var(--paper);font:112.5%/1.46 system-ui,sans-serif;
+ overflow-wrap:anywhere;color-scheme:light;
+}
+* {box-sizing:border-box}
+body,p,h1,h2,h3,h4,figure,blockquote,ul {margin:0}
+[hidden] {display:none!important}
+html {scroll-padding-top:1rem}
+html.compact {scroll-padding-top:5.8rem}
+body:has(dialog[open]) {overflow:hidden}
+main,section,article,aside,div,span {min-width:0}
+button,input,textarea {
+ color:inherit;font:inherit;background:var(--milk);border:2px solid var(--leaf);
+ max-width:100%;min-width:52px;min-height:52px;border-radius:.45rem;padding:.55rem .9rem;
+}
+button {display:inline-flex;align-items:center;justify-content:center;gap:.52rem;cursor:pointer;
+ font-weight:670;text-align:center;line-height:1.25;touch-action:manipulation;color:var(--deep)}
+button:hover {background:var(--tint)}
+button:active {box-shadow:inset 0 0 0 2px var(--gold)}
+button.solid {color:var(--milk);background:var(--leaf);border-color:var(--leaf)}
+button.solid:hover {background:var(--deep)}
+button.light {background:var(--sun);border-color:var(--sun);color:var(--ink)}
+button.light:hover {background:var(--milk)}
+button.quiet {background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:.23em}
+button.quiet:hover {background:var(--tint)}
+:focus-visible {outline:3px solid #111;outline-offset:3px;box-shadow:0 0 0 7px white}
+[tabindex="-1"]:focus {outline:none;box-shadow:none}
+h1,h2,h3,h4,.book,.brand,.label {font-family:var(--serif);font-weight:700;line-height:1.08;color:var(--deep)}
+h1,.book {font-size:clamp(2.12rem,5.3vw,3.6rem);letter-spacing:-.03em;text-wrap:balance}
+h2 {font-size:clamp(1.75rem,3.55vw,2.25rem);letter-spacing:-.025em}
+h3 {font-size:1.52rem}
+h4 {font-size:1.28rem}
+.frame {width:min(65rem,92%);margin-inline:auto}
+.row,.mast,.desk,.actions,.tools,.progress,.tail,.foot,.nav {display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.mast,.tools,.foot,.nav,.tail {justify-content:space-between}
+.mast {padding-block:1rem;margin-bottom:1.15rem;border-bottom:1px solid var(--line);color:var(--deep)}
+.brand {font-size:1.45rem;letter-spacing:-.04em;display:flex;align-items:center;gap:.32rem}
+.brand svg {height:1.65rem;width:1.65rem}
+.edition {font-weight:650;letter-spacing:.025em}
+.edition::before {content:"";display:inline-block;width:.61rem;height:.61rem;border-radius:50%;background:var(--gold);margin-right:.4rem}
+#storageIssue {border:2px solid var(--gold);margin-bottom:1rem;padding:.65rem;background:var(--milk)}
+.hero {display:grid;grid-template-columns:1.5fr 1fr;color:var(--milk);background:var(--deep);
+ align-items:center;gap:1.4rem;padding:clamp(1rem,3.2vw,2.65rem);border-radius:1rem .12rem 1rem .12rem}
+.kicker,.folio,.eyebrow {color:var(--leaf);font-weight:680;letter-spacing:.035em}
+.kicker {color:var(--sun);margin-bottom:.6rem}
+.hero h1,.hero h2 {color:inherit}
+.hero p.intro {margin-block:.85rem 1.2rem;max-width:36em;font-size:1.09rem}
+.hero svg {display:block;width:100%;height:auto;max-height:17.5rem}
+.hero .quiet {color:var(--milk)}
+.hero .quiet:hover {background:var(--leaf)}
+.progress {gap:1.2rem;margin-block:1.35rem 1.9rem;justify-content:space-between;font-weight:600}
+progress {min-width:5rem;height:.69rem;flex:auto;appearance:none;border:0;border-radius:2rem;overflow:hidden;
+ color:var(--leaf);background:#D5D8C7;accent-color:var(--leaf)}
+progress::-webkit-progress-bar {background:#D5D8C7}
+progress::-webkit-progress-value {background:var(--leaf)}
+progress::-moz-progress-bar {background:var(--leaf)}
+.tools {margin-block:.8rem}
+.tools p {color:var(--deep)}
+#tiles {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.tile {display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:.61rem;
+ text-align:left;font-weight:400;line-height:1.4;background:var(--milk);color:var(--ink);
+ border:1px solid var(--line);border-radius:.21rem .8rem .21rem .8rem;padding:1.15rem}
+.tile:hover {background:#FFFAE8;box-shadow:0 0 0 1px var(--leaf)}
+.tile.open {border-color:var(--leaf);box-shadow:inset 0 4px 0 var(--leaf)}
+.tile.finished {background:var(--tint)}
+.tile .row {justify-content:space-between;color:var(--leaf)}
+.tile .label {font-size:1.52rem;letter-spacing:-.015em}
+.tile .blurb {padding-bottom:.3rem;font-size:1.04rem}
+.tile .tail {border-top:1px solid var(--line);padding-top:.8rem;margin-top:auto;font-weight:650;color:var(--deep)}
+.icon {width:1.24rem;height:1.24rem;flex:none;vertical-align:middle}
+.tail .icon {margin-right:.25rem}
+.foot {border-top:1px solid var(--line);margin-top:2rem;padding-block:1.1rem 2rem;color:var(--deep)}
+.foot p {max-width:40em}
+.nav {margin-bottom:1rem}
+.nav .quiet {padding-inline:.28rem}
+.desk {display:grid;grid-template-columns:minmax(16rem,20.7rem) minmax(0,1fr);gap:1.5rem;align-items:start}
+.head {margin-bottom:1.2rem}
+.head h1 {margin-top:.18rem}
+.timer {padding:1.25rem;border-radius:1rem .2rem 1rem .2rem;background:var(--deep);color:var(--milk);
+ text-align:center;position:sticky;top:1rem}
+.timer h2 {color:var(--sun);font-size:1.43rem;letter-spacing:normal}
+#digits {font-size:clamp(3rem,5.4vw,4rem);font-weight:600;line-height:1.16;
+ font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin-block:.25rem}
+#step {font-size:1.13rem;font-weight:650}
+#nextStep {margin-top:.15rem}
+.timer .actions {justify-content:center;margin-top:1rem;gap:.6rem}
+.timer .actions button {flex:1 1 auto}
+#bar {height:.52rem;border-radius:2rem;background:#909C84;margin-block:.85rem;overflow:hidden}
+#fill {height:100%;background:var(--sun);width:0}
+.timer .quiet {color:inherit;margin-top:.25rem}
+.timer .quiet:hover {background:var(--leaf)}
+#mini {position:fixed;top:0;left:0;right:0;display:flex;gap:.6rem;align-items:center;justify-content:space-between;
+ background:var(--deep);color:var(--milk);z-index:8;padding:.52rem .7rem;box-shadow:0 3px 0 var(--gold)}
+#quickTime {font-weight:650;font-variant-numeric:tabular-nums}
+#mini button {padding:.4rem .62rem;flex:none}
+.script {display:grid;gap:1.1rem}
+.sheet {border:1px solid var(--line);background:var(--milk);border-radius:.55rem;padding:clamp(1rem,2.4vw,1.75rem)}
+.sheet .eyebrow {margin-bottom:.42rem}
+.sheet h2 {margin-bottom:.75rem}
+.sheet h3,.sheet h4 {margin-block:1.15rem .55rem}
+.sheet p+p {margin-top:.65rem}
+#opening {border-top:.35rem solid var(--gold)}
+#cue {font:1.58rem/1.28 var(--serif);margin:.66rem 0 1rem}
+.sheet ul {padding-left:1.35rem;font-size:1.13rem;line-height:1.45}
+.sheet li {padding-left:.23rem;margin-top:.7rem}
+.sheet li::marker {color:var(--leaf)}
+#story,#last,#carry,#bridge {font:1.29rem/1.42 var(--serif)}
+#bridge {margin-top:1rem;border-top:1px solid var(--line);padding-top:1rem}
+.frameLines {display:grid;gap:.5rem;margin:1rem 0}
+.frameLines div {display:flex;gap:.55rem;align-items:baseline;flex-wrap:wrap}
+.frameLines dt {color:var(--deep);font-weight:650}
+.frameLines dd {flex:1 1 5rem;border-bottom:1px solid var(--leaf);min-width:0;min-height:1.45em;margin:0;white-space:pre-wrap}
+#story {background:var(--tint);padding:1rem;border-left:4px solid var(--leaf)}
+#cardFields {display:grid;gap:.8rem;margin-block:.95rem}
+label {display:block;color:var(--deep);font-weight:650}
+textarea {display:block;resize:vertical;background:white;margin-top:.3rem;padding:.55rem;width:100%;font-weight:400}
+#saveNote,#result,#unlockText {font-weight:650;color:var(--deep)}
+#finish .actions {margin-top:1.2rem}
+#result {margin-top:.65rem}
+dialog {color:var(--ink);background:var(--milk);width:min(26rem,94%);max-height:92dvh;
+ padding:clamp(1rem,4vw,1.7rem);border:2px solid var(--leaf);border-radius:.8rem}
+dialog::backdrop {background:rgba(26,39,24,.68)}
+dialog p {margin-block:.7rem}
+dialog .actions {margin-top:1.1rem}
+#code {width:100%;font-size:1.44rem;text-align:center;letter-spacing:.23em;margin-top:.42rem;background:white}
+#wrong {color:#792A19;font-weight:650}
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:57rem) {
+ #tiles {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero {grid-template-columns:1.68fr 1fr;gap:.6rem}
+ .desk {grid-template-columns:17rem minmax(0,1fr);gap:1rem}
+}
+@media(max-width:45rem) {
+ .desk {grid-template-columns:minmax(0,1fr)}
+ .timer {position:static;padding:1rem}
+ .timer .actions button {flex:1}
+ #digits {font-size:3.25rem}
+ .hero {grid-template-columns:minmax(0,1fr);position:relative}
+ .hero svg {position:absolute;width:5.55rem;right:.9rem;top:.9rem}
+ .hero h1 {padding-right:5.3rem}
+ .hero p.intro {font-size:1.04rem}
+ .progress {gap:.55rem;display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:1.5rem}
+ progress {width:100%}
+ .mast {padding-block:.85rem;margin-bottom:1rem}
+ .brand {font-size:1.2rem}
+ .brand svg {height:1.45rem;width:1.45rem}
+}
+@media(max-width:36rem) {
+ #tiles {grid-template-columns:minmax(0,1fr)}
+ .hero .actions {gap:.4rem}
+ .hero .actions button {width:100%}
+ .hero .quiet {border-color:var(--paper);text-decoration:none}
+ .hero .kicker {max-width:65%}
+ .hero h1 {padding-right:0;font-size:2.06rem;text-wrap:pretty}
+ .hero svg {width:4.65rem;top:.85rem}
+ .hero .kicker {min-height:3.1rem;display:flex;align-items:center}
+ .brand {font-size:1.07rem}
+ .edition {letter-spacing:0}
+ .mast {gap:.5rem}
+ .tile {padding:1rem}
+ #finish .actions button {width:100%}
+}
+@media(max-width:22rem) {
+ .mast {justify-content:center}
+ .nav {gap:.3rem}
+ .nav button {flex-grow:1}
+}
+@media(min-width:45.01rem) and (max-height:33rem) {
+ .timer {position:static}
+}
+@media(forced-colors:active) { :focus-visible {outline:3px solid Highlight} }
+</style>
+</head>
+<body>
+<div class="frame">
+<header class="mast">
+ <div class="brand">
+ <svg viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <path d="M5 7Q16 6 19 14Q22 6 33 7Q29 14 32 20Q32 32 19 33Q6 32 6 20Q9 14 5 7Z"/>
+ <circle cx="13.5" cy="18" r="5.6"/><circle cx="24.5" cy="18" r="5.6"/>
+ <path d="m17 23 2 3 2-3" fill="#A5762F" stroke="#A5762F"/>
+ <path d="M14 18h-1m12 0h-1" stroke-width="3.6"/></svg>
+ Wren &amp; Reason</div>
+ <span class="edition">HOST · Volume 05</span>
+</header>
+<p id="storageIssue" role="alert" hidden>Storage is unavailable. Changes will last only while you keep this page open.</p>
+<main>
+<div id="home">
+ <section class="hero" aria-labelledby="book">
+  <div>
+   <p class="kicker">Session Companion</p>
+   <h1 id="book" tabindex="-1">A Sound to Start the Story</h1>
+   <p class="intro">Read a sound aloud. Take turns adding a place and a person. See where the story goes in ten minutes.</p>
+   <div class="actions"><button id="try" class="light">Try session 01</button><button id="ask" class="quiet">Enter book code</button></div>
+  </div>
+  <svg viewBox="0 0 388 278" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <circle cx="197" cy="133" r="117" fill="#455F3B"/>
+   <g stroke="#9DB08B" stroke-width="2"><path d="M92 197V118a105 105 0 0 1 210 0v79M197 13v183M92 118h210M98 82h197M140 31v135m117-135v135"/></g>
+   <circle cx="238" cy="70" r="26" fill="#F9D58E"/>
+   <path d="M258 144Q267 135 290 140Q307 102 342 109M36 217Q166 213 356 217" stroke="#F9D58E" stroke-width="3"/>
+   <path d="M158 258h87m-160-17h202m11 0h20" stroke="#9DB08B" stroke-width="2"/>
+   <g fill="#F7F1E3" stroke="#2C3F27" stroke-width="4">
+    <path d="M133 166C88 144 80 163 57 130L39 136C73 180 66 204 134 205Z"/>
+    <path d="M196 164c53-45 75 12 23 24l-8 12c88-7 79-98 4-70Z"/>
+    <path d="M141 120Q95 130 95 174Q95 200 112 217H211Q227 208 227 177Q226 130 181 120Z"/>
+    <path d="M120 130q22-30 82 0z" fill="#F9D58E"/>
+    <circle cx="161" cy="108" r="8" fill="#F9D58E"/>
+   </g>
+   <path d="M161 203q-5-21 8-53m-8 31q-25-2-26-25 24 2 26 25m0 10q6-23 27-21-3 20-27 21" stroke="#425E3B" stroke-width="3.5" fill="#7D956A"/>
+   <g stroke="#F9D58E" stroke-width="3">
+    <path d="M43 112c-26-23 23-24 6-50M61 116c-4-13 20-16 7-36"/>
+    <path d="M317 185c36-18 33 22-2 19"/>
+   </g>
+   <path d="M259 178h64q-3 41-32 39t-32-39" fill="#F9D58E"/>
+   <path d="M252 217h81M48 217h54" stroke="#F7F1E3" stroke-width="4"/>
+   <path d="M286 164q-14-15 5-24m12 23q-8-9 2-15" stroke="#F7F1E3" stroke-width="3"/>
+  </svg>
+ </section>
+ <div class="progress"><label id="count" for="progress">0 of 24 complete</label><progress id="progress" max="24" value="0"></progress></div>
+ <section aria-labelledby="listTitle">
+  <div class="tools"><h2 id="listTitle" tabindex="-1">All sessions</h2><p id="unlockText" role="status"></p></div>
+  <div id="tiles"></div>
+ </section>
+ <footer class="foot">
+  <p>Cards and progress stay in this browser. Anyone who uses this browser can read your notes.</p>
+  <button id="clear" class="quiet">Clear saved data</button>
+ </footer>
+</div>
+<div id="reading" hidden>
+ <nav class="nav" aria-label="Session navigation">
+  <button class="quiet" id="back"><span aria-hidden="true">←</span> All sessions</button>
+  <button id="toCard">Sound Card</button>
+ </nav>
+ <section class="head" aria-labelledby="name">
+  <p class="folio" id="folio"></p>
+  <h1 id="name" tabindex="-1"></h1>
+ </section>
+ <div id="mini" hidden>
+  <div><div id="quickTime"></div><div id="quickStep"></div></div>
+  <button id="quickToggle" class="light">Pause</button>
+  <button id="toTimer" aria-label="Show full timer">Timer</button>
+ </div>
+ <div class="desk">
+  <aside class="timer" id="timer" tabindex="-1" aria-labelledby="clockTitle">
+   <h2 id="clockTitle">Session timer</h2>
+   <div id="digits" role="timer" aria-label="Total time left">10:00</div>
+   <div id="bar" aria-hidden="true"><div id="fill"></div></div>
+   <p id="step">Welcome · 1:00</p>
+   <p id="nextStep">Next · First Listen</p>
+   <div class="actions"><button class="light" id="run">Start</button><button id="reset">Reset</button></div>
+   <button id="toStep" class="quiet">Show current step</button>
+  </aside>
+  <div class="script">
+   <section class="sheet" id="opening" tabindex="-1">
+    <p class="eyebrow">Welcome · 1 minute</p>
+    <h2>Today’s sound</h2><blockquote id="cue"></blockquote>
+    <p>Invite everyone to imagine this sound. You can read it twice. No recording or props needed.</p>
+   </section>
+   <section class="sheet" id="listen" tabindex="-1">
+    <p class="eyebrow">3 minutes</p>
+    <h2>First Listen</h2><p>Read the sound again. Choose one question to start.</p>
+    <ul id="listenQs"></ul>
+    <blockquote id="bridge"></blockquote>
+   </section>
+   <section class="sheet" id="pass" tabindex="-1">
+    <p class="eyebrow">3 minutes</p>
+    <h2>Pass It On</h2><p>Choose one question about the place and one about a person. A word is plenty, and anyone can pass.</p>
+    <h3>Give it a place</h3><ul id="placeQs"></ul>
+    <h3>Bring someone in</h3><ul id="personQs"></ul>
+    <h3>Make the Scene</h3>
+    <p>Say the three parts together. Add one small action.</p>
+    <dl class="frameLines">
+     <div><dt>The sound:</dt><dd id="line-sound"></dd></div>
+     <div><dt>The place:</dt><dd id="line-place"></dd></div>
+     <div><dt>The person:</dt><dd id="line-person"></dd></div>
+    </dl>
+    <p>Fill in the Sound Card below to see your words here.</p>
+    <h3>One possible scene</h3>
+    <p id="story"></p>
+   </section>
+   <section class="sheet" id="card" tabindex="-1">
+    <p class="eyebrow">Optional notes</p>
+    <h2 id="cardTitle"></h2>
+    <p>Ask before you write down someone’s words. Anyone using this browser can see them.</p>
+    <div id="cardFields">
+     <label>Sound<textarea rows="2" id="sound"></textarea></label>
+     <label>Place<textarea rows="2" id="place"></textarea></label>
+     <label>Person<textarea rows="2" id="person"></textarea></label>
+     <label>One line we liked<textarea rows="3" id="line"></textarea></label>
+    </div>
+    <p id="saveNote" role="status"></p>
+   </section>
+   <section class="sheet" id="finish" tabindex="-1">
+    <p class="eyebrow">3 minutes</p><h2>Closing</h2>
+    <h3>Last Look</h3><p id="last"></p>
+    <h3>One Thing to Carry Home</h3><p id="carry"></p>
+    <div class="actions"><button id="mark" class="solid">Mark complete</button><button id="next">Next session</button><button id="again" class="quiet">All sessions</button></div>
+    <p id="result" role="status"></p>
+   </section>
+  </div>
+ </div>
+ <footer class="foot">Wren &amp; Reason · Eunju Song</footer>
+</div>
+</main>
+</div>
+<dialog id="gate" aria-labelledby="gateTitle" aria-describedby="help">
+ <h2 id="gateTitle">Open all 24 sessions</h2>
+ <p id="help">Find the four-digit code on the Digital Companion page of your HOST book, page 184.</p>
+ <label for="code">Book code</label>
+ <input id="code" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="help wrong" autofocus>
+ <p id="wrong" role="alert"></p>
+ <div class="actions"><button id="unlock" class="solid">Unlock all</button><button id="cancel">Cancel</button></div>
+</dialog>
+<dialog id="confirm" aria-labelledby="eraseTitle" aria-describedby="eraseHelp">
+ <h2 id="eraseTitle">Clear saved data?</h2>
+ <p id="eraseHelp">This erases your cards and progress for Volume 05 in this browser. You’ll need the book code again for sessions 02 through 24.</p>
+ <div class="actions"><button id="keep" class="solid" autofocus>Keep my data</button><button id="erase">Clear saved data</button></div>
+</dialog>
+<div class="sr" id="speech" aria-live="polite" aria-atomic="true"></div>
+<script id="sessions" type="application/json">[{"title":"The Kettle’s First Note","cue":"A low hum rises from the kettle, soft at first, then steady.","listen":["How close are you to the stove when you first notice the hum?","Is the kitchen just waking up or winding down for the night?","What else can you hear under that low note?","Does the pitch change as the water heats up?","Whose company would you enjoy while you wait?"],"place":["Is the kettle on a kitchen stove or a camp stove?","What can we see from the chair nearest the stove?"],"person":["Who has a few minutes to spare here?","What does that person set out on the table?","Who might pull up the other chair?"],"scene":"In a kitchen above the bike shop, the kettle starts to hum. June puts down the crossword and hums along. From the other side of the table, her brother comes in a little higher. By the time the water boils, they’re singing in harmony.","last":"If the kettle went quiet right now, what would we hear in its place?","carry":"For a few seconds, a kitchen can sound like a rehearsal room.","tag":"Kettle hum","bridge":"“I can almost hear someone humming along. I’ll leave the other chair open.”"},{"title":"A Spoon Goes Around","cue":"A spoon circles the inside of a mug and taps the rim twice.","listen":["Do you hear a smooth swish or a little scrape at the bottom?","How fast is the spoon going?","What color is the mug in your mind?","Is anyone talking over the sound of the stirring?","Which stands out more, the long swirl or the two short taps?"],"place":["Where would those taps carry all the way across the room?","What sits beside the mug, a stack of papers or a plate?"],"person":["Who’s doing the stirring?","What’s in the bottom of the mug?","Who knows just how much sugar to add?"],"scene":"The night crew has the break room to itself. A spoon goes around in a big brown mug. Two taps, and Lou slides the mug across to his new partner. She takes a sip, cuts her sandwich in two, and slides half of it back to him.","last":"How could someone in our scene say thank you without a word?","carry":"Two little taps can mean “Here you go.”","tag":"Spoon in a mug","bridge":"“I’m picturing a mug with a chipped handle. Your mug might look different.”"},{"title":"One More Pop","cue":"One kernel pops, then a dozen go off so fast they run together.","listen":["How long is the wait between the first pop and the second?","Does the burst make you sit up or settle in?","What smell comes with all that popping?","Do you picture an evening crowd or an afternoon alone?","What do you hear as the pops get farther apart?"],"place":["Where could we make enough popcorn to fill a big paper bag?","Where will the bag go once it’s full?"],"person":["Who’s keeping an ear out for the last pop?","Who gets to pick the seasoning?","What does someone do with the bag before passing it on?"],"scene":"Popcorn rattles against the glass at the ballpark. The last customer in line buys a bag and asks for two empty cups. Back in the bleachers, he measures out equal shares for his sisters. Out by the counter, one last kernel pops.","last":"Who gets the first handful of popcorn in our story?","carry":"There’s a lovely bit of suspense in the wait for one last pop.","tag":"Popping corn","bridge":"“Let’s wait for that one last pop before we decide where we are.”"},{"title":"The Loaf Cools Down","cue":"Tiny crackles travel along the crust of a loaf fresh from the oven.","listen":["How near the bread would you have to be to catch that sound?","Does the crust crackle all at once or a little at a time?","What shape is the loaf you picture?","Where is the light falling on it?","What might you mistake those tiny ticks for?"],"place":["Where can this loaf cool for a while without being disturbed?","What’s underneath it, a rack, a board, or something else?"],"person":["Who baked the bread this time?","Who leans in for a closer look at the crust?","What plans does someone have for the first slice?"],"scene":"A row of round loaves cools by the bakery window. The crusts crackle in the morning sun. Outside, a man points to the biggest loaf. The baker holds it up and turns it slowly so he can see the little wheat stalk she cut into the top.","last":"What detail about our loaf would you point out to a friend?","carry":"Even after the oven goes quiet, the bread has a little more to say.","tag":"Crackling bread crust","bridge":"“I can picture a whole bakery just from that little crackle.”"},{"title":"A Turn of the Crank","cue":"The hand crank on a pepper mill goes round with a dry, gritty crunch.","listen":["Does the crank turn easily or catch now and then?","How many turns do you hear before it stops?","What do you picture under the mill?","Can you almost smell the pepper from where you’re sitting?","What sounds might be coming from the far end of the table?"],"place":["What kind of table are we gathered around?","Where does the pepper mill usually sit between meals?"],"person":["Who reaches for the crank first?","How does the next person signal that a little is plenty?","What’s the cook’s favorite thing to put pepper on?"],"scene":"On the shady side of the patio, Sam gives the pepper mill two good turns. The peppercorns crunch. Across the table, his friend eyes the black specks on Sam’s melon. A chair scrapes closer. Now there are two forks in the melon.","last":"What unexpected flavor might win someone over at this table?","carry":"A turn of the pepper mill can lead to a taste of someone else’s lunch.","tag":"Pepper mill crunch","bridge":"“Let’s pass the pepper and see what’s on the next plate.”"},{"title":"The Lid Starts to Dance","cue":"A pot lid lifts a hair and rattles against the rim in quick bursts.","listen":["Is it a light tinny rattle or a heavy clatter?","How far from the kitchen could you hear that lid?","What time of day does the sound suggest?","What do you see curling up around the lid?","Is the next burst louder or softer?"],"place":["Where is this pot bubbling away?","What’s hanging on the wall behind the stove?"],"person":["Who knows what’s in the pot without looking?","What was the cook busy with when the lid began to rattle?","Who’s hoping there will be enough for a second helping?"],"scene":"The lid on the soup pot rattles just as Dee gets to the best part of her story. She turns the heat down. Six people at the long kitchen table lean forward. “Now,” she says, “where was I?” All six of them answer at once.","last":"What story might be worth putting supper on hold for?","carry":"A rattling lid can give a storyteller a perfectly timed pause.","tag":"Rattling pot lid","bridge":"“I’ll take the lid off for a moment so we can hear from the cook.”"},{"title":"A Soft Click at the Door","cue":"The front door eases shut, and the latch slips into place with a click.","listen":["Are you just inside the door or out on the step?","What outdoor sound fades as the door swings shut?","Can you picture the hand on the knob?","Does that little click sound like an arrival or a departure?","How quiet is the house afterward?"],"place":["What lies just beyond this front door?","Where would a visitor put a wet umbrella?"],"person":["Who’s taking such care with the door?","What might this person be carrying in the other hand?","Who would notice even the softest click?"],"scene":"Ray eases the front door shut behind him. The latch barely clicks. He slips off his boots and takes one step down the dark hall with a paper sack of rolls. A voice from the bedroom calls out, “Did they have the ones with raisins?”","last":"Who in our scene would know that click from anywhere in the house?","carry":"Sometimes the quietest entrance gets the warmest welcome.","tag":"Front door latch","bridge":"“I’m just inside the door. Feel welcome to take the view from outside.”"},{"title":"The Porch Broom","cue":"Broom bristles swish across the porch and rasp over a rough board.","listen":["How long is each sweep of the broom?","Is the porch in full sun or still in the shade?","What scatters ahead of the bristles?","How often do you hear that rough spot?","What else is going on outside while the broom is moving?"],"place":["Does this porch face a busy street or a stretch of open land?","What’s tucked away in the corner that’s hardest to sweep?"],"person":["Who likes this part of the day?","What makes the person with the broom stop halfway across?","Who might come up the steps for a chat?"],"scene":"A broom swishes across the porch. Each time it hits the rough board, the old dog in the shade opens one eye. The woman sweeping skips that board on the way back. The dog waits a moment, then taps it with his tail.","last":"What would you leave on this porch just the way it is?","carry":"Even a sleepy dog can get in on the rhythm.","tag":"Porch broom swish","bridge":"“I’ll take the shady spot on the steps. I can see the whole porch from here.”"},{"title":"Through the Mail Slot","cue":"Paper slides through the mail slot, and the metal flap clacks shut.","listen":["Which catches your ear first, the paper or the metal?","Does it sound like one envelope or a whole handful?","What kind of floor does the mail land on?","How bright is it in the hall at this hour?","Can you hear footsteps moving away outside?"],"place":["What kind of building has this slot in the door?","Where is the best light for reading the mail?"],"person":["Who goes to see what came through the slot?","What catches that person’s eye on the top piece of mail?","Whose handwriting might be easy to spot?"],"scene":"The mail slot clacks shut at the corner yarn shop. A postcard lands on the mat. The owner picks it up and laughs. Her Thursday knitting group has sent her a picture of a sheep in a handsome blue sweater. She recognizes the buttons.","last":"Where might someone put a favorite piece of mail on display?","carry":"A picture on a postcard can tell a very good joke.","tag":"Mail slot flap","bridge":"“Let’s take a closer look at the handwriting before we read a single word.”"},{"title":"Zip It Up","cue":"A jacket zipper rasps halfway up, pauses, then buzzes on to the chin.","listen":["Is it one long smooth sound or a row of little clicks?","What does the jacket feel like against your neck?","How cold is the air in this scene?","What could account for that pause halfway up?","Is there another zipper going at the same time?"],"place":["Where might we be getting ready to step outside?","What can we see if we look down the block?"],"person":["Who’s wearing the jacket?","What does this person check for in a pocket?","Who’s waiting to go along?"],"scene":"Halfway up, the zipper on Jo’s jacket stops. She pats both pockets. There it is, a ticket folded into a tiny square. The zipper buzzes the rest of the way up. At the foot of the steps her neighbor is already wearing the team colors.","last":"What would make this outing worth bundling up for?","carry":"A jacket pocket is just the right size for a hint about what comes next.","tag":"Jacket zipper","bridge":"“That little pause gives us time to check a pocket.”"},{"title":"Four Chimes and a Knight","cue":"A clock strikes the hour, each deep note hanging in the air.","listen":["How much space is there between the notes?","Do you picture a tall clock or one up on a shelf?","Which hour would you like it to be?","Does the sound fill one room or travel through the house?","What can you hear again once the last note fades?"],"place":["Where can we sit and still see the face of the clock?","What else in this room has been here a long time?"],"person":["Who’s been waiting for the hour to strike?","What does someone set aside at the first note?","Who would gladly stay for another hour?"],"scene":"At four, the hall clock strikes and the chess players look up. Their ride is due. One of them takes a picture of the board. A week from now, in this same patch of sunlight, the white knight will still be in trouble.","last":"If we came back an hour later, what might be different in the room?","carry":"A clock can tell us when to pause, even in the middle of a good game.","tag":"Clock striking","bridge":"“We can pick any hour we like. I’ll start us off at four.”"},{"title":"A Sheet in the Wind","cue":"A bedsheet on the line fills with wind and snaps like a sail.","listen":["Is the snap close by or across the way?","How high does the sheet lift?","What color flashes past as the fabric turns?","What do you imagine hearing in the lull between gusts?","Does the breeze feel warm or cool on your face?"],"place":["What stretches out beyond the clothesline?","Where does the shadow of the sheet fall?"],"person":["Who’s watching from a window?","Who’s standing on the other side of the sheet?","What do the two of them do when the wind lifts it?"],"scene":"A white sheet snaps taut in the courtyard. For an instant the woman at the upstairs window can see the man tending tomatoes below. She waves, but the sheet drops. On the next gust he’s ready, one hand raised and a ripe tomato in the other.","last":"What would you like to see when the sheet lifts again?","carry":"A sheet on a line makes a fine curtain for a very short show.","tag":"Bedsheet snapping","bridge":"“Let’s wait for the sheet to lift and see who’s on the other side.”"},{"title":"Two Rings at the Bend","tag":"Bicycle bell","cue":"A bicycle bell rings twice, the second ding a little farther away.","listen":["Which way is the bicycle going?","How much time passes between the two rings?","What else can you hear as the bicycle rolls by?","Does the bell sound like a warning or a hello?","What trails behind the rider as the bike goes by?"],"place":["Where does the path bend out of sight?","What could we put on the corner to mark the spot?"],"person":["Who knows that bell well enough to wave without looking up?","What does the rider have strapped to the back of the bike?","Who might answer with a whistle?"],"scene":"Every afternoon a bicycle bell rings twice at the bend by the flower stand. The woman trimming roses waves a yellow rose. Today there’s a third ring. She looks up. Her brother has stopped, one foot on the curb, with two iced coffees.","last":"What could one more ring mean in our story?","carry":"A pair of quick dings can be somebody’s way of saying hello.","bridge":"“I can still hear that second ring. Let’s follow it around the corner.”"},{"title":"The Bus Lets Out a Sigh","tag":"Bus brakes","cue":"The bus comes to a stop, and its brakes let out a long, low hiss.","listen":["Does the hiss come all at once or trail off slowly?","Are you on the bus or out on the sidewalk?","What can you see through the nearest window?","What drifts out through the open doors?","What time of day fits the pace of this stop?"],"place":["What’s right across the street from the bus stop?","Where could someone sit and watch the buses go by?"],"person":["Who has a good reason to take the long way home?","What does the driver notice in the mirror?","Who gets off carrying something that takes both hands?"],"scene":"The brakes hiss outside the garden center. A man in the front seat stands up, lifting a tomato plant almost as tall as he is. As he steps down to the curb, a voice from the back calls, “Save me a tomato!”","last":"What would we see if we stayed at this stop as the bus pulled away?","carry":"A bus stop gives us two stories, one coming and one going.","bridge":"“We’ve got a moment before the doors close. Let’s look out the window.”"},{"title":"A Pause Between Snips","tag":"Barber’s scissors","cue":"A barber’s scissors go snip, snip, snip, then stop just above one ear.","listen":["Would you hear those snips from the waiting chairs?","Do the snips come in little bursts or at a steady pace?","What sound takes over when the scissors stop?","What scent goes with that first snip?","If there’s a mirror, what shows up at the very edge?"],"place":["Where have we set the barber’s chair?","What’s on the wall facing the person in the chair?"],"person":["Who’s in the middle of telling a good story?","Whose picture might the customer pull out to show the barber?","What would make the barber put the scissors down and grin?"],"scene":"Three quick snips and the barber stops. “How short?” The man in the chair points to a photograph on the wall. “Like the one on the end.” The barber wipes a spot off the glass. “That’s me,” she says, “the summer I played shortstop.”","last":"What does the person in the chair see in the mirror at the end?","carry":"There’s room for a whole conversation between two snips.","bridge":"“Let’s borrow the mirror for a look around the room.”"},{"title":"The Wobbly Wheel","tag":"Grocery cart","cue":"One wheel on a grocery cart goes ka-thunk with every turn.","listen":["Is the cart coming closer or heading down the next aisle?","What happens to the beat as the cart picks up speed?","What might rattle inside the basket?","Does the floor feel smooth or bumpy under that wheel?","Which smell reaches you as the cart slows down?"],"place":["What’s on the shelves where the cart comes to a stop?","Where in this store would the clatter sound loudest?"],"person":["Who picked this cart despite the wobble?","What’s the one thing the shopper came in for?","Who puts something unexpected in the basket?"],"scene":"Ka-thunk, ka-thunk. By the time we reach the frozen peas, my sister is humming a tune in time with that wheel. I slow down for the ice cream. She hangs on to one long note until I get us moving again.","last":"If our shopper switched carts, what would we miss about this one?","carry":"Even the cart nobody picks can carry a tune.","bridge":"“I’ll slow the cart down a bit. The wheel still has a beat to it.”"},{"title":"One Pin Still Spinning","tag":"Bowling pins","cue":"Bowling pins crash together, then one pin spins with a hollow clunk.","listen":["How long does the rumble last before the crash?","Can you feel the ball hit the lane from where you’re sitting?","What can you hear behind the clatter of the pins?","Does the last pin fall or wobble back into place?","What are the people nearby doing with their hands?"],"place":["Which lane are we watching, the end lane or one in the middle?","What’s on the little table by the seats?"],"person":["Who’s leaning to one side to help the ball along?","What does the bowler do before turning around?","Who starts cheering, and what are they cheering for?"],"scene":"Nine pins go down with a crash. The tenth spins in a slow circle and settles upright. At the table behind us, a man with a pencil draws a tiny crown on the score sheet. “That one,” he says, “is king of the hill.”","last":"Which instant would make the best snapshot of our bowling story?","carry":"The last pin gets a moment in the spotlight.","bridge":"“Let’s stay with that last pin for one more second.”"},{"title":"One Seat Pops Up","tag":"Movie theater seat","cue":"A seat in a dark movie theater folds up with a squeak and a soft thump.","listen":["Did that squeak come from up front or right behind you?","What’s on the screen when the seat folds up?","Is the movie about to start or almost over?","What else rustles in the dark?","How far down the row can you see?"],"place":["Where does a little light spill into the theater?","What can we see from the aisle that we can’t see sitting down?"],"person":["Who just slipped out of the seat?","What might bring that person back in a hurry?","Who stays until the very last name rolls by?"],"scene":"The seat beside mine squeaks and folds up. My aunt gets halfway down the aisle, then hurries back as the credits roll. “Wait,” she whispers. “I want to see who baked all those pies.” We stay until we find the pastry chef.","last":"What’s the last thing our moviegoers say before the lights come up?","carry":"The story in the seats can keep going after the movie ends.","bridge":"“I’ll save a seat on the aisle for anyone who wants a better view.”"},{"title":"Under a Tin Roof","tag":"Rain on tin","cue":"A few drops tick against a tin roof, then the rain drums all at once.","listen":["How far apart are those first drops?","Where does the rain sound loudest overhead?","Can you hear anyone talking through the downpour?","What does the air smell like as the rain picks up?","What’s the first sound you notice when the rain lets up?"],"place":["What kind of building has this tin roof?","Where does the water go when it pours off the edge?"],"person":["Who made it under the roof just in time?","What is someone trying to keep dry?","Who’s in no hurry for the shower to end?"],"scene":"Rain drums on the tin roof of the farm stand. It’s too loud to talk, so the man behind the counter holds up a peach. I hold up two fingers. He hands me two peaches and, after a glance at the sky, a stool.","last":"What could the people under our roof say with a single gesture?","carry":"A rainstorm can turn a quick stop into a visit.","bridge":"“Let’s tuck ourselves under the roof until the rain eases up.”"},{"title":"Gravel Underfoot","tag":"Boots on gravel","cue":"Boots crunch across loose gravel, with a little slide at each heel.","listen":["Are those long strides or short steps?","Do you hear one pair of boots or more?","What size stones do you picture under those heels?","Where does the crunch change to a softer sound?","What would make those footsteps easy to recognize?"],"place":["Where does this stretch of gravel begin?","What’s just beyond the last few stones?"],"person":["Who knows this route well enough to walk it in the dark?","What could the walker be balancing in one hand?","Who hears the boots coming and goes out to meet them?"],"scene":"At the far end of the gravel drive, my uncle’s boots crunch to a stop. He takes one off, turns it upside down and shakes out a pebble. He studies it in his palm. “You,” he says, “have been with me since Tuesday.”","last":"What might our walker bring home from this stretch of gravel?","carry":"One small stone can change the way a person walks.","bridge":"“I’m going to stop right here and look back at the footprints.”"},{"title":"Leaves on the Move","tag":"Dry leaves","cue":"A gust sends dry leaves skittering down the sidewalk like scraps of paper.","listen":["Does the rustle travel in a straight line or swirl around?","How does one leaf sound apart from the rest?","What colors go tumbling past?","What else moves when that gust comes through?","How does the air feel on your face?"],"place":["Where along this sidewalk do the leaves pile up?","What’s tall enough to block the wind for a moment?"],"person":["Who knows which tree that bright red leaf came from?","What does someone on the sidewalk reach out to catch?","Who decides to put the rake away for the day?"],"scene":"A gust scatters the leaves I’ve spent all morning piling up. Across the sidewalk, my neighbor rests his chin on the handle of his rake. We watch the leaves tumble into his yard. “Same time tomorrow?” he asks. “Wind ought to be going your way.”","last":"Where does the wind leave our very last leaf?","carry":"A change in the wind can change who has the biggest pile.","bridge":"“We can follow a single leaf and see where it lands.”"},{"title":"Water Under the Dock","tag":"Water at the dock","cue":"Water laps against the dock with a soft slap and a little gulp.","listen":["Is the water right at your feet or a few feet below?","What do you hear in the pause between waves?","Does the dock move with the water?","How does the light look on the ripples?","What might send a bigger wave our way?"],"place":["What kind of water stretches out past this dock?","Where’s a good spot to sit and let your feet hang down?"],"person":["Who got here before the sun came up?","What did that person bring along in a pocket?","Who might be happy to sit here without saying a word?"],"scene":"Water slaps the boards under our feet. My friend opens a little tin of paints on her knee. All morning I’ve watched her try one blue after another. When she finally shows me the lake on her paper, it’s almost entirely silver.","last":"What color would you use to paint the water in our scene?","carry":"The water can sound the same all morning and change color a dozen times.","bridge":"“I’ll sit on the edge of the dock and leave a little room beside me.”"},{"title":"A Knock in the Trees","tag":"Woodpecker tapping","cue":"A woodpecker taps out a quick roll high in a tree, pauses, then starts again.","listen":["Is the tapping steady or does it speed up?","Does the sound carry far or stay close?","Which way would you turn to look for the bird?","What can you see moving among the branches?","What other sound could pass for that tapping?"],"place":["Where are we standing when the tapping starts?","What’s nearby that might send an echo back?"],"person":["Who spots the bird first?","What does that person point to so the others can find it?","Who might tap out an answer on a nearby railing?"],"scene":"The carpenter sets down her hammer to measure a board. The knocking goes right on. She follows the sound up the trunk of the tall oak by the porch. A woodpecker peeks around the trunk. “Good,” she says. “I could use a hand.”","last":"Who gets the last word in our scene, the bird or the person?","carry":"A woodpecker can make a quiet grove sound like a busy workshop.","bridge":"“Let’s look up together during the pause between taps.”"},{"title":"The First Cricket","tag":"Cricket at dusk","cue":"One cricket chirps in the grass at dusk, waits a beat, then chirps again.","listen":["How much daylight is left at the first chirp?","Is that cricket close enough to be under your chair?","Which sounds of the day are fading away?","How long does the cricket have the evening to itself?","What light comes on as you listen?"],"place":["Where could we linger to hear the crickets start up?","What’s the last thing we can still make out in the distance?"],"person":["Who was just about to head inside?","What makes that person stay a little longer?","Who comes out to join them as the sky grows dark?"],"scene":"I’m folding up the lawn chairs when the first cricket chirps. My sister stops at the gate with an empty pie plate under her arm. “There it is,” she says. I open two chairs again. By the time we sit down, the whole yard is singing.","last":"Which sound would you like to hear as our story comes to a close?","carry":"Sometimes one small chirp is enough to bring the chairs back out.","bridge":"“Let’s give the cricket a little time to find some company.”"}]</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const text = (id,value) => { if (el(id).textContent !== value) el(id).textContent=value; };
+const pad = n => String(n).padStart(2,'0');
+const data = JSON.parse(el('sessions').textContent);
+const KEY='wr.host.vol05.v1';
+const fields=['sound','place','person','line'];
+const fresh=()=>({unlocked:false,done:[],cards:{},recent:0});
+let state=fresh(), writable=true, current=null, pending=null;
+function noStorage(){
+ writable=false;
+ el('storageIssue').hidden=false;
+}
+function save(){
+ try {localStorage.setItem(KEY,JSON.stringify(state));} catch {noStorage();}
+}
+try {
+ const prior=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(prior){
+  state.unlocked=prior.unlocked===true;
+  data.forEach((_,i)=>{
+   if(i&&!state.unlocked) return;
+   if(Array.isArray(prior.done)&&prior.done.includes(i)) state.done.push(i);
+   if(prior.recent===i) state.recent=i;
+   if(prior.cards&&prior.cards[i]){
+    state.cards[i]={};
+    for(const k of fields) if(typeof prior.cards[i][k]==='string') state.cards[i][k]=prior.cards[i][k];
+   }
+  });
+ }
+} catch {noStorage();}
+function move(id){
+ el(id).focus();
+ el(id).scrollIntoView({block:'start'});
+}
+function showText(tag,cls,value){
+ const node=document.createElement(tag);
+ if(cls) node.className=cls;
+ node.textContent=value;
+ return node;
+}
+const symbols={
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',
+ done:'<circle cx="12" cy="12" r="10"/><path d="m7 12 3.5 3.5L17 9"/>',
+ open:'<path d="M3 12h17m-7-7 7 7-7 7"/>'
+};
+function renderLibrary(){
+ const shelf=el('tiles');
+ shelf.replaceChildren();
+ text('count',state.done.length+' of 24 complete');
+ el('progress').value=state.done.length;
+ el('ask').hidden=state.unlocked;
+ text('try',state.unlocked||state.done.length?'Open session '+pad(state.recent+1):'Try session 01');
+ text('unlockText',state.unlocked?'All 24 unlocked':'Session 01 is open to everyone.');
+ data.forEach((s,i)=>{
+  const locked=!!i&&!state.unlocked, done=state.done.includes(i);
+  const tile=document.createElement('button');
+  tile.className='tile '+(locked?'locked':'open')+(done?' finished':'');
+  tile.id='pick'+pad(i+1);
+  const row=showText('span','row','');
+  row.append(showText('strong','', 'Session '+pad(i+1)),showText('span','','10 min'));
+  const tail=showText('span','tail','');
+  const mode=locked?'lock':done?'done':'open';
+  tail.innerHTML='<span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+symbols[mode]+'</svg>'+(locked?'Locked':done?'Complete':'Open session')+'</span>';
+  if(locked||done) tail.append(showText('span','',locked?'Enter code':'Open again'));
+  tile.append(row,showText('span','label',s.title),showText('span','blurb',s.cue),tail);
+  tile.onclick=()=>request(i);
+  shelf.append(tile);
+ });
+}
+function ask(i){
+ pending=i;
+ el('code').value='';
+ el('code').removeAttribute('aria-invalid');
+ text('wrong','');
+ el('gate').showModal();
+ el('code').focus();
+}
+function check(){
+ const code=el('code');
+ if(code.value.trim()!=='4105'){
+  code.setAttribute('aria-invalid','true');
+  text('wrong','That code didn’t match. Check page 184 and try again.');
+  code.focus();code.select();
+  return;
+ }
+ state.unlocked=true;
+ save();
+ el('gate').close();
+ renderLibrary();
+ if(pending!==null) request(pending);
+ else move('listTitle');
+ text('speech','All 24 sessions are open.');
+}
+el('ask').onclick=()=>ask(null);
+el('try').onclick=()=>request(state.recent);
+el('unlock').onclick=check;
+el('code').onkeydown=e=>{if(e.key==='Enter') check();};
+el('cancel').onclick=()=>el('gate').close();
+el('clear').onclick=()=>el('confirm').showModal();
+el('keep').onclick=()=>el('confirm').close();
+el('erase').onclick=()=>{
+ try{localStorage.removeItem(KEY);}catch{noStorage();}
+ state=fresh();
+ el('confirm').close();
+ for(const k of fields){ el(k).value=''; if(k!=='line') text('line-'+k,''); }
+ renderLibrary();
+ move('book');
+ text('speech',writable?'Your Volume 05 data has been cleared.':'Only data on this page was cleared. Browser storage is unavailable.');
+};
+const phaseNames=['Welcome','First Listen','Pass It On','Closing'];
+const anchors=['opening','listen','pass','finish'];
+const ends=[60,240,420,600];
+let left=600000, deadline=0, phase=0, handle=null;
+function format(n){return Math.floor(n/60)+':'+pad(n%60);}
+function mini(){
+ const on=current!==null && (handle!==null || left<600000) && el('timer').getBoundingClientRect().bottom<0 && window.innerHeight>=380;
+ el('mini').hidden=!on;
+ document.documentElement.classList.toggle('compact',on);
+}
+window.addEventListener('scroll',mini,{passive:true});
+window.addEventListener('resize',mini);
+function paintClock(){
+ const total=Math.ceil(left/1000), spent=600-total;
+ const before=phase;
+ phase=total?ends.findIndex(end=>spent<end):4;
+ const now=total?format(total):'Time';
+ const name=phaseNames[phase]||'Time';
+ const action=handle!==null?'Pause':left===600000?'Start':left?'Resume':'Restart';
+ text('digits',now); text('quickTime',now); text('quickStep',total?name:'Session complete');
+ text('step',total?name+' · '+format(ends[phase]-spent):'Ten minutes have passed.');
+ text('nextStep',phase<3?'Next · '+phaseNames[phase+1]:phase===3?'Last step':'Finish at your own pace.');
+ text('run',action);text('quickToggle',action);
+ text('toStep',total?'Show current step':'Show closing');
+ el('fill').style.width=(spent/6)+'%';
+ if(phase!==before&&left<600000) text('speech',total?name+' begins.':'Time. Ten minutes have passed.');
+ mini();
+}
+function stop(){if(handle!==null) clearInterval(handle);handle=null;}
+function tick(){
+ left=Math.max(0,deadline-Date.now());
+ if(!left) stop();
+ paintClock();
+}
+function toggle(){
+ if(handle!==null){stop();tick();}
+ else{
+  if(!left){ left=600000;phase=0; }
+  deadline=Date.now()+left;
+  handle=setInterval(tick,200);
+  paintClock();
+ }
+ text('speech',handle!==null?'Timer running. '+phaseNames[phase]+'.':'Timer paused.');
+}
+function reset(){
+ stop();left=600000;phase=0;paintClock();
+}
+el('run').onclick=el('quickToggle').onclick=toggle;
+el('reset').onclick=()=>{reset();text('speech','Timer reset to ten minutes.');};
+el('toStep').onclick=()=>{
+ const target=anchors[Math.min(3,phase)];
+ move(target);
+ if((handle!==null||left<600000)&&el('timer').getBoundingClientRect().bottom<0){
+  mini();
+  el(target).scrollIntoView({block:'start'});
+ }
+};
+el('toTimer').onclick=()=>move('timer');
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&handle!==null) tick();});
+function updateMark(){
+ const done=state.done.includes(current);
+ text('mark',done?'Undo completion':'Mark complete');
+ text('result',(done?'Session complete. ':'')+state.done.length+' of 24 complete.');
+}
+function request(i){
+ if(!data[i]) return;
+ if(i&&!state.unlocked){ask(i);return;}
+ current=i;state.recent=i;save();
+ const s=data[i];
+ el('home').hidden=true;el('reading').hidden=false;
+ text('name',s.title);
+ text('folio','Session '+pad(i+1)+' · Page '+(16+6*i));
+ for(const k of ['cue','last','carry','bridge']) text(k,s[k]);
+ for(const k of ['listen','place','person']) el(k+'Qs').replaceChildren(...s[k].map(q=>showText('li','',q)));
+ text('story',s.scene);
+ text('cardTitle','Sound Card '+pad(i+1));
+ for(const k of fields){
+  el(k).value=state.cards[i]?.[k]||'';
+  if(k!=='line') text('line-'+k,el(k).value);
+ }
+ text('saveNote',writable?'Changes save automatically in this browser.':'Changes last only while this page is open.');
+ el('next').hidden=i===23;
+ if(i<23) text('next',state.unlocked?'Next session · '+pad(i+2):'Unlock all sessions');
+ updateMark();reset();
+ el('name').focus();window.scrollTo(0,0);
+ document.title=s.title+' · Session '+pad(i+1)+' · HOST Volume 05';
+}
+for(const k of fields) el(k).oninput=()=>{
+ if(current===null) return;
+ if(!state.cards[current]) state.cards[current]={};
+ state.cards[current][k]=el(k).value;
+ if(k!=='line') text('line-'+k,el(k).value);
+ save();
+ text('saveNote',writable?'Saved in this browser.':'Changes last only while this page is open.');
+};
+const homeTitle=document.title;
+function library(){
+ const last=current;
+ current=null;
+ reset();
+ el('reading').hidden=true;el('home').hidden=false;
+ renderLibrary();
+ document.title=homeTitle;
+ move('pick'+pad(last+1));
+}
+el('back').onclick=el('again').onclick=library;
+el('toCard').onclick=()=>{
+ move('card');
+ mini();
+ el('card').scrollIntoView({block:'start'});
+};
+el('mark').onclick=()=>{
+ if(state.done.includes(current)) state.done=state.done.filter(i=>i!==current);
+ else state.done.push(current);
+ save();updateMark();
+};
+el('next').onclick=()=>request(current+1);
+renderLibrary();
+</script>
+</body>
+</html>
