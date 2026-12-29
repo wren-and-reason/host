@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; font-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#2C3F27">
+<title>Finish the Thought in Ten · HOST 09 Session Companion</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--paper:#F7F1E3;--leaf:#425E3B;--deep:#2C3F27;--gold:#A5762F;--ink:#232B22;--page:#fffdf7;--line:#b5b5a2;--serif:Georgia,"Times New Roman",serif;font-size:112.5%;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ol,ul,blockquote{margin:0}
+body{overflow-wrap:anywhere}
+main{min-height:65vh}
+[hidden]{display:none!important}
+h1,h2,h3,blockquote,.brand{color:var(--deep);font-family:var(--serif);line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.35rem,5.6vw,4rem);letter-spacing:-.036em}
+h2{font-size:clamp(1.7rem,4vw,2.2rem);letter-spacing:-.022em}
+h3{font-size:1.48rem}
+em{font-weight:normal}
+button,input,textarea,summary{font:inherit;font-size:1rem;touch-action:manipulation}
+button,summary{cursor:pointer}
+button,input,textarea,summary{min-height:52px;min-width:52px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.52rem 1rem;border:2px solid var(--leaf);border-radius:9px;background:var(--leaf);color:white;font-weight:bold;line-height:1.25}
+button.outline{background:var(--page);color:var(--deep)}
+button:hover,button.outline:hover{background:var(--deep);color:white;border-color:var(--deep)}
+button:disabled{cursor:default;background:#e0e5d9;color:var(--deep);border-color:#e0e5d9}
+:focus-visible{outline:4px solid var(--deep);outline-offset:4px;box-shadow:0 0 0 4px white}
+[tabindex="-1"]:focus{outline:none;box-shadow:none}
+textarea,input{border:2px solid var(--leaf);background:white;color:var(--ink);padding:.55rem .75rem;border-radius:8px;width:100%;line-height:1.4}
+input{font-weight:bold;font-size:1.18rem;letter-spacing:.18em;font-variant-numeric:tabular-nums}
+textarea{resize:vertical;display:block;margin-top:.35rem;font-size:1.11rem;font-weight:normal}
+summary{padding:.65rem .2rem;font-weight:bold;color:var(--deep)}
+svg{width:1.25rem;height:1.25rem;flex:none;vertical-align:middle}
+.wrap{max-width:1170px;width:92%;margin-inline:auto}
+.bar{background:var(--deep);color:var(--paper);border-bottom:4px solid var(--gold)}
+.bar .wrap,.spread{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+.bar .wrap{padding-block:.75rem}
+.brand{display:flex;align-items:center;gap:.5rem;color:var(--paper);font-weight:bold;font-size:1.38rem}
+.brand svg{width:2.35rem;height:2.35rem}
+.vol{font-weight:bold}
+.eyebrow{font-weight:bold;color:var(--leaf);letter-spacing:.05em;line-height:1.35}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:4%;align-items:center;padding:2.1rem 0}
+.hero h1{margin:.6rem 0 .8rem}
+.hero .lede{font-size:1.12rem;max-width:39ch}
+.hero .actions{margin-top:1.15rem}
+.actions,.fieldrow{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.box{background:var(--page);border:1px solid var(--line);border-radius:14px;padding:clamp(1rem,2.8vw,1.55rem)}
+.access{border-top:5px solid var(--gold)}
+.access>p,.access label{display:block;margin-top:.72rem}
+.access .fieldrow{margin-top:.25rem}
+.access input{min-width:min(7rem,100%);flex:1 0 7rem}
+.access button{flex:2 1 13rem;max-width:100%}
+.msg:empty{display:none}
+.msg{margin-top:.65rem;font-weight:bold;color:var(--deep)}
+#error{color:#802f23}
+#storage{background:var(--page);border:2px solid var(--leaf);padding:1rem;margin-block:.7rem}
+.library{border-top:1px solid var(--leaf);padding-top:1.4rem}
+.progress{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;color:var(--deep);font-weight:bold}
+progress{background:#d9dccb;border:0;height:.6rem;width:7rem;appearance:none;color:var(--leaf);border-radius:9px;overflow:hidden}
+progress::-webkit-progress-bar{background:#d9dccb}
+progress::-webkit-progress-value{background:var(--leaf)}
+progress::-moz-progress-bar{background:var(--leaf)}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:1.15rem 0 1.5rem;list-style:none}
+.tile{display:flex;flex-direction:column;gap:.7rem;padding:1.1rem}
+.tile .tag{font-weight:bold;color:var(--leaf)}
+.tile p{flex-grow:1;font-size:1.05rem}
+.tile h3{font-size:1.5rem}
+.tile button{width:100%;margin-top:.18rem}
+.tile.done{border:2px solid var(--leaf)}
+.nav{margin:1rem 0 1.4rem}
+.head h1{margin:.25rem 0 1rem;font-size:clamp(2rem,4vw,3rem)}
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.25rem;align-items:start}
+.clock{position:sticky;top:1rem;border-top:5px solid var(--gold)}
+blockquote{font-size:clamp(1.7rem,3vw,2.25rem);line-height:1.2;font-weight:bold;margin:.4rem 0 1rem}
+.face{background:var(--deep);color:var(--paper);border-radius:10px;padding:.85rem;text-align:center;font-variant-numeric:tabular-nums;line-height:1.35}
+.face h2{color:var(--paper);font-size:1.5rem}
+#digits{font-size:clamp(3.1rem,6vw,4.1rem);font-weight:bold;line-height:1.1;letter-spacing:-.03em;margin:.15rem auto}
+#next{padding-top:.55rem;margin-top:.55rem;border-top:1px solid var(--line)}
+.controls{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.controls button{flex:1 0 auto;padding-inline:.6rem}
+.jump{width:100%}
+.stage{border-top:1px solid var(--line);padding:1.2rem 0;scroll-margin-top:1rem}
+.stage:first-child{border:none;padding-top:0}
+.stage .eyebrow{margin-bottom:.25rem}
+.stage h2{font-size:1.65rem;margin-bottom:.65rem}
+.stage p+p,.card p+p{margin-top:.55rem}
+.stage li{font-size:1.14rem;line-height:1.45;margin-top:.6rem;padding-left:.25rem}
+.stage li::marker{color:var(--leaf);font-weight:bold}
+.stage ol{padding-left:1.55rem}
+.stage.active .eyebrow::before{content:"";display:inline-block;width:.65rem;height:.65rem;border-radius:50%;margin-right:.4rem;background:var(--gold)}
+.stage.active .eyebrow{color:var(--deep)}
+.card{scroll-margin-top:1rem}
+.card .eyebrow{margin-bottom:.35rem}
+.card h2{margin-bottom:.75rem}
+#fields label{display:block;margin-top:1rem;font-weight:bold;color:var(--deep)}
+#saved{margin-top:.75rem}
+.bottom{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.15rem}
+.bottom button{flex:1 0 auto}
+footer{border-top:1px solid var(--leaf);margin-top:2rem;padding-block:1.3rem 2rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.85rem}
+dialog{width:min(92%,27rem);margin:auto;color:var(--ink);border:2px solid var(--leaf);border-radius:14px;background:var(--page);padding:1.4rem}
+dialog p{margin:1rem 0}
+dialog::backdrop{background:rgba(35,43,34,.65)}
+#erase{background:#802f23;border-color:#802f23}
+@media(max-height:770px){.clock{position:static}}
+@media(max-width:990px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr 1fr;gap:1rem}.book{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:.85rem}}
+@media(max-width:790px){.book,.hero{grid-template-columns:minmax(0,1fr)}.hero{padding:1.45rem 0;gap:1.4rem}.hero .lede{max-width:58ch}.hero .actions{margin-top:.85rem}.clock{position:static}.stage li{font-size:1.1rem}.bar .wrap{padding-block:.65rem}.nav{margin:.85rem 0 1rem}.nav button{padding-inline:.64rem}.book{gap:1rem}.controls{margin:.75rem 0}}
+@media(max-width:605px){.grid{grid-template-columns:minmax(0,1fr)}.brand{font-size:1.14rem;gap:.3rem}.brand svg{width:1.8rem;height:1.8rem}.vol{font-size:1rem}.access button{width:100%}.access input{flex-basis:100%}.hero .actions button{width:100%}.progress{width:100%}.progress progress{flex:1}.tile{gap:.45rem}.tile button{margin-top:.45rem}.controls button{flex:1 0 40%}.controls #reset{flex-basis:100%}.head h1{margin-bottom:.8rem}.nav button{font-size:1rem}.nav{gap:.3rem}.bottom button{width:100%}}
+@media(max-width:370px){.nav button{flex:auto}.bar .wrap{justify-content:center}}
+.smalltimer{display:none}
+.card{margin-top:1.1rem}
+@media(max-width:790px), (max-height:770px){
+ .smalltimer{display:flex;position:sticky;z-index:1;top:0;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.75rem;background:var(--deep);color:var(--paper);padding:.5rem .75rem;border-radius:10px;line-height:1.25;font-variant-numeric:tabular-nums}
+ .smalltimer button{border-color:var(--page);padding-inline:.65rem;flex:none}
+ .smalltimer button:focus-visible{outline-color:var(--paper);box-shadow:0 0 0 4px var(--deep)}
+ .stage,#cardTitle,.card textarea,.stage summary{scroll-margin-top:7rem}
+}
+@media(max-height:450px){.smalltimer{position:static}}
+</style>
+</head>
+<body>
+<header class="bar">
+<div class="wrap"><div class="brand">
+<svg viewBox="0 0 52 52" fill="none" aria-hidden="true"><path d="M6 5l11 5q9-3 18 0L46 5l-1 23C44 39 36 46 26 46S8 39 7 28Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<g fill="currentColor"><circle cx="17.5" cy="22" r="8.5"/><circle cx="34.5" cy="22" r="8.5"/></g><g fill="#2C3F27"><circle cx="18" cy="22" r="4"/><circle cx="34" cy="22" r="4"/></g><path d="M22 29h8l-4 6Z" fill="#edc873"/><path d="M18 36l3 3 3-3m4 0 3 3 3-3" stroke="currentColor" stroke-width="2"/></svg>
+Wren &amp; Reason</div><div class="vol">HOST · Volume 09</div></div>
+</header>
+<main class="wrap">
+<noscript>Turn on JavaScript to open the sessions, or begin on page 16 of the book.</noscript>
+<p id="storage" role="alert" hidden>Saving is unavailable in this browser. Your entries will stay here only while this page is open.</p>
+<section id="shelf">
+<div class="hero">
+<div>
+<p class="eyebrow">Session Companion</p>
+<h1 id="heroTitle" tabindex="-1">Finish the<br>Thought in Ten</h1>
+<p class="lede">Read one sentence aloud and leave the ending open. Spend ten minutes sharing ideas, or simply listen.</p>
+<div class="actions"><button id="try">Try session 01</button></div>
+</div>
+<div class="box access" id="entry">
+<h2>Open all 24 sessions</h2>
+<p id="hint">Find the four-digit code on the Digital Companion page of your HOST book (page 184).</p>
+<label for="code"><strong>Book code</strong></label>
+<div class="fieldrow"><input type="text" id="code" inputmode="numeric" autocomplete="off" aria-describedby="hint error"><button id="unlock">Unlock all sessions</button></div>
+<p class="msg" id="error" role="alert"></p>
+</div>
+<div class="box access" id="open" hidden>
+<h2 id="success" tabindex="-1">All 24 sessions are open</h2>
+<p>Pick a sentence below. You can skip around or return to a favorite.</p>
+<p id="returning"></p>
+</div>
+</div>
+<div class="library spread"><h2 id="sectionTitle" tabindex="-1">All sessions</h2>
+<div class="progress"><span id="amount" role="status"></span><progress aria-label="Sessions completed" id="progress" value="0" max="24"></progress></div></div>
+<ol class="grid" id="list"></ol>
+<button class="outline" id="clear">Clear saved work</button>
+</section>
+<section id="session" hidden>
+<nav class="spread nav" aria-label="Session controls"><button class="outline" id="all">All sessions</button><button class="outline" id="toCard">Sentence card</button></nav>
+<div class="head">
+<p class="eyebrow" id="number"></p>
+<h1 id="name" tabindex="-1"></h1>
+</div>
+<div class="book">
+<section class="box clock" aria-label="Sentence and ten-minute timer">
+<p class="eyebrow">Today’s sentence</p>
+<blockquote id="sentence"></blockquote>
+<div class="face">
+<h2 id="phase" aria-live="polite"></h2>
+<div id="digits" role="timer"></div>
+<p id="remaining"></p>
+<p id="next"></p>
+</div>
+<div class="controls">
+<button id="start">Start</button><button class="outline" id="pause">Pause</button><button class="outline" id="reset">Reset timer</button>
+</div>
+<button class="outline jump" id="jump">Show current prompts</button>
+<p id="timed" role="status" class="msg"></p>
+</section>
+<div>
+<div class="smalltimer"><div><strong id="miniPhase"></strong><div role="timer" id="miniLeft"></div></div><button id="mini" class="outline">Start</button></div>
+<div class="box" id="read"></div>
+<section class="card box" id="card">
+<p class="eyebrow" id="cardNumber"></p>
+<h2 id="cardTitle" tabindex="-1">Sentence card</h2>
+<p>Write as much or as little as you like. Changes here leave the original sentence intact.</p>
+<div id="fields"></div>
+<p id="saved" role="status"></p>
+<div class="bottom"><button id="complete" aria-pressed="false">Mark complete</button><button id="back" class="outline">All sessions</button></div>
+<p class="msg" id="state" role="status"></p>
+</section>
+</div>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><strong>Eunju Song · Wren &amp; Reason</strong><span>Cards and progress stay in this browser.</span></div></footer>
+<dialog id="sure" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+<h2 id="confirmTitle">Clear saved work?</h2>
+<p id="confirmText">This erases all cards, timers and completion marks for Volume 09 in this browser. You’ll need the book code to reopen sessions 02–24.</p>
+<div class="actions"><button class="outline" id="cancel" autofocus>Keep my work</button><button id="erase">Erase all work</button></div>
+</dialog>
+<script type="application/json" id="data">[{"n":1,"title":"Time for a Second Cup","stem":"A slow morning starts with ___.","intro":"The clock says eight. There’s time for a second cup.","sample":"toast cut into triangles","q":[["What can you smell from the next room?","What would you take your time doing?","Who else might be up this early?","What sound could start your morning?"],["Where would you sit if you joined them for the morning?","What would you bring along to share?","Did anyone’s ending start the day outdoors?","What might happen ten minutes later?"],["Which words made you want to linger?","Which detail could you almost taste or smell?","How does that ending sound if you say it slowly?","What phrase would you take into tomorrow morning?"]],"last":"Where would you spend an extra ten minutes this morning?","carry":"Tomorrow, give one small part of your morning a little more time.","tip":"If everyone names a drink, ask what they’d like to do while they sip it."},{"n":2,"title":"The Kitchen Window","stem":"From the kitchen, I can see ___.","intro":"Picture the view from a sink just below a window.","sample":"a red sock on a clothesline","q":[["What’s right up against the glass?","What color catches your eye outside?","Is anything moving out there?","How far can you see from this window?"],["What lies just beyond the view they described?","How would their view change in the rain?","What might come into the picture from the left?","Could two of our views fit in the same window?"],["Which words gave the view a splash of color?","What word made something move?","Which detail would you point out to a visitor?","What bit of an ending could be the title of a painting?"]],"last":"What would you stay at the window to watch?","carry":"Next time you pass a window, see what’s changed at the edge of the view.","tip":"Frame a small view with your hands. Anyone can point to something inside the frame."},{"n":3,"title":"The Top Drawer","stem":"In the top drawer, I keep ___.","intro":"The drawer slides open. Something rolls to the front.","sample":"a key with a green tag","q":[["What could you find by touch alone?","What do you keep a whole handful of?","What might you need just once a year?","What little thing has a story behind it?"],["How might you use the item they found?","What else might belong beside it?","Who would come looking for that item?","What could we make with two things people named?"],["Did someone have another name for a familiar thing?","Which words told you how an object felt?","What little phrase would fit on a label?","Did anyone’s ending sound like the start of a mystery?"]],"last":"What would you put back right at the front?","carry":"Give an everyday object a longer name, like the pen that writes upside down.","tip":"Mime opening the drawer. If someone mimes an item, let the gesture stand as the ending."},{"n":4,"title":"A Chair in the Sun","stem":"I’d put my chair next to ___.","intro":"There’s a patch of sun on the floor and a chair to move.","sample":"the person telling the story","q":[["What would you like to have within reach?","Where does the light fall in your spot?","Who might sit down beside you?","What would make you carry the chair outside?"],["What could you hear from the spot they picked?","Where would a second chair go?","What might you offer someone sitting there?","How would you spend an hour in that chair?"],["Which phrase made a seat sound inviting?","What words told you there was company nearby?","Could you say just the part that names the spot?","What phrase would tempt a friend to pull up a chair?"]],"last":"Which way is your chair facing now?","carry":"Notice two chairs close together. Imagine the first line of a conversation.","tip":"Offer a choice of indoors or out. Take a nod toward either spot as an answer."},{"n":5,"title":"A Hook by the Door","stem":"On the hook by the door is ___.","intro":"There’s one hook beside the door, just at shoulder height.","sample":"a hat with a bent brim","q":[["What do you grab on your way out?","What might hang there to dry?","Who was the last person to use that hook?","What could hang there by a loop or a strap?"],["Where might the owner of that item be headed?","What kind of day did their ending suggest?","How would that hook look in another season?","What would you hang on a second hook just below it?"],["Which words gave away the weather?","What detail told you who might wear or use it?","Was there a word you could almost feel under your fingers?","Could a few of those words go on a luggage tag?"]],"last":"What might be swinging on the hook after the door shuts?","carry":"Look for a familiar thing near a doorway. Picture the trip it just took.","tip":"If the group gets curious about the owner, invite an invented destination."},{"n":6,"title":"One Lamp Still On","stem":"Before the lamp goes out, I ___.","intro":"A circle of lamplight falls across an open book.","sample":"read one more paragraph","q":[["What would you like to finish by lamplight?","What do you set out for tomorrow?","Who might you say good night to?","What would you glance at across the room?"],["How late is it in the ending you just heard?","What might be on the table beside that lamp?","What would you do just before that?","Could that same ending work at sunrise?"],["Which words seemed to settle the room?","What short phrase would you say in a low voice?","Which ending held a hint of tomorrow?","What words would you put at the end of a chapter?"]],"last":"What can you still hear once the room goes dark?","carry":"As evening comes, pick a few words to close the day.","tip":"Give each ending a little quiet afterward. Let the last few words hang in the air."},{"n":7,"title":"A Hello from Here","stem":"My way of saying hello is ___.","intro":"A neighbor looks up from the other side of the street.","sample":"a little lift of the chin","q":[["How would you greet someone across a busy street?","What could you do with both hands full?","What might you call out to an old friend?","How would you welcome a new face on the block?"],["How would you answer the greeting you just heard?","Where else could you use that hello?","What would change if you were standing side by side?","What might the two of you say next?"],["Which words sounded like someone you know?","How would you put a silent hello into words?","Did a greeting have a rhythm you’d like to try?","What little phrase could you borrow for your next hello?"]],"last":"How far could your hello travel?","carry":"Watch for a small hello today, even one that lasts only a second.","tip":"Try a nod first. Ask before putting someone else’s gesture into words."},{"n":8,"title":"The Bus Stop Bench","stem":"At the bus stop, we talk about ___.","intro":"Two people share a bench. The bus is a few blocks away.","sample":"the bakery opening across town","q":[["What can both people see from the bench?","What’s new along the bus route?","What might you ask a regular rider?","Where are people going this time of day?"],["What would you ask someone who brought up that topic?","How might a third person join that conversation?","What else could you point out down the street?","Would that conversation continue on the bus?"],["Which few words would make you turn and listen?","Did you hear a place name you’d like to say again?","What phrase could start a chat with a stranger?","Which few words would you pass along as news?"]],"last":"The bus is pulling up. What would you say as you got on?","carry":"Next time you’re waiting somewhere, notice one thing you could chat about.","tip":"If the route takes over the conversation, bring everyone back to the view from the bench."},{"n":9,"title":"In the Shop Window","stem":"I’d stop for a closer look at ___.","intro":"Someone has just finished setting up a window display.","sample":"a tiny train going in circles","q":[["What could catch your eye from half a block away?","What small detail might draw you closer?","What would you like to see someone making in the window?","What would you call a friend over to see?"],["How would you arrange the window around their idea?","What might be tucked behind the item they pictured?","What would you ask the shopkeeper about it?","Could two of our ideas share a display?"],["Which words made you lean in for a look?","What phrase could go on a little sign in the window?","Did you hear a detail that gave you a sense of size?","What would you repeat to someone walking past?"]],"last":"What might bring you back to see the window after dark?","carry":"Find a few things grouped together and give the display a name.","tip":"Keep the focus on looking. Ask about the display if the talk turns to prices."},{"n":10,"title":"The Borrowed Pan","stem":"I’d return the pan with ___.","intro":"A neighbor lent you a pan. It’s time to walk it back.","sample":"a note tucked under the lid","q":[["What might you put inside the pan?","What could you tie to the handle?","What might you say at the neighbor’s door?","What could you bring along from your own kitchen?"],["How would you feel opening the door to that?","What would you say as you took the pan?","What would you tuck in beside the thing they named?","What story might the neighbors trade at the door?"],["Which words made the handoff easy to picture?","What phrase sounded like a thank-you?","Which detail would you mention when telling a friend?","What few words could you write on a scrap of paper?"]],"last":"What might those neighbors lend each other next?","carry":"Try out a thank-you that names the small thing someone made easier.","tip":"If the gifts get fancy, offer a smile as another way to finish the sentence."},{"n":11,"title":"The Left Turn","stem":"Turn left when you see ___.","intro":"A visitor asks for directions. You know just the corner.","sample":"the fence with the purple gate","q":[["What stands out on that corner?","What could you spot above the rooftops?","What might be painted on a nearby wall?","What would still be easy to find at night?"],["What would you see just before their landmark?","How would you describe that corner in a few more words?","Where might that turn lead?","What would the visitor see on the way back?"],["Which words put you right on the corner?","What detail would you underline in a note to the visitor?","Which phrase could give the street a nickname?","What part would you say twice over the phone?"]],"last":"What would tell the visitor they’d arrived?","carry":"Name a familiar turn using only what you can see there.","tip":"Let people invent the whole street. A made-up landmark can take the group anywhere."},{"n":12,"title":"One More Place","stem":"When one more guest arrives, we ___.","intro":"Lunch is on the table when there’s a knock at the door.","sample":"scoot down the bench","q":[["What would you say from across the table?","What could you move to make a little room?","Who might reach for another plate?","What would you pass to the new arrival first?"],["How would you answer that welcome?","Who else could lend a hand with that welcome?","Where would everyone sit after that?","How might the same welcome work at a picnic?"],["Which words sounded like an open invitation?","What phrase brought the whole table into view?","Did anyone say something you’d like to hear as a guest?","What few words would you save for the next knock?"]],"last":"What might everyone be talking about by the end of lunch?","carry":"Think of a way to make room for one more voice in your next conversation.","tip":"If several people offer the same welcome, invite them to say it together once."},{"n":13,"title":"Rain on Warm Ground","stem":"Rain brings out the smell of ___.","intro":"Picture the first dark spots on a dusty path.","sample":"warm pine needles","q":[["Where do the first drops land in your scene?","What do you smell as the ground gets wet?","Does the scent come from a plant or from the earth?","What might you smell under a tree?"],["Where did that ending take you?","What else grows where that scent comes from?","Could both scents drift in on the same breeze?","What might you smell there once the sun comes out?"],["Which words put you right there in the rain?","Did anyone name a particular plant you like?","What part of an ending could you almost smell?","Which phrase would you put on a postcard of that place?"]],"last":"What scent lingers after the path dries?","carry":"Think of a place you’d recognize just by the scent of rain.","tip":"If scents are hard to describe, invite people to name one thing the rain touches."},{"n":14,"title":"A Hint of Wind","stem":"I can tell it’s windy by ___.","intro":"A hat stays put, but its ribbon lifts.","sample":"the flags along the pier","q":[["What moves first in a light breeze?","How can you tell which way the wind is blowing?","What might you feel on your face?","How could you tell with your eyes closed?"],["What else might stir in that same breeze?","How strong is the wind in that ending?","Where would you look for a smaller sign of that breeze?","What would change if the wind picked up?"],["Which word caught the way something moved?","Did a phrase bring a particular sound to mind?","Which few words would you use in a weather report?","What would you like to hear again, a little slower?"]],"last":"What would finally settle down if the wind stopped?","carry":"Look for one small thing that can show you which way the air is moving.","tip":"Accept a flutter of fingers as an ending. Ask before putting the gesture into words."},{"n":15,"title":"Daylight After Dinner","stem":"On long summer evenings, I ___.","intro":"Dinner is over. There’s still an hour of daylight.","sample":"take the long way back","q":[["What would you do with that extra hour of light?","Where would you like to linger?","Would you spend the time alone or with company?","What could you start just as the air cools off?"],["What would you enjoy about that evening?","What would you bring for an evening like that?","How might that evening begin?","How would the same evening unfold near water?"],["What words made the evening feel unhurried?","Which ending sounds like an invitation?","Was there a phrase you’d use to describe the light?","What words would you borrow for your own summer plans?"]],"last":"How would you spend the last five minutes of daylight?","carry":"Notice how much sky is still bright when you finish dinner.","tip":"If plans get elaborate, invite an ending as simple as “watch the sky.”"},{"n":16,"title":"One Fallen Leaf","stem":"A fallen leaf reminds me of ___.","intro":"Imagine a single leaf, curled at the edges.","sample":"a little red canoe","q":[["What shape do you see in the leaf?","What else has that same color?","What does the pattern of fine lines bring to mind?","If the leaf spun as it fell, what would it look like?"],["What part of the leaf fits that description?","Does that ending make you picture a different tree?","How would that leaf look floating in a puddle?","What else could you picture in that shape?"],["Which words would you put beneath a sketch of the leaf?","Did a color word change the picture for you?","What phrase made an ordinary leaf look new?","Which two words sound good together?"]],"last":"What do you notice when you turn the leaf over?","carry":"Picture the outline of a leaf and give the shape a name of your own.","tip":"Trace a leaf shape in the air. Leave its size and color up to the group."},{"n":17,"title":"The First Cool Day","stem":"In cool weather, I reach for ___.","intro":"The morning air has a little bite to it.","sample":"my thick blue socks","q":[["What would you like to wrap around yourself?","What might you hold in both hands?","Is there a warm drink you’d reach for?","What do you like to have handy on a chilly walk?"],["Where would you keep the item just mentioned?","What might go with it on a brisk morning?","What color do you picture when you hear that ending?","Would you reach for the same thing after dark?"],["Which words sounded cozy to you?","What detail made the item feel familiar?","Did anyone use a name for it that you’d like to keep?","Which phrase would make a good caption for a photo?"]],"last":"What would you want within reach as the sun goes down?","carry":"The next time you wrap up in something warm, give it a nickname.","tip":"Let each person decide what “cool” means. Someone might reach for a light cotton shirt."},{"n":18,"title":"Signs of Spring","stem":"One sign of spring is ___.","intro":"A bit of green pokes up between two stones.","sample":"a bird carrying string","q":[["Where would you look for a sign of spring?","What might be happening underfoot?","What sound tells you the season is changing?","What do people start doing outside again?"],["Where could you go to catch that sign of spring?","What might appear a week later?","What time of day would you notice it?","What might be happening overhead at the same time?"],["Which few words made spring seem close?","What phrase caught a tiny change?","Which ending would you send to a friend as news?","Did you hear a word you’d like to say out loud again?"]],"last":"What would make you say, “Spring is here”?","carry":"Think of one small change that tells you a new season is on its way.","tip":"Welcome signs from any climate. A change in the length of the day works, too."},{"n":19,"title":"A Slice of Toast","stem":"I’d top a slice of toast with ___.","intro":"A pat of butter is sliding toward the crust.","sample":"a little orange marmalade","q":[["What would you spread all the way to the edge?","Would you go with something sweet or something savory?","What would you dust over the top?","What might you put beside the toast?"],["How would you serve the toast we just heard about?","What would you put on a second slice?","What drink might go with that topping?","How would you turn that idea into lunch?"],["Which word made you picture the first bite?","Did a phrase bring a familiar taste to mind?","What would you call that combination on a menu?","Which few words would you use to place your order?"]],"last":"How would you finish the sentence for a midnight snack?","carry":"Think of a name for a toast special you’d like to see on a menu.","tip":"If recipes start to take over, ask for the one ingredient that makes the toast."},{"n":20,"title":"Soft to the Touch","stem":"A soft scarf feels like ___.","intro":"Imagine drawing the end of a scarf across your palm.","sample":"a rose petal","q":[["What else feels that soft to the touch?","Is the scarf silky or a little fuzzy?","How does it feel against your cheek?","What might feel just as light resting on your arm?"],["What do the scarf and that other thing have in common?","What sort of fabric do those words suggest?","Would the same words fit a well-worn shirt?","How would you describe a heavier version of that scarf?"],["Which words gave you a sense of the fabric?","Was there a phrase that sounded as soft as the scarf?","What comparison would you like to hear again?","Which words could go on a tag tied to the scarf?"]],"last":"How would you describe the scarf to someone far away?","carry":"Notice one texture you enjoy and think of something else that feels like it.","tip":"Offer two textures, like smooth and fuzzy. A gesture can show the difference."},{"n":21,"title":"A New Blue","stem":"I’d name a shade of blue ___.","intro":"Imagine a paint chip with a blank space for the name.","sample":"“Sunday Denim”","q":[["What blue object could lend its name to your shade?","What would you call the blue of deep water?","Could a time of day be part of the name?","What name would suit a blue so pale it’s almost white?"],["What would you paint in the blue we just named?","Does that name suggest a bright blue or a muted one?","What might you call the shade next to it?","Which two blues from the group would you pair up?"],["Which name would you ask for at the paint counter?","Which word gave that shade its mood?","Which name would you like to say twice?","Which phrase would you put on a tube of watercolor?"]],"last":"Where would you like a splash of your new blue?","carry":"Try giving another color a name that comes from an everyday object.","tip":"Start with a familiar name like “Denim.” Let a single word stand on its own."},{"n":22,"title":"The Crunch in the Bowl","stem":"For crunch in my salad, I add ___.","intro":"A bowl of tender greens is ready for one last topping.","sample":"toasted pumpkin seeds","q":[["What would you scatter over the greens?","What crisp fruit might you slice into the bowl?","Would you add something fresh or toasted?","What could you break into small pieces by hand?"],["What dressing would go with that idea?","Would you leave that topping whole or chop it up?","What else would bring out the flavor of that topping?","Which two suggestions might share a bowl?"],["What words let you hear the crunch?","What words helped you picture the size of each bite?","Which ingredient name is fun to say?","What phrase might tempt you to try a forkful?"]],"last":"What would you sprinkle on at the very last second?","carry":"Imagine two foods with different kinds of crunch, from a snap to a crackle.","tip":"If two people name the same food, invite them to say what they’d pair it with."},{"n":23,"title":"Push Here","stem":"I’d invent a button that ___.","intro":"One press could take care of a tiny everyday task.","sample":"pairs up all the socks","q":[["What little job would you hand over to a button?","What could it do while you take a break?","What would you like to happen at the end of a busy day?","What could a button do just for fun?"],["What would you name the button we just heard about?","Who else might like to try it?","What would a second press do?","How would you know the button had done its job?"],["Which words belong on the face of a button?","What phrase made you want to press it?","Which action word would you keep in the instructions?","Did you hear a line that could sell the invention?"]],"last":"What little job would you still enjoy doing yourself?","carry":"Give an imaginary button a label short enough to fit under your thumb.","tip":"If someone invents a useful button, ask where they’d put the first one."},{"n":24,"title":"A Taste of Laughter","stem":"Laughter would taste like ___.","intro":"Think of the first laugh that gets a whole table going.","sample":"lemon soda with extra fizz","q":[["What flavor would suit a quiet chuckle?","What would a big belly laugh taste like?","Is there a food that makes you smile at the first bite?","Would your flavor linger or vanish in a flash?"],["What kind of laugh goes with that flavor?","How would you serve that flavor to the whole table?","What would you add to give that laugh a little kick?","What might a second helping sound like?"],["Which words made you smile as you heard them?","Which words sounded a little like a laugh?","What would you call a scoop of that flavor?","What part of an ending would you share with a friend?"]],"last":"Which of today’s flavors would you take with you?","carry":"Think of a flavor for the next little laugh that comes your way.","tip":"Leave room for a smile or a quiet pause. There’s no need to tell a joke."}]</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const sessions=JSON.parse($("data").textContent);
+const pad=n=>String(n).padStart(2,"0");
+const page=n=>16+(n-1)*6;
+const KEY="wr.host.vol09.v1";
+const stages=["Welcome","First Endings","Other Endings","Phrases to Keep","Time"];
+const limits=[60,240,420,600];
+const heads=["Finish It Your Way","Hear Another Ending","Phrases to Keep"];
+const labels=["The sentence","My ending","An ending I liked","One phrase to keep"];
+const blank=()=>({unlocked:false,done:[],cards:{},elapsed:{},recent:0});
+const icon=kind=>'<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+({
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',
+ check:'<path d="m4 13 5 5L20 6"/>',arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>'
+})[kind]+'</svg>';
+const safe=s=>s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+let store=blank(), current=0, pending=0, ticker=null, origin=0, lastPhase=-1, prevTime=-1;
+try{
+ const old=JSON.parse(localStorage.getItem(KEY));
+ if(old&&Array.isArray(old.done)&&old.cards&&old.elapsed)store=old;
+}catch{$("storage").hidden=false}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(store));$("storage").hidden=true;return true}
+ catch{$("storage").hidden=false;return false}
+}
+function visit(id){
+ const el=$(id);el.focus();el.scrollIntoView({block:"start"});
+}
+function list(){
+ $("entry").hidden=store.unlocked;$("open").hidden=!store.unlocked;
+ $("amount").textContent=store.done.length+" of 24 complete";$("progress").value=store.done.length;
+ $("try").textContent=store.recent?"Return to session "+pad(store.recent):"Try session 01";
+ $("returning").textContent=store.recent?"Last opened · "+sessions[store.recent-1].title:"";
+ $("list").innerHTML=sessions.map(s=>{
+  const n=s.n,locked=n!==1&&!store.unlocked,done=store.done.includes(n);
+  const label=locked?"Locked · Enter code":done?"Completed · Reopen":"Open session";
+  return '<li class="tile box'+(done?' done':'')+'"><div class="spread"><span class="tag">Session '+pad(n)+'</span><span>10 min · p. '+page(n)+'</span></div><h3>'+safe(s.title)+'</h3><p>'+safe(s.stem)+'</p><button id="pick'+n+'" data-n="'+n+'" aria-label="'+label+' '+pad(n)+'" class="'+(locked||done?'outline':'')+'">'+(locked?icon('lock'):done?icon('check'):'')+label+(!locked&&!done?icon('arrow'):'')+'</button></li>';
+ }).join("");
+}
+function pick(n){
+ if(n!==1&&!store.unlocked){
+  pending=n;$("error").textContent="Enter your code to open session "+pad(n)+".";
+  $("code").focus();$("entry").scrollIntoView({block:"center"});return;
+ }
+ current=n;store.recent=n;save();
+ $("shelf").hidden=true;$("session").hidden=false;
+ const s=sessions[n-1];
+ $("number").textContent="Session "+pad(n)+" · Page "+page(n)+" · 10 minutes";
+ $("name").textContent=s.title;$("sentence").textContent=s.stem;
+ $("read").innerHTML='<section class="stage" id="stage0" tabindex="-1"><p class="eyebrow"></p><h2>Welcome</h2><p>'+safe(s.intro)+'</p><p>Read the sentence up to the blank. Let anyone offer an ending or pass.</p><details><summary>One possible ending</summary><p>'+safe(s.sample)+'</p></details><p><strong>Host tip</strong> · '+safe(s.tip)+'</p></section>'+
+ s.q.map((qs,i)=>'<section class="stage" id="stage'+(i+1)+'" tabindex="-1"><p class="eyebrow"></p><h2>'+heads[i]+'</h2><ol>'+qs.map(q=>'<li>'+safe(q)+'</li>').join('')+'</ol></section>').join("")+
+ '<section class="stage" id="stage4" tabindex="-1"><p class="eyebrow"></p><h2>Last Look</h2><p>'+safe(s.last)+'</p><p><strong>One Thing to Carry Home</strong></p><p>'+safe(s.carry)+'</p></section>';
+ $("cardNumber").textContent="Session "+pad(n)+" · Page "+(page(n)+4);
+ $("fields").innerHTML=labels.map((label,k)=>'<label>'+label+'<textarea rows="2" id="field'+k+'"></textarea></label>').join("");
+ const fields=store.cards[n]||[s.stem,"","",""];
+ fields.forEach((v,k)=>$("field"+k).value=v);
+ $("fields").oninput=()=>{
+   store.cards[n]=labels.map((_,k)=>$("field"+k).value);
+   $("saved").textContent=save()?"Card saved in this browser.":"This card is only available until you close the page.";
+ };
+ $("saved").textContent=$("storage").hidden?"Your entries save automatically in this browser.":"Your entries will stay only while this page is open.";
+ completion();lastPhase=-1;prevTime=-1;$("timed").textContent="";paint();
+ $("name").focus();window.scrollTo(0,0);
+}
+function unlock(){
+ if($("code").value.trim()!=="4109"){
+  $("error").textContent="That code didn’t match. Check page 184 and try again.";
+  $("code").setAttribute("aria-invalid","true");$("code").focus();$("code").select();return;
+ }
+ store.unlocked=true;save();$("code").value="";$("error").textContent="";$("code").removeAttribute("aria-invalid");
+ list();
+ if(pending){const n=pending;pending=0;pick(n)}
+ else visit("success");
+}
+function completion(){
+ const yes=store.done.includes(current);
+ $("complete").setAttribute("aria-pressed",String(yes));$("complete").textContent=yes?"Undo completion":"Mark complete";
+ $("state").textContent=(yes?"Completed · ":"")+store.done.length+" of 24 complete";
+}
+function elapsed(){
+ return Math.min(600000,(store.elapsed[current]||0)+(ticker===null?0:Math.max(0,Date.now()-origin)));
+}
+const time=seconds=>Math.floor(seconds/60)+":"+pad(seconds%60);
+function paint(){
+ const sec=Math.floor(elapsed()/1000);
+ const stage=limits.filter(end=>sec>=end).length;
+ const end=stage===4;
+ if(end&&ticker!==null){clearInterval(ticker);ticker=null;store.elapsed[current]=600000;save();$("timed").textContent="Time. Share a last phrase or go straight to the card."}
+ $("start").disabled=ticker!==null||end;$("pause").disabled=ticker===null;
+ const miniLabel=end?"To timer":ticker===null?"Start":"Pause";
+ if($("mini").textContent!==miniLabel)$("mini").textContent=miniLabel;
+ if(prevTime!==sec){
+  $("digits").textContent=time(end?0:limits[stage]-sec);
+  $("remaining").textContent=time(600-sec)+" left in session";
+  $("miniLeft").textContent=end?"0:00":$("digits").textContent+" left in stage";
+  prevTime=sec;
+ }
+ if(stage!==lastPhase){
+  lastPhase=stage;
+  $("phase").textContent=$("miniPhase").textContent=stages[stage];
+  $("next").textContent=end?"Last Look":stage===3?"Next · Last Look":"Next · "+stages[stage+1]+" (3:00)";
+  $("jump").textContent=end?"Show Last Look":"Show current prompts";
+  document.querySelectorAll(".stage").forEach((el,k)=>{
+    el.classList.toggle("active",k===stage);
+    el.firstElementChild.textContent=(k===stage?"Now · ":"")+(k===4?"Closing":stages[k]+" · "+(k===0?"1:00":"3:00"));
+  });
+ }
+}
+function pause(){
+ if(ticker===null)return;
+ store.elapsed[current]=elapsed();clearInterval(ticker);ticker=null;save();
+ $("timed").textContent="Paused. Select Start to continue.";paint();
+}
+function home(){
+ pause();current=0;pending=0;$("session").hidden=true;$("shelf").hidden=false;list();
+ const el=$("pick"+store.recent);el.focus();el.closest("li").scrollIntoView({block:"center"});
+}
+$("try").onclick=()=>pick(store.recent||1);
+$("list").onclick=e=>{const el=e.target.closest("button");if(el)pick(Number(el.dataset.n))};
+$("unlock").onclick=unlock;
+$("code").onkeydown=e=>{if(e.key==="Enter")unlock()};
+$("code").oninput=()=>{$("code").removeAttribute("aria-invalid");$("error").textContent=""};
+$("all").onclick=$("back").onclick=home;
+$("toCard").onclick=()=>visit("cardTitle");
+$("jump").onclick=()=>visit("stage"+lastPhase);
+$("complete").onclick=()=>{
+ if(store.done.includes(current))store.done=store.done.filter(n=>n!==current);
+ else{pause();store.done.push(current)}
+ save();completion();
+};
+function start(){
+ if(ticker!==null||elapsed()>=600000)return;
+ origin=Date.now();ticker=setInterval(paint,200);$("timed").textContent="Timer running.";paint();
+}
+$("start").onclick=()=>{start();$("pause").focus()};
+$("mini").onclick=()=>{if(lastPhase===4)$("reset").focus();else if(ticker===null)start();else pause()};
+$("pause").onclick=()=>{pause();$("start").focus()};
+$("reset").onclick=()=>{
+ pause();store.elapsed[current]=0;save();paint();$("timed").textContent="Timer reset. Your card is unchanged.";
+};
+$("clear").onclick=()=>$("sure").showModal();
+$("cancel").onclick=()=>$("sure").close();
+$("erase").onclick=()=>{
+ store=blank();pending=0;
+ try{localStorage.removeItem(KEY)}catch{$("storage").hidden=false}
+ $("code").value="";$("code").removeAttribute("aria-invalid");$("error").textContent="";
+ $("read").replaceChildren();$("fields").replaceChildren();$("sure").close();list();$("heroTitle").focus();window.scrollTo(0,0);
+};
+window.addEventListener("pagehide",pause);
+document.addEventListener("visibilitychange",()=>{if(current)paint()});
+list();
+</script>
+</body>
+</html>
