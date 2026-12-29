@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; font-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#2C3F27">
+<title>Six Seats at the Little Diner · HOST Volume 10 · Session Companion</title>
+<style>
+:root{--paper:#F7F1E3;--leaf:#425E3B;--deep:#2C3F27;--gold:#A5762F;--ink:#232B22;--page:#fffcf5;--muted:#485443;--light:#e3ebd9;--line:#bec5ae;--serif:Georgia,'Times New Roman',serif;font:112.5%/1.5 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,blockquote{margin:0}
+body{overflow-wrap:anywhere}
+body:has(dialog[open]){overflow:hidden}
+[hidden]{display:none!important}
+header,footer,.dark{color:var(--paper);background:var(--deep)}
+header:after{content:"";display:block;height:12px;background:repeating-conic-gradient(var(--leaf) 0 25%,var(--paper) 25% 50%) 50% 50%/12px 12px}
+.wrap{width:min(1160px,91%);margin:auto}
+.row{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+.brand{font:bold 1.32rem var(--serif);letter-spacing:-.025em}
+header .row{padding:14px 0}
+.volume,.eyebrow{font-size:1rem;line-height:1.35;font-weight:700}
+.eyebrow{color:var(--leaf);text-transform:uppercase;letter-spacing:.065em}
+h1,h2,h3,.title{font-family:var(--serif);color:var(--deep);text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.4vw,4.6rem);letter-spacing:-.04em;line-height:1.02}
+h2{font-size:1.8rem;line-height:1.14;letter-spacing:-.025em}
+h3{font-size:1.42rem;line-height:1.22}
+button,input,textarea{font:inherit;border-radius:9px;background:var(--page);border:2px solid var(--leaf);color:var(--deep);min-height:52px;min-width:52px;max-width:100%}
+button{padding:9px 16px;font-weight:700;touch-action:manipulation;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.25}
+button svg{width:22px;height:22px;flex-shrink:0}
+.primary,button[aria-pressed="true"]{background:var(--leaf);color:white}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 4px white}
+[tabindex="-1"]:focus{outline:0}
+@media(hover:hover){button:hover{background:var(--light);color:var(--deep);border-color:var(--deep)}button.primary:hover,button[aria-pressed="true"]:hover{background:var(--deep);color:white}}
+.hero{padding:34px 0 28px;position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.hero h1{margin:.45rem 0 .6rem}
+.hero svg{width:clamp(130px,23vw,248px);flex:none}
+.hero p:last-child{max-width:35rem}
+.progress{background:var(--deep);color:var(--paper);padding:18px 24px;border-radius:13px;display:flex;gap:1rem;align-items:center;justify-content:space-between}
+.progress>div{flex:1}
+.rail,.timebar{height:9px;border-radius:10px;overflow:hidden;background:#637859}
+.rail{margin-top:8px}
+.rail i,.timebar i{display:block;height:100%;background:#f5d390}
+.progress button{border-color:var(--paper);white-space:nowrap}
+.progress .primary{background:var(--paper);color:var(--deep)}
+.progress .primary:hover{background:var(--light)}
+.intro{margin:1.65rem 0 1rem}
+.intro p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+.card{text-align:left;align-items:stretch;justify-content:space-between;flex-direction:column;border:1px solid #a5ae99;gap:12px;background:var(--page);padding:20px 22px;border-radius:13px;box-shadow:0 3px 0 #2c3f2712;color:var(--ink)}
+.card .top{font-weight:700;color:var(--leaf);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
+.title{font-weight:bold;display:block;font-size:1.58rem;letter-spacing:-.025em;line-height:1.13}
+.quote{font-weight:400;line-height:1.45;display:block;flex:1}
+.bottom{display:flex;align-items:center;gap:8px;padding-top:12px;border-top:1px dashed #87957b;color:var(--leaf)}
+.card.open{border:2px solid var(--leaf);padding:19px 21px}
+.card.open .bottom{color:var(--deep);border-top:1px dashed var(--leaf)}
+.card.done{background:var(--light)}
+footer{margin-top:2rem;padding:24px 0}
+footer p{max-width:37rem}
+footer .brand{margin-bottom:6px}
+.footline{margin-top:14px;border-top:1px solid #859678;padding-top:14px}
+dialog{width:min(94%,465px);max-width:100%;color:var(--ink);background:var(--page);border:none;border-radius:14px;padding:1.4rem}
+dialog::backdrop{background:#172512aa}
+dialog p,dialog label{margin-top:1rem}
+dialog .row{margin-top:1.1rem}
+label{display:block;font-weight:bold;color:var(--deep)}
+input,textarea{font-weight:400;display:block;margin-top:.35rem;width:100%;color:var(--ink);background:white;border:2px solid #697d61;padding:10px 12px}
+textarea{display:block;resize:vertical}
+#code{font-size:1.5rem;letter-spacing:.4em;text-align:center}
+#wrong,.warning{color:#87361e;font-weight:600}
+.warning{padding-top:1rem}
+#notice{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#workTop{margin:1rem 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+#workTop span{color:var(--leaf);font-weight:700}
+#sessionTitle{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:1.3rem}
+.workGrid{display:grid;grid-template-columns:minmax(340px,2fr) minmax(0,3.5fr);gap:1.25rem;align-items:start}
+.sticky{position:sticky;top:.65rem;z-index:1}
+.clock{background:var(--deep);color:var(--page);padding:1rem 1.15rem;border-radius:15px}
+.clock h2,.clock h3{color:var(--page)}
+.clock h2{font-family:inherit;font-size:1.1rem;letter-spacing:0}
+#digits{font-weight:700;font-variant-numeric:tabular-nums;font-size:clamp(3.3rem,6vw,4.8rem);line-height:1.08;color:#fff1cb;letter-spacing:-.04em}
+#now{font-size:1.24rem;line-height:1.22;margin-top:.75rem;font-weight:bold}
+#next{margin:.25rem 0 .75rem;color:var(--paper)}
+.timebar{margin:.7rem 0 .3rem}
+.clockbuttons{display:flex;gap:10px}
+.clockbuttons button{flex:1;border:2px solid var(--page)}
+.clockbuttons button:last-child{background:transparent;color:white}
+.clockbuttons button:hover{background:var(--light);color:var(--deep)}
+#run{background:#f5d390;border-color:#f5d390;color:var(--deep)}
+#run:hover{background:#ffebc3}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:.75rem;background:var(--paper)}
+.tabs button{padding:7px}
+.paper{background:var(--page);border-radius:13px;padding:clamp(18px,3.1vw,38px);border:1px solid var(--line)}
+.request{padding:.75rem 0 1rem;border-bottom:3px double var(--gold);font:italic 1.5rem/1.3 var(--serif);color:var(--deep)}
+.step{padding:1.35rem 0;border-bottom:1px dashed #859175}
+.step:last-child{padding-bottom:0;border:none}
+.step p,.step h3,.step ul{margin-top:.65rem}
+.step ul{padding-left:1.25rem}
+.step li{padding-left:.25rem}
+.step li+li{margin-top:.72rem}
+.step li::marker{color:var(--leaf)}
+.step .row{align-items:baseline}
+.step .row span{color:var(--leaf);font-weight:700}
+.tip{background:var(--light);border-radius:10px;padding:.8rem 1rem;margin-top:1rem}
+.sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem 1rem}
+#sheet h2{margin-bottom:.6rem}
+#sheet form{margin-top:1rem}
+#sheet label.wide{grid-column:1/-1}
+#saveStatus{color:var(--muted);margin-top:.75rem}
+.end{display:flex;justify-content:space-between;gap:.65rem;margin-top:1rem;flex-wrap:wrap}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.workGrid{grid-template-columns:minmax(307px,2fr) minmax(0,3fr);gap:15px}.sheet-grid{grid-template-columns:1fr}.clock{padding:1rem}.tabs button{padding:5px}.hero svg{width:21vw}}
+@media(max-width:760px){
+ .hero{padding:22px 0}.hero svg{position:absolute;top:30px;right:0;width:min(28vw,138px)}.hero h1{max-width:72%;font-size:clamp(2.22rem,7vw,2.85rem)}.hero .eyebrow{letter-spacing:.015em}.hero p:last-child{max-width:none}
+ .progress{padding:13px 14px;gap:10px}.progress button{padding:9px 11px}.progress .row{gap:0}.volume{font-weight:600}
+ .workGrid{display:block}.sticky{top:0;background:var(--paper);padding:5px 0 10px}.clock{padding:.65rem .8rem;border-radius:12px}.clock h2{display:none}
+ .clockface{display:flex;align-items:center;gap:12px}.timebar{height:6px;margin:.55rem 0}.clockbuttons button{padding:6px 9px}
+ #digits{font-size:clamp(2.16rem,8vw,3rem)}#now{margin:0;font-size:1.08rem}#next{margin:3px 0 0;line-height:1.22}
+ .tabs{margin:.48rem 0 0}.tabs button{padding:6px}.sheet-grid{grid-template-columns:1fr 1fr;gap:.7rem}
+ #sessionTitle{margin-bottom:.55rem}#workTop{margin:.6rem 0 .75rem}
+ body:has(#work:not([hidden])) footer{margin-top:1.25rem}
+ html{scroll-padding-top:258px}
+}
+@media(max-width:610px){
+ .cards{grid-template-columns:1fr;gap:15px}.intro{margin:1.22rem 0 .8rem;gap:.28rem}.intro h2{font-size:1.6rem}.hero svg{top:46px}.hero h1{font-size:clamp(2.07rem,9vw,2.48rem);text-wrap:balance}.brand{font-size:1.12rem}header .row{padding:11px 0;gap:4px}
+ .card{padding:16px 18px;gap:10px}.card.open{padding:15px 17px}
+ .sheet-grid{grid-template-columns:1fr}.end button{flex-grow:1}.title{font-size:1.47rem}.step h2{font-size:1.55rem}
+ .step .row{gap:7px}.request{font-size:1.38rem}
+}
+@media(max-width:365px){
+ .hero h1{max-width:none}.hero svg,.progress button svg{display:none}.progress{flex-wrap:wrap}.clockface{gap:8px}.clock{padding:.65rem}#digits{font-size:2rem}
+}
+@media(max-height:610px){.sticky{position:static}html{scroll-padding-top:0}}
+@media(forced-colors:active){button[aria-pressed=true]{border:4px double ButtonText}}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true"><defs>
+<symbol id="lock" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></g></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></symbol>
+</defs></svg>
+<header><div class="wrap row"><span class="brand">Wren &amp; Reason</span><span class="volume">HOST · Volume 10</span></div></header>
+<main class="wrap">
+<p id="notice" aria-live="polite" aria-atomic="true"></p>
+<p id="warning" class="warning" role="alert" hidden>This browser can’t save your changes. Keep this page open while you work.</p>
+<section id="home" aria-labelledby="heading">
+<div class="hero"><div>
+<p class="eyebrow">Session Companion</p>
+<h1 id="heading" tabindex="-1">Six Seats at the Little Diner</h1>
+<p>Pick a request. Take turns adding dishes. Name the menu together.</p></div>
+<svg aria-hidden="true" viewBox="0 0 250 192" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#2C3F27" stroke-width="4">
+<path fill="#e3ebd9" d="M17 140c0-25 201-25 201 0-1 17-38 33-101 33S19 157 17 140Z"/>
+<ellipse cx="117" cy="139" rx="100" ry="17" fill="#fffcf5"/>
+<path fill="#f5d390" d="M177 73c62-23 60 52-3 48l-1-14c38 0 44-38 6-21Z"/>
+<path fill="#fffcf5" d="M49 69q4 64 42 74 32 5 56-1 36-12 39-73Z"/>
+<path d="M56 98q48 21 123 1m-119 9q47 19 116 1" stroke="#A5762F" stroke-width="4"/>
+<ellipse cx="117.5" cy="69" rx="68.5" ry="15.5" fill="#fffcf5"/>
+<path d="M59 76q48-23 117-1-58 18-117 1Z" stroke-width="1" fill="#425E3B"/>
+<path d="M98 44c-15-14 12-16 2-30m19 31c-16-18 17-21 4-39m16 39c-11-11 12-17 4-28" stroke="#425E3B"/>
+<path d="M26 55h15m-7-8v16m155-28h19m-9-10v20" stroke="#A5762F"/>
+</g></svg>
+</div>
+<div class="progress">
+<div><div class="row"><strong id="progressText"></strong><span id="accessText"></span></div><div class="rail"><i id="progressBar"></i></div></div>
+<button class="primary" id="unlock"><svg aria-hidden="true"><use href="#lock"/></svg>Unlock all</button>
+</div>
+<div class="row intro"><h2>Choose a session</h2><p id="instructions"></p></div>
+<div id="cards" class="cards"></div>
+</section>
+<section id="work" aria-labelledby="sessionTitle" hidden>
+<div id="workTop"><button id="back"><span aria-hidden="true">←</span> All sessions</button><span id="sessionNo"></span></div>
+<h1 id="sessionTitle" tabindex="-1"></h1>
+<div class="workGrid">
+<div class="sticky">
+<section class="clock" aria-label="Twenty-minute diner timer">
+<h2>Diner timer</h2>
+<div class="clockface"><div id="digits" role="timer" aria-label="Time remaining">20:00</div>
+<div aria-live="polite" aria-atomic="true"><div id="now"></div><div id="next"></div></div></div>
+<div class="timebar"><i id="elapsed"></i></div>
+<div class="clockbuttons"><button id="run">Start</button><button id="reset">Reset</button></div>
+</section>
+<div class="tabs" role="group" aria-label="Session materials">
+<button id="qTab" aria-pressed="true" aria-controls="questions">Questions</button>
+<button id="sTab" aria-pressed="false" aria-controls="sheet">Menu sheet</button>
+</div>
+</div>
+<div>
+<section id="questions" class="paper" aria-label="Session questions"></section>
+<section id="sheet" class="paper" aria-labelledby="sheetTitle" hidden>
+<h2 id="sheetTitle"></h2>
+<p id="sheetRequest"></p>
+<p id="saveStatus"></p>
+<form id="fields" class="sheet-grid" autocomplete="off"></form>
+</section>
+<div class="end"><button id="toList">All sessions</button><button class="primary" id="done">Mark complete</button></div>
+</div>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><p class="brand">Six Seats at the Little Diner</p><div class="row"><p>Menu sheets and progress stay in this browser. Use Reset all to clear this volume on a shared device.</p><button id="clear">Reset all</button></div>
+<div class="footline">Eunju Song &nbsp;·&nbsp; Wren &amp; Reason</div></div></footer>
+<dialog id="gate" aria-labelledby="gateTitle" aria-describedby="help">
+<h2 id="gateTitle">Unlock all 24 sessions</h2>
+<p id="help">Find your four-digit book code on the Digital Companion page of HOST Volume 10, page 184.</p>
+<label for="code">Book code</label>
+<input id="code" type="text" maxlength="4" inputmode="numeric" autocomplete="off" aria-describedby="help wrong">
+<p id="wrong" role="alert" hidden>That code didn’t match. Check page 184 and try again.</p>
+<div class="row"><button id="cancel">Cancel</button><button class="primary" id="enter">Unlock sessions</button></div>
+</dialog>
+<dialog id="erase" aria-labelledby="eraseTitle" aria-describedby="eraseHelp">
+<h2 id="eraseTitle">Reset this volume?</h2>
+<p id="eraseHelp">This clears all 24 menu sheets, timers, and completion marks in this browser. You’ll need your book code again.</p>
+<div class="row"><button id="keep">Keep my work</button><button id="confirm" class="primary">Reset all</button></div>
+</dialog>
+<script id="book" type="application/json">[{"title":"The First Cold Morning","request":"Could we start with something hot?","scene":"For the first time this fall, there’s frost on the bike racks. A guest cups both hands around an empty mug.","welcome":"Let’s open the diner early today. You can almost see your breath out there.","rq":["Who else comes in with cold hands?","What does the guest do with that empty mug?","Which seat feels warmest this morning?","What smell from the kitchen would make someone hang up a coat and stay?","Is this a morning for catching up or sitting quietly?"],"aq":["What would you pour into that mug?","Which breakfast dish would you bring out while it’s still sizzling?","What would you split open to let the steam out?","What little extra would you set beside the butter?"],"nq":["Which word from our breakfast sounds warm all by itself?","What would you call today’s special on the window sign?","How would a guest describe the first bite to a friend still in line?"],"example":"The Toasty Start","pitch":"They bring the biscuits out so hot the butter just disappears.","last":"Which part of our breakfast would make you take your gloves off first?","carry":"Take one breakfast sound with you, like the sizzle of butter in a pan.","mood":"Cozy","focus":"Start with the mug. Let a drink count as a dish."},{"title":"Rain on the Awning","request":"Can we order a little at a time?","scene":"Rain drums on the striped awning. Two friends have just missed a bus, and the next one is an hour away.","welcome":"Come in out of the rain. We can stretch a slice of pie out for quite a while.","rq":["Where do the friends put their wet umbrellas?","What can they see from the booth?","Is one of them secretly glad they missed that bus?","What would they like to talk over while they wait?","How will they know when it’s time to leave?"],"aq":["What could the friends nibble on while they look at the menu?","Which dish is worth a little extra time in the oven?","What would you serve in two small cups halfway through the hour?","What can they take along if the bus comes early?"],"nq":["What sound could we borrow from the awning?","What name would tell folks they can linger here?","What might one friend say to talk the other into one last bite?"],"example":"The Rain Check Lunch","pitch":"We’ve got time for pie if we share a slice.","last":"Which dish would you save for the last ten minutes?","carry":"Imagine a place where you’d be happy to wait out a shower.","mood":"Unhurried","focus":"Ask for one dish now, one halfway through and one for the road."},{"title":"The Longest Day","request":"Can we have supper in the sunshine?","scene":"It’s nearly eight and the sun is still up. A family carries the last two chairs out to the sidewalk.","welcome":"Pull your chair over here. There’s still a strip of sunlight on the sidewalk.","rq":["Who picked the spot on the sidewalk?","What’s still going on across the street at this hour?","What might make the youngest guest look up from the menu?","Would the group like a full supper or a few plates to share?","How late would they stay if the sun never went down?"],"aq":["What food would catch the light in a glass bowl?","Which summer vegetable would you put on the grill?","What could we serve by the handful from a basket?","What would you serve just as the streetlights come on?"],"nq":["Which color on our plates belongs in the name?","How would you put the late hour and the sunshine together in a title?","What would the family tell a neighbor walking by?"],"example":"Eight O’Clock Sunshine","pitch":"Pull up a chair while there’s still corn on the platter.","last":"Which dish would draw a passerby to our sidewalk table?","carry":"Take a moment to picture the last patch of sun on a summer evening.","mood":"Sunny","focus":"Offer a color as the first clue to a dish."},{"title":"A Picnic in the Wind","request":"Can we keep our picnic plans?","scene":"A gust flips a picnic blanket over a low hedge. Its owners arrive at the diner with a basket and a good story.","welcome":"Let’s give this picnic a second chance, indoors or out.","rq":["What did the wind pick up first?","Who went around to the other side of the hedge?","What’s still tucked inside that basket?","Which part of a picnic matters most to these guests?","Where would they like to spread the blanket now?"],"aq":["What stays put on a plate when the breeze picks up?","What would you seal inside a little jar?","Which filling could you tuck into a pocket of bread?","What would you cut into wedges and eat right down to the rind?"],"nq":["What word would make a picnic basket sound adventurous?","What would you name a meal that started on the wrong side of a hedge?","How would a guest tell the story of lunch in one line?"],"example":"The Runaway Picnic","pitch":"We lost the blanket for a minute, but we never lost a pickle.","last":"What would be the first thing back in the basket for another outing?","carry":"Think of one picnic item that deserves its own lid.","mood":"Playful","focus":"Let the group move the whole picnic into a booth."},{"title":"Fog at the Pier","request":"What smells so good in here?","scene":"The end of the pier has vanished into the fog. Three people in fishing caps follow the scent of onions to our door.","welcome":"You can’t see the boats today, but you can sure smell those onions.","rq":["What can the guests still hear out on the water?","Who caught the first whiff of onions?","Did they come straight from a boat or from a walk along the shore?","What would they like to see when the fog lifts?","What other kitchen smell might bring someone in off the pier?"],"aq":["What’s cooking in the pan with those onions?","Which spice would you shake over a hot dish?","What fruit would you peel right at the table for its scent?","What could the baker slide out of the oven as the guests leave?"],"nq":["Which kitchen smell would you put on our sign?","What name could lead someone from the pier to breakfast?","How would a guest give directions without naming a single street?"],"example":"Follow the Cinnamon","pitch":"Turn at the onions and keep going till you smell the rolls.","last":"Which two scents would you be glad to find in the same kitchen?","carry":"Choose an aroma you’d recognize even with your eyes closed.","mood":"Curious","focus":"Let a single ingredient stand in for a whole recipe."},{"title":"The Last Garden Tomato","request":"Can one tomato go around the table?","scene":"A gardener sets a red tomato on the counter. Tonight’s forecast calls for frost, and the vines are bare.","welcome":"A place of honor, please, for the last tomato of the season.","rq":["Who might the gardener have brought along to share it?","Where did this tomato spend the summer?","What would the gardener say about the shape of it?","Do the guests want to see it whole before we cut it?","What would make even a small taste feel special?"],"aq":["Would you start with slices, wedges or a spoonful of chopped tomato?","What would you toast to catch the juices?","Which herb would you scatter over the top?","What simple side dish would let the tomato steal the show?"],"nq":["What garden detail might give this meal its name?","How would you make one tomato sound like an occasion?","What might the gardener say after the last bite?"],"example":"A Summer in Six Slices","pitch":"That little slice had the whole garden in it.","last":"Where did the last drop of tomato juice go?","carry":"Picture one thing you’d put on the windowsill to ripen.","mood":"Bittersweet","focus":"Offer two ways to cut the tomato. A gesture works, too."},{"title":"Room in a Bike Basket","request":"Pack us lunch for the top of the hill.","scene":"A pair of bicycles leans against the rail. One basket has just enough room for a small paper sack.","welcome":"Our lunch has to ride all the way up that hill. I hope somebody packed a napkin.","rq":["Who’s been up this hill before?","What do the riders hope to see from the top?","What’s taking up so much room in the basket?","Would the riders rather stop along the way or go straight up?","What small surprise might they like to find in the sack?"],"aq":["What could you roll up tight and wrap in paper?","Which fruit travels well over a few bumps?","What snack would fit in the corner of the sack?","What would you pack in pairs so each rider gets one?"],"nq":["What word might we borrow from a trail sign?","What would you write on the sack to name our hilltop lunch?","What could one rider say to the other as the hill gets steeper?"],"example":"The Last Bend Lunch","pitch":"One more turn and those peach hand pies are ours.","last":"What goes in the sack last so it won’t get squashed?","carry":"Imagine unwrapping one dish with a whole valley spread out below you.","mood":"Adventurous","focus":"Offer a guess about the basket. Maybe there’s a book in it."},{"title":"Ten Minutes to the Train","request":"What’s ready right this minute?","scene":"A traveler sets a suitcase by the door. Through the window, the minute hand on the station clock clicks forward.","welcome":"That train leaves in ten minutes. We’ve got the full twenty to plan the meal.","rq":["Where’s the traveler headed today?","Is this a familiar trip or the start of something new?","Can the traveler see the platform from here?","What could we do to put someone in a hurry at ease?","Would the traveler like a stool at the counter or a bag to go?"],"aq":["What can we serve straight from the bakery case?","What’s bubbling in the soup pot right now?","Which sandwich can the cook put together in a flash?","What snack could the traveler save for the train?"],"nq":["What short name could we call out across a crowded room?","What word from a train schedule belongs on our menu?","What would the traveler tell the person in the next seat?"],"example":"The Express Plate","pitch":"I even had time to put mustard on it.","last":"Which of our dishes could leave the kitchen first?","carry":"Think of a food you’re glad to see when you’re short on time.","mood":"Brisk","focus":"Keep your reading pace relaxed even when the train is due."},{"title":"The Ferry Home","request":"What can I take to the other shore?","scene":"A ferry passenger unfolds a note with a sketch of a little house. Someone over there has asked for a taste of town.","welcome":"Somebody across the water is homesick for a taste of this town.","rq":["Who drew that little house?","What can you see in town from the ferry deck?","How long has it been since the person at home came over for lunch?","What part of town would they like to visit again?","Would they rather have an old favorite or try the newest thing here?"],"aq":["What does our diner make that people line up for?","What could we add from a stand down by the dock?","Which dish will still taste good after a long crossing?","What would you put in a separate bag to keep it crisp?"],"nq":["Which local landmark could we name the meal after?","What title would look good next to that sketch of a house?","What might the person at home say when the lid comes off?"],"example":"A Box from Dock Street","pitch":"I’d know those little square doughnuts anywhere.","last":"Which bite tells someone just where this box came from?","carry":"Choose a taste you’d put on a postcard if you could.","mood":"Homespun","focus":"Make up a local specialty together. A shape is a useful start."},{"title":"The Bookmobile Stop","request":"We’ll have to eat in shifts.","scene":"The bookmobile parks outside with its side door open. One librarian comes in while the other checks out books.","welcome":"We’ll serve lunch twice today. The bookmobile stays open the whole time.","rq":["Who’s first through our door?","Who’s waiting to check out the next book?","Where might the second librarian like to sit when it’s time to trade places?","Would the two like matching lunches or a little variety?","What message might the first librarian leave on a napkin for the second?"],"aq":["What can we make in one big batch and serve a bowl at a time?","What topping could each person choose at the counter?","Which side dish should we start when the second guest sits down?","What treat would you set aside for both of them?"],"nq":["What would we call this lunch if it were a book in two parts?","Which dish deserves a chapter of its own in the title?","How would the first librarian recommend the meal to the second?"],"example":"Lunch in Two Chapters","pitch":"Save room for the ending. It comes with whipped cream.","last":"What’s one small way we made the second lunch feel just as special?","carry":"Imagine the short note you’d leave for the next person in your seat.","mood":"Considerate","focus":"Offer two toppings for the same bowl of soup."},{"title":"Moving Day","request":"We packed the forks. What can we eat?","scene":"A truck pulls up to the apartment across the street. The new tenants have found the lamp but none of the kitchen boxes.","welcome":"Let’s welcome our new neighbors with a supper they can eat right out of the bag.","rq":["How many people are still unloading the truck?","What’s the first thing the neighbors would like to do when they sit down?","Which box might make a good table?","What can they see from their new front window?","Would they like company for supper or a little time to themselves?"],"aq":["What could you pick up by the crust?","What can we tuck inside a warm bun?","Which vegetables would you cut into sticks for dipping?","What sweet thing could you break in half without making a mess?"],"nq":["Which word on a moving box might work in a menu name?","How could our title welcome someone to the block?","What might a new neighbor say about supper before unpacking another box?"],"example":"Welcome to the Block","pitch":"Let’s leave the forks packed till tomorrow.","last":"Which dish would disappear while everyone’s still standing up?","carry":"Think of a small kindness you’d tuck in with a neighbor’s supper.","mood":"Welcoming","focus":"If a dish needs a fork, ask what could wrap around it."},{"title":"Two Time Zones","request":"It’s morning to me and noon to him.","scene":"Two brothers slide into a booth near the airport. One has been up for hours, and the other slept through most of the flight.","welcome":"Breakfast and lunch at the same table. We might even fit them on the same plate.","rq":["Which brother flew in today?","Who would like to start with a cup of coffee?","How long do they have before they need to be somewhere?","What might they want to catch up on first?","Which meal would each one call this if we covered up the clocks?"],"aq":["What breakfast food could you slide into a sandwich?","Which lunch dish would you put a fried egg on?","What could we serve with either toast or a bowl of soup?","Which fruit would you serve with either meal?"],"nq":["Which breakfast word and lunch word make a good pair?","What could we call a meal you can order at any hour?","What might one brother say when he sees the other one’s plate?"],"example":"The Anytime Skillet","pitch":"I’ll trade you half my toast for some of those peppers.","last":"Which dish made it hardest to tell breakfast from lunch?","carry":"Choose an unexpected time of day for a familiar favorite.","mood":"Easygoing","focus":"Start with two plates. Let the guests trade one thing."},{"title":"A Birthday at Noon","request":"I’d love a birthday lunch without cake.","scene":"A guest in a bright blue shirt takes the middle seat. A friend slips us a single striped candle under the table.","welcome":"Here’s a striped candle looking for a place to stand. Cake is off the menu.","rq":["How much fuss would this guest enjoy?","Who was hoping to sit next to the guest of honor?","What might the friends know about the birthday guest’s favorite lunch?","Would the guest like a surprise at the start of lunch or at the end?","What could we do with the candle if we left it unlit?"],"aq":["What savory dish could take the place of a centerpiece?","Which food would you stack up high on a platter?","What topping could we use to make a striped pattern?","What would you serve in a fancy glass with a long spoon?"],"nq":["What birthday wish could we turn into a menu name?","Which tall or striped dish would you mention in the title?","What might the guest of honor say about next year’s lunch?"],"example":"The Birthday Stack","pitch":"Next year I want another layer of waffles.","last":"Which bite made this feel like a celebration?","carry":"Pick an ordinary dish you’d dress up for a special occasion.","mood":"Festive","focus":"A favorite fork or a window seat can make a quiet celebration."},{"title":"Strangers at Table Six","request":"Could you bring us something to pass?","scene":"Every booth is full. Four strangers agree to share the big table, and one of them moves the napkin holder to make room.","welcome":"Slide over a little. Four people who’ve never met are about to share a meal.","rq":["Who offered the first empty seat?","What might the guests notice they have in common?","Who would be glad to listen for a while?","What’s an easy thing to ask someone who’s eaten here before?","What could we set in the space where the napkin holder was?"],"aq":["What would you put in a basket with a cloth napkin?","Which spread could travel around the table with it?","What can each guest take one of with a pair of tongs?","Which small plates could stay within reach at both ends?"],"nq":["What friendly phrase could double as a menu title?","How could we work the table number into the name?","How could one guest offer to share the last piece?"],"example":"The Table Six Basket","pitch":"Half of this last roll is yours if you’d like it.","last":"Which dish got the first conversation going?","carry":"Borrow a friendly line from the table for the next time you share a meal.","mood":"Sociable","focus":"A nod can be the whole reply when someone offers a basket."},{"title":"The Color Club","request":"We each picked a color for lunch.","scene":"Three friends lay paint chips beside their water glasses. The shades are butter yellow, plum purple and leafy green.","welcome":"Bring those paint chips over here. We’ll see what colors the kitchen has.","rq":["Who thought of bringing paint chips to lunch?","Which of the colors catches your eye first?","Where else in the diner can you find that shade?","Would the friends like a plate apiece or a platter with all three colors?","What would they say if a dish came out a shade lighter?"],"aq":["What’s butter yellow even before you add any butter?","Where might we find purple in the vegetable bin?","Which green food would you put next to something yellow?","What dish might surprise us with a different color when we cut it open?"],"nq":["Which shade would make the tastiest name for a lunch?","What title might a painter give our platter?","What would a friend tell the cook about the color match?"],"example":"The Paintbox Plate","pitch":"I didn’t know potatoes came in that shade of purple.","last":"Which two foods would you set side by side for the splash of color?","carry":"Give a color in the room a new name borrowed from the kitchen.","mood":"Bright","focus":"Say the color names aloud and offer a food for each one if useful."},{"title":"One Very Long Zucchini","request":"Could you use this in more than one dish?","scene":"Two garden neighbors ease a long zucchini out of a canvas bag. It reaches from the salt shaker to the sugar bowl.","welcome":"That’s quite a squash. I wonder how far down the menu it’ll go.","rq":["How did these neighbors get to talking over the garden fence?","Where in the garden could a squash that big have been hiding?","What have these neighbors already tried making with zucchini?","Would they like to recognize it in every dish?","Who else might like to try a bite of the results?"],"aq":["What could we make with a handful of grated zucchini?","What would you put on a thick round slice before roasting it?","How would you use a long strip cut from end to end?","What might the baker do with the last little bit?"],"nq":["How could our name give a hint about the size of this vegetable?","What title would suggest that one ingredient wears many hats?","What might the neighbors tell the next gardener with a full basket?"],"example":"The Yardstick Special","pitch":"We got lunch for two and a dozen muffins out of one squash.","last":"Which dish would surprise someone who’s grown zucchini for years?","carry":"Picture a familiar vegetable cut into a shape you’d like to try.","mood":"Inventive","focus":"A new cut can spark a new dish. Try strips, coins or shreds."},{"title":"The Saturday Reunion","request":"We used to order the same thing here.","scene":"Four old teammates slide into their usual booth after years away. Their favorite sandwich has vanished from the menu.","welcome":"We’ve got the old team back together. Now we need their sandwich.","rq":["What game did these friends play together?","Who used to get the seat facing the kitchen?","What part of the old sandwich do they all agree on?","Which detail might start a good-natured debate?","How would they feel about letting the cook add something new?"],"aq":["What kind of bread held that sandwich together?","Which filling used to spill onto the plate?","What’s the one side dish that always came with it?","What could the cook add to give the regulars a pleasant surprise?"],"nq":["What team nickname could we put on the lunch board?","What name might get the old crowd back here next Saturday?","What would a teammate say after a bite of the new version?"],"example":"The Comeback Club","pitch":"I don’t remember the apple, but I’m all for it.","last":"Which part of this lunch would you keep on the board all year?","carry":"Think of a small change you’d make to a sandwich you know well.","mood":"Nostalgic","focus":"Let two versions of the old order sit side by side."},{"title":"A Table That Grows","request":"We may have two more joining us.","scene":"A pair of cousins pulls out two chairs. Before the menus arrive, a third cousin waves from the doorway.","welcome":"Let’s plan a meal that can stretch a little every time the door opens.","rq":["How many places should we set to start?","Where are the others coming from?","What might be holding up the last guest?","Do the cousins like to wait for everyone or get started right away?","How could we save a seat for someone who’s running late?"],"aq":["What dish could we serve by the ladleful as people arrive?","What could we cut into four big pieces or six smaller ones?","What side could the kitchen send out in a second bowl?","Which dessert could we scoop into as many cups as we need?"],"nq":["What name would tell late arrivals there’s room for them?","Which word from the cousins’ greetings belongs in the name?","How would a cousin describe what’s left for someone just walking in?"],"example":"The Open Chair Supper","pitch":"We saved you a seat and a dumpling with your name on it.","last":"Which dish was easiest to stretch for one more guest?","carry":"Imagine setting one extra place and deciding what to put there first.","mood":"Generous","focus":"Try adding two more guests just as the first bowl arrives."},{"title":"Supper at Sunrise","request":"We just got off the night shift.","scene":"Streetlights blink off as the bakery crew clocks out. They’ve made bread all night and want supper.","welcome":"The bread’s out of the oven. It’s our turn to cook for the bakers.","rq":["What was the last thing the crew took out of the oven?","What do they hear on the street as the day gets going?","Where could they sit to keep the rising sun out of their eyes?","Are they in the mood to talk shop or change the subject?","What kind of supper would make the workday feel over?"],"aq":["What would you serve a crew that’s seen enough bread for one night?","What could the cook make in a skillet before the first pancake order?","Which dinner side would you serve in place of home fries?","What would you set out for a quiet end to the meal?"],"nq":["What word would tell folks this supper starts early?","Which detail from the street outside could go in the name?","What might the bakers say to the breakfast crowd on their way out?"],"example":"The Daybreak Dinner","pitch":"They’ve still got some pot roast if you’re tired of eggs.","last":"Which dish would you keep on the menu around the clock?","carry":"Picture a small sign that tells you the workday is done.","mood":"Mellow","focus":"Ask what the bakers might like someone else to make for them."},{"title":"The Band Takes a Break","request":"We’ve only got time between sets.","scene":"A trumpet player holds the dance hall door open with one foot. The drummer is already at our counter counting out change.","welcome":"The band has one short break. I can hear the drummer counting out change already.","rq":["What was the last tune the band played before the break?","Who’s still taking an instrument offstage?","Who’s ready for a big meal, and who just wants a bite?","Would the band like a noisy booth or a few minutes of peace?","What signal will tell them the break is almost over?"],"aq":["What could the drummer order for the whole band at once?","What comes in pairs for anyone who wants to split a plate?","What snack would leave hands clean enough to pick up an instrument?","Which dish could wait until the last dance is over?"],"nq":["What name could we tap out with a fork and a spoon?","Which food on our list could be the title of a tune?","What would the bandleader tell the crowd about the diner next door?"],"example":"The Two-Step Special","pitch":"Those potato cakes disappeared faster than we can play.","last":"Which dish deserves an encore after the last set?","carry":"Try saying a favorite dish in time with a tune you make up.","mood":"Lively","focus":"Offer a two-word dish name to say with a tap on each word."},{"title":"The Chess Corner","request":"Leave us room for the board.","scene":"Two regulars settle in for their weekly chess game. A wide wooden board takes up nearly the whole table.","welcome":"Watch out for that rook. Our lunch has to fit around a game of chess.","rq":["Which player brought the board today?","What’s the longest these two have ever sat here over one game?","Where could a friend sit to watch?","Do the regulars chat between moves or play in silence?","How much room is left on each side of the board?"],"aq":["What would fit on a saucer beside each player?","What could you eat with one hand between moves?","Which snack could sit out through a long stretch of thinking?","What could we cut into squares to match the board?"],"nq":["What name might we borrow from a chess piece?","How would you describe the size of this lunch in its title?","What could a player say about the food without giving away the next move?"],"example":"The Rook’s Little Lunch","pitch":"I’ve had my eye on that last cheese square for three moves.","last":"Which dish would you keep close to your own corner?","carry":"Choose a small treat you’d like within reach during a long game.","mood":"Thoughtful","focus":"A saucer is the only measure you need. No chess terms required."},{"title":"The Outdoor Picture Show","request":"Can we get something quiet to snack on?","scene":"A sheet hangs between two trees in the park. The first people in line have folding chairs and a very quiet movie in mind.","welcome":"The picture starts at dusk. I’d like to hear it over the sound of our snacks.","rq":["What sort of movie would draw this crowd?","How close to the screen will our guests set their chairs?","Which sound would travel all the way to the back row?","What might make the whole audience laugh out loud?","When would the guests like to open their snacks?"],"aq":["What could we offer instead of crunchy chips?","What soft filling would you spread on a small sandwich?","Which fruit could we serve in little pieces with a fork?","What would taste good in a paper cup without a lid or a straw?"],"nq":["Which movie word could we put on the snack box?","What name would promise a quiet bite after dark?","What might a moviegoer whisper about the first snack?"],"example":"The Silent Snack Box","pitch":"I finished mine before the opening credits were over.","last":"Which snack could you unwrap without anyone turning around?","carry":"Picture a favorite movie snack in a quieter kind of wrapper.","mood":"Hushed","focus":"Compare the rustle of a paper bag with the hush of a cloth napkin."},{"title":"Five Minutes to Closing","request":"What can you do with what’s left?","scene":"The cook is about to turn the sign when two window washers come in. There’s a baked potato and half a pot of chili left.","welcome":"Five minutes left in the story. We have twenty to give these two a good supper.","rq":["Where did the pair wash their last window today?","How can the guests tell we’re nearly closed?","Would they rather take supper home or sit at the counter?","What seems like a fair way to share the one potato?","What might the cook find on one more look in the cooler?"],"aq":["How would you turn that potato into two servings?","Would you spoon the chili over the potato or serve it on the side?","What could you add from a jar on the shelf?","What last piece of fruit could the two guests share?"],"nq":["Which word from the sign on the door might work in the title?","What name could make the last order sound like the pick of the day?","How might one guest sum up the cook’s quick thinking?"],"example":"The Last Light Special","pitch":"I’d stay late at work again for a plate like that.","last":"Which small addition made the biggest difference to supper?","carry":"Think of a new way to serve the last spoonful of something good.","mood":"Resourceful","focus":"Offer just the two ingredients first. Open the cooler later."},{"title":"The Cook’s Day Off","request":"Today I’d like to sit on this side.","scene":"Our cook walks in wearing a good green sweater. For once, someone else ties on the apron and hands over a menu.","welcome":"Pull out the best chair in the house. Today we get to feed the cook.","rq":["Which seat do you think the cook has always wanted to try?","What looks different from this side of the counter?","Who might stop by the table to say hello?","Would the cook like to choose each dish or leave it up to us?","What would make the cook glad to stay a little longer?"],"aq":["Which dish hardly ever reaches the cook’s own plate while it’s hot?","What could we make in a way the cook has never tried?","What side dish might a regular bring in to share?","What would you serve on the diner’s prettiest plate?"],"nq":["What name would let the cook know this meal is a thank-you?","What detail from the cook’s day off could go on our sign?","What would you love to hear the cook say on the way out?"],"example":"The Green Sweater Special","pitch":"I think I’ll wear this sweater again tomorrow.","last":"Which dish said thank you in a way the cook would understand?","carry":"Imagine offering someone you appreciate the best seat at your table.","mood":"Grateful","focus":"An empty plate can be the cook’s way of saying thanks."}]</script>
+<script>
+'use strict';
+const sessions=JSON.parse(document.getElementById('book').textContent);
+const $=id=>document.getElementById(id);
+const key='wr.host.vol10.diner.v1';
+const pad=n=>String(n).padStart(2,'0');
+const names=['Welcome','The Request','Around the Table','Name the Menu','Closing'];
+const durations=[2,4,6,5,3], ends=[120,360,720,1020,1200];
+const fields=['Seat 1','Seat 2','Seat 3','Seat 4','Seat 5','Seat 6','Our menu’s name','What people will say'];
+const fresh=()=>({unlocked:false,records:sessions.map(()=>({values:fields.map(()=>''),seconds:1200,done:false}))});
+let state=fresh(),active=-1,pending=-1,handle=null,until=0,lastStage=-1;
+const cardId=i=>'pick'+i;
+const say=message=>{$('notice').textContent=message};
+function failed(){$('warning').hidden=false;$('saveStatus').textContent='Only available until this page closes.'}
+try{
+ const old=JSON.parse(localStorage.getItem(key));
+ if(old && old.records.length===24 && old.records.every(r=>r && typeof r.done==='boolean' && Array.isArray(r.values) && r.values.length===8 && r.values.every(v=>typeof v==='string') && Number.isInteger(r.seconds) && r.seconds>=0 && r.seconds<=1200))state=old
+}catch(e){failed()}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));$('warning').hidden=true;$('saveStatus').textContent='Changes save automatically in this browser.'}catch(e){failed()}}
+function render(){
+ const n=state.records.filter(r=>r.done).length;
+ $('progressText').textContent=n+' of 24 complete';
+ $('progressBar').style.width=(100*n/24)+'%';
+ $('unlock').hidden=state.unlocked;
+ $('accessText').textContent=state.unlocked?'All sessions unlocked':'';
+ $('instructions').textContent=state.unlocked?'Choose any table. You can revisit a finished menu.':'Try session 01 now. Use the code on page 184 for the rest.';
+ $('cards').replaceChildren();
+ sessions.forEach((s,i)=>{
+   const open=i===0||state.unlocked,done=state.records[i].done;
+   const b=document.createElement('button');b.id=cardId(i);b.className='card'+(open?' open':'')+(done?' done':'');
+   b.innerHTML='<span class="top"><span>Session '+pad(i+1)+'</span><span>20 min</span></span><span class="title">'+s.title+'</span><span class="quote">“'+s.request+'”</span><span class="bottom"><svg aria-hidden="true"><use href="#'+(done?'check':open?'arrow':'lock')+'"/></svg>'+(done?'Complete · Revisit':open?(state.records[i].seconds<1200?'Resume session':'Open session'):'Locked · Enter code')+'</span>';
+   if(!open)b.setAttribute('aria-haspopup','dialog');
+   b.onclick=()=>open?showSession(i):ask(i);
+   $('cards').append(b)
+ })
+}
+function ask(i){
+ pending=i;$('wrong').hidden=true;$('code').value='';$('code').removeAttribute('aria-invalid');$('gate').showModal();$('code').focus()
+}
+$('unlock').onclick=()=>ask(-1);
+$('cancel').onclick=()=>$('gate').close();
+$('code').onkeydown=e=>{if(e.key==='Enter')$('enter').click()};
+$('enter').onclick=()=>{
+ if($('code').value!=='4110'){$('wrong').hidden=false;$('code').setAttribute('aria-invalid','true');$('code').focus();$('code').select();return}
+ state.unlocked=true;save();$('gate').close();render();
+ if(pending>=0)showSession(pending);else $(cardId(0)).focus();
+ say('All 24 sessions are open.')
+};
+function doneLabel(){$('done').textContent=state.records[active].done?'Undo completion':'Mark complete'}
+function step(i,body){return '<section class="step"><div class="row"><h2>'+names[i]+'</h2><span>'+durations[i]+' min</span></div>'+body+'</section>'}
+const list=a=>'<ul>'+a.map(q=>'<li>'+q+'</li>').join('')+'</ul>';
+function showSession(i){
+ if(i>0&&!state.unlocked){ask(i);return}
+ active=i;const s=sessions[i];lastStage=-1;
+ $('home').hidden=true;$('work').hidden=false;
+ $('sessionNo').textContent='Session '+pad(i+1)+' · p. '+(16+6*i);
+ $('sessionTitle').textContent=s.title;
+ $('questions').innerHTML='<p class="eyebrow">Today’s request</p><blockquote class="request">“'+s.request+'”</blockquote>'+
+ step(0,'<p>'+s.scene+'</p><p>“'+s.welcome+'”</p><div class="tip"><strong>'+s.mood+'</strong><p>'+s.focus+'</p></div>')+
+ step(1,'<p>Try one question about the guests. It’s fine to pass.</p>'+list(s.rq))+
+ step(2,'<p>Invite one dish per seat. A drink or a side counts, too. Take another turn or leave some seats open.</p>'+list(s.aq))+
+ step(3,'<p>Find a name for the menu and a line a guest might say. Try your own words first.</p>'+list(s.nq)+'<div class="tip"><strong>One way it could sound</strong><h3>'+s.example+'</h3><p>“'+s.pitch+'”</p></div>')+
+ step(4,'<h3>Last Look</h3><p>'+s.last+'</p><h3>One Thing to Carry Home</h3><p>'+s.carry+'</p>');
+ $('sheetTitle').textContent='Menu Sheet '+pad(i+1);
+ $('sheetRequest').textContent='“'+s.request+'”';
+ $('fields').replaceChildren();
+ fields.forEach((f,j)=>{
+   const lab=document.createElement('label');lab.textContent=f;
+   const a=document.createElement(j<7?'input':'textarea');
+   if(j>=6)lab.className='wide';
+   if(j===7)a.rows=3;
+   a.id='entry'+j;a.value=state.records[i].values[j];a.oninput=()=>{state.records[i].values[j]=a.value;save()};
+   lab.append(a);$('fields').append(lab)
+ });
+ doneLabel();view(false,false);drawTimer();save();
+ $('sessionTitle').focus();window.scrollTo(0,0)
+}
+function view(sheet,scroll=true){
+ $('sheet').hidden=!sheet;$('questions').hidden=sheet;
+ $('qTab').setAttribute('aria-pressed',String(!sheet));$('sTab').setAttribute('aria-pressed',String(sheet));
+ if(scroll){const y=$('work').querySelector('.workGrid').getBoundingClientRect().top+window.scrollY;window.scrollTo(0,Math.max(0,y-8));say(sheet?'Menu sheet open.':'Questions open.')}
+}
+$('sTab').onclick=()=>view(true);
+$('qTab').onclick=()=>view(false);
+$('done').onclick=()=>{
+ const r=state.records[active];r.done=!r.done;if(r.done)stop(true);
+ save();doneLabel();say(r.done?'Session marked complete.':'Session marked unfinished.')
+};
+function goBack(){
+ stop(true);const i=active;active=-1;
+ $('work').hidden=true;$('home').hidden=false;render();$(cardId(i)).focus();$(cardId(i)).scrollIntoView({block:'center'})
+}
+$('back').onclick=$('toList').onclick=goBack;
+function drawTimer(){
+ const t=state.records[active].seconds,stage=ends.findIndex(z=>1200-t<z);
+ $('digits').textContent=pad(Math.floor(t/60))+':'+pad(t%60);
+ if(lastStage!==stage||!t){
+   $('now').textContent=t?names[stage]:'Time';
+   $('next').textContent=stage<0?'Session finished':stage===4?'Final step':'Next · '+names[stage+1];
+   lastStage=stage
+ }
+ $('elapsed').style.width=((1200-t)/12)+'%';
+ const label=handle!==null?'Pause':'Start';
+ if($('run').textContent!==label)$('run').textContent=label
+}
+function tick(){
+ const t=Math.max(0,Math.ceil((until-Date.now())/1000)),r=state.records[active];
+ if(t===r.seconds)return;
+ r.seconds=t;
+ if(t===0){clearInterval(handle);handle=null}
+ drawTimer();
+ if(t%5===0)save()
+}
+function stop(update=false){
+ if(handle!==null){if(update)tick();clearInterval(handle);handle=null}
+ if(active>=0){drawTimer();save()}
+}
+$('run').onclick=()=>{
+ if(handle!==null){stop(true);say('Timer paused.');return}
+ const r=state.records[active];if(!r.seconds)r.seconds=1200;
+ until=Date.now()+r.seconds*1000;handle=setInterval(tick,200);drawTimer();say('Timer running.')
+};
+$('reset').onclick=()=>{state.records[active].seconds=1200;stop();say('Timer reset to twenty minutes.')};
+window.addEventListener('pagehide',()=>stop(true));
+$('clear').onclick=()=>{stop(true);$('erase').showModal()};
+$('keep').onclick=()=>$('erase').close();
+$('confirm').onclick=()=>{
+ $('erase').close();active=-1;state=fresh();save();
+ $('fields').replaceChildren();$('work').hidden=true;$('home').hidden=false;
+ render();$('heading').focus();window.scrollTo(0,0);say('Reset complete. Session 01 is open.')
+};
+render()
+</script>
+</body>
+</html>
