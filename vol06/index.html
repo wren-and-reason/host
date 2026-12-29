@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; font-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#2C3F27">
+<link rel="icon" href="data:,">
+<title>The Object in the Middle · HOST06 Session Companion</title>
+<style>
+:root{--paper:#F7F1E3;--leaf:#425E3B;--deep:#2C3F27;--gold:#A5762F;--ink:#232B22;--line:#c7c9b6;--card:#fffdf7;--faint:#e4ebda;--rust:#833716;--serif:Georgia,'Times New Roman',serif;font:112.5%/1.48 Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,h4,p,ol{margin:0}
+body{overflow-wrap:anywhere}
+.wrap{width:min(1150px,91%);margin-inline:auto}
+header{background:var(--deep);color:var(--paper)}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header .row{padding-block:16px}
+.brand{font:700 clamp(1.13rem,2.3vw,1.48rem)/1.2 var(--serif);display:flex;align-items:center;gap:12px}
+.brand img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:50%}
+.volume{font-weight:bold;letter-spacing:.025em}
+h1,h2,h3,h4,.title{font-family:var(--serif);line-height:1.1;color:var(--deep);text-wrap:pretty}
+h1{text-wrap:balance;font-size:clamp(2.35rem,5.2vw,3.75rem);letter-spacing:-.032em;margin-block:10px 18px}
+h2{font-size:clamp(1.78rem,3.8vw,2.45rem);letter-spacing:-.018em}
+h3,.title{font-size:clamp(1.42rem,2.4vw,1.65rem);font-weight:bold}
+h4{font-size:1.24rem}
+p{line-height:1.48}
+button,input,textarea{font:inherit;border-radius:10px;color:var(--ink);background:white;border:2px solid var(--leaf);min-width:0;max-width:100%}
+button{min-height:54px;min-width:54px;cursor:pointer;color:var(--deep);background:var(--card);font-weight:bold;padding:10px 18px;line-height:1.3}
+button:hover{background:var(--faint)}
+button.primary{background:var(--leaf);color:white}
+button.primary:hover{background:var(--deep)}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus,textarea:focus,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #16233c;outline-offset:4px;box-shadow:0 0 0 4px #ffdb79}
+button:disabled{cursor:default}
+input,textarea{padding:10px 13px;min-height:54px}
+button.arrow{display:inline-flex;align-items:center;justify-content:center;gap:14px}
+.arrow svg,.state svg{flex:none;width:1.24rem;height:1.24rem}
+.tag{font-weight:bold;color:var(--leaf);letter-spacing:.08em;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(335px,1fr);gap:clamp(25px,6vw,85px);align-items:center;padding-block:clamp(34px,5vw,64px)}
+.intro{max-width:38ch;font-size:1.1rem;line-height:1.43;margin-bottom:22px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.3vw,30px)}
+.gate{border-top:4px solid var(--gold);display:grid;gap:12px}
+.gate p{max-width:40ch}.gate h2{font-size:clamp(1.42rem,2.4vw,1.65rem)}
+.gate label{font-weight:bold}
+.code{display:grid;grid-template-columns:minmax(5.7rem,1fr) auto;gap:12px}
+#code{letter-spacing:.15em;text-align:center;padding-inline:5px;font-variant-numeric:tabular-nums;font-size:1.22rem}
+#feedback:empty,#gateNote:empty,#saveError:empty,#doneNote:empty{display:none}
+#feedback,#saveError{color:var(--rust);font-weight:bold}
+#saveError{padding-block:16px}
+#gateNote,#doneNote{font-weight:bold;color:var(--deep)}
+#available{background:var(--faint);border-color:var(--leaf)}
+#available button{justify-self:start}
+#shelf{border-top:1px solid #929980;padding-top:24px}
+#count{font-weight:bold;color:var(--deep);font-variant-numeric:tabular-nums}
+.track{height:10px;border:1px solid var(--leaf);background:var(--card);border-radius:8px;overflow:hidden;margin:16px 0 24px}
+#fill{height:100%;background:var(--leaf)}
+#choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.choice{text-align:left;border:1.5px solid #939c84;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:22px;border-radius:15px;font-weight:normal}
+.choice b{font-size:1rem}
+.choice .row{gap:8px;color:var(--leaf)}
+.choice .title{margin-top:4px}
+.choice .thing{color:var(--ink);line-height:1.4;margin-bottom:8px}
+.choice .foot{border-top:1px solid var(--line);padding-top:14px;margin-top:auto}
+.state{display:inline-flex;align-items:center;gap:6px;font-weight:bold;color:var(--deep)}
+.choice[data-active]{border-color:var(--leaf);box-shadow:inset 0 3px var(--leaf)}
+.choice[data-done]{background:var(--faint)}
+.choice[data-done]:hover{background:white}
+#manage{border-top:1px solid #929980;padding-top:24px;margin-top:32px;gap:20px}
+#manage p{max-width:50ch}
+footer{color:var(--leaf);padding-block:28px;margin-top:30px;border-top:1px solid var(--line)}
+dialog{color:var(--ink);background:var(--card);width:min(92%,480px);border-radius:18px;padding:24px;border:2px solid var(--leaf)}
+dialog::backdrop{background:rgba(21,33,19,.67)}
+dialog p{margin-block:18px}
+#clearYes{background:var(--rust);border-color:var(--rust);color:white}
+#session{padding-block:24px 4px}
+#session h1{font-size:clamp(2rem,5.2vw,3.2rem);margin-bottom:12px}
+#session .objectName{font-size:1.14rem;margin-bottom:28px}
+.mini{font-weight:bold;color:var(--leaf)}
+.sessionTop{margin-bottom:24px}
+.reader{display:grid;grid-template-columns:minmax(300px,.84fr) minmax(0,1.38fr);gap:26px;align-items:start}
+#clockBox{background:var(--deep);color:var(--paper);padding:clamp(22px,3vw,35px);border-radius:20px;text-align:center}
+#clockBox h2{font:700 1.02rem/1.35 Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:inherit}
+#clock,#leftInStage{font-variant-numeric:tabular-nums}
+#clock{font-size:clamp(3rem,6.4vw,4.45rem);font-weight:bold;letter-spacing:-.02em;line-height:1.16;display:block;margin-block:5px 12px}
+#clockBox .row{gap:10px}
+#clockBox button{flex:1 1 5rem;border-color:var(--paper);color:var(--deep);padding-inline:10px}
+#clockBox button:first-child{background:#ffdf97;border-color:#ffdf97}
+#clockBox button:hover{background:white;border-color:white}
+#clockBox #reset{background:var(--deep);color:var(--paper)}
+#clockBox #reset:hover{background:var(--leaf)}
+#now{margin-top:22px;border-top:1px solid #a5ae93;padding-top:18px}
+#stage{display:block;font:700 1.48rem/1.2 var(--serif);margin:4px 0}
+#next{margin-top:14px}
+#jumpStage{width:100%;margin-top:18px}
+#goCard{width:100%;margin-top:14px}
+aside{min-width:0}
+aside>p{padding:16px 4px 6px}
+.steps{min-width:0}
+#miniClock{display:none}
+@media(max-width:864px), (max-height:819px){
+ #miniClock{width:100%;display:flex;gap:8px;justify-content:space-between;align-items:center;padding:10px 14px;margin:0 0 20px;background:var(--deep);color:var(--paper);border-color:var(--deep);position:sticky;top:0;z-index:5;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+ #miniClock:hover{background:var(--leaf)}
+ summary, #cardTitle,textarea,#finish button,#backBottom{scroll-margin-top:95px}
+}
+.steps>p{margin-block:10px 22px}
+details{background:var(--card);border:1.5px solid #949d87;border-radius:14px;margin-bottom:14px;scroll-margin-top:20px}
+details[open]{border-color:var(--leaf)}
+summary{display:flex;align-items:center;padding:18px 20px;gap:14px;cursor:pointer;list-style:none;min-height:64px;border-radius:14px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--faint)}
+summary::after{content:'+';margin-left:auto;font-size:1.56rem;line-height:1;color:var(--leaf)}
+details[open] summary::after{content:'−'}
+details.current summary{background:var(--faint)}
+details[open] summary{border-bottom:1px solid var(--line);border-radius:14px 14px 0 0}
+summary strong{display:block;font-family:var(--serif);font-size:1.38rem;line-height:1.2;color:var(--deep)}
+summary .slot{display:block;margin-top:4px;color:var(--leaf);font-weight:bold}
+summary .idx{font:bold 1.14rem/1.1 Arial,sans-serif;color:var(--deep);border-bottom:3px solid var(--gold);padding-bottom:4px}
+.read{padding:20px;font-size:1.12rem}
+.read ol{padding-left:1.55em}.read .cue{font-size:1rem;font-weight:bold;color:var(--leaf);margin-bottom:16px}.after{margin-top:16px;border-top:1px solid var(--line);padding-top:16px;color:var(--leaf)}
+.read li{padding-left:4px}
+.read li+li{margin-top:15px;padding-top:15px;border-top:1px solid var(--line)}
+.example{margin-top:20px;border-left:4px solid var(--gold);padding:14px 16px;background:var(--faint)}.read li::marker{font-weight:bold;color:var(--leaf)}
+.read h4{margin:0 0 6px}
+.read p+h4{margin-top:20px}
+#card{margin-top:24px;border-top:4px solid var(--gold);scroll-margin-top:16px}
+#card>p{margin-top:12px}
+#fields{margin-block:22px;display:grid;gap:16px}
+#fields label{display:grid;gap:6px;font-weight:bold}
+textarea{resize:vertical;width:100%;font-size:1.1rem;font-weight:normal}
+#saved{font-weight:bold;color:var(--leaf)}
+#finish{margin-top:20px}
+#doneNote{margin-top:16px}
+#backBottom{margin-top:20px}
+#readHead,#timeTitle,#sessionsHead,#cardTitle{scroll-margin-top:16px}
+@media(min-width:865px) and (min-height:820px){aside{position:sticky;top:18px}}
+@media(max-width:1030px){#choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:864px){
+ .hero,.reader{grid-template-columns:1fr;gap:24px}
+ .hero{padding-block:26px}
+ .wrap{width:min(91%,700px)}
+ .gate p,.intro{max-width:none}
+ .hero h1{max-width:15ch}
+ .hero .intro{margin-bottom:18px}
+ #reader{max-width:680px}
+ #clock{font-size:3.5rem}
+}
+@media(max-width:640px){
+ #choices{grid-template-columns:1fr;gap:13px}
+ .hero h1{font-size:clamp(2.1rem,10.8vw,2.6rem);max-width:14ch}
+ .brand{gap:8px}
+ .brand img{width:30px;height:30px}
+ .volume{letter-spacing:0}
+ header .row{gap:8px}
+ .intro{font-size:1.03rem}
+ .choice{padding:19px}
+ .gate{gap:10px}
+ #finish button,#manage button{width:100%}
+ #clockBox{padding:20px}
+ #session .objectName{margin-bottom:20px}
+ summary{padding:16px;gap:12px}
+ .read{padding:16px}
+ .sessionTop button{padding-inline:12px}
+}
+@media(max-width:365px){
+ .brand img{display:none}
+ .code{grid-template-columns:1fr}
+ .choice .row{flex-wrap:wrap}
+ .read,.read li{padding-inline:10px}
+ .read li{padding-inline:0}
+ .read ol{padding-left:1.35em}
+ .volume{font-weight:normal}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+<div class="brand">
+<img src="data:image/png;base64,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" alt="" width="38" height="38">
+Wren &amp; Reason</div><div class="volume">HOST · Vol. 06</div>
+</div></header>
+<main class="wrap">
+<p id="saveError" role="alert"></p>
+<section id="home" aria-labelledby="book">
+<div class="hero">
+<div>
+<p class="tag">Session Companion</p>
+<h1 id="book" tabindex="-1">The Object in the Middle</h1>
+<p class="intro">Gather two to six people for twenty minutes. Bring one everyday object, a picture of it, or just its name.</p>
+<button class="primary arrow" id="try"><span>Try session 01</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12H21M13 4L21 12L13 20"/></svg></button>
+</div>
+<section class="panel gate" id="locked" aria-labelledby="gateTitle">
+<h2 id="gateTitle">Open all 24 sessions</h2>
+<p id="hint">Find the four-digit code on page 184, the Digital Companion page of your HOST book.</p>
+<label for="code">Book code</label>
+<div class="code">
+<input type="text" id="code" inputmode="numeric" maxlength="8" aria-describedby="hint feedback" autocomplete="off" spellcheck="false">
+<button class="primary" id="unlock">Unlock all</button>
+</div>
+<p id="feedback" role="alert"></p>
+</section>
+<section class="panel gate" id="available" hidden aria-labelledby="availTitle">
+<h2 id="availTitle">All 24 sessions unlocked</h2>
+<p id="gateNote" role="status"></p>
+<p>Pick any object below. A session has five timed steps and its own card for notes.</p>
+<button id="choose">Choose a session</button>
+</section>
+</div>
+<section id="shelf" aria-labelledby="sessionsHead">
+<div class="row"><h2 tabindex="-1" id="sessionsHead">All sessions</h2><span id="count" role="status"></span></div>
+<div class="track" aria-hidden="true"><div id="fill"></div></div>
+<div id="choices"></div>
+</section>
+<section class="row" id="manage" aria-label="Saved data">
+<p>Cards and progress stay in this browser. On a shared device, clear your notes when you finish.</p>
+<button id="clear">Clear saved data</button>
+</section>
+</section>
+<section id="session" hidden aria-labelledby="sessionTitle">
+<div class="row sessionTop">
+<button id="back">← All sessions</button>
+<span class="mini" id="pageNum"></span>
+</div>
+<p id="sessionNo" class="tag"></p>
+<h1 id="sessionTitle" tabindex="-1"></h1>
+<p class="objectName"><strong>Today's object:</strong> <span id="objectName"></span></p>
+<div class="reader">
+<aside>
+<section id="clockBox" aria-labelledby="timeTitle">
+<h2 id="timeTitle" tabindex="-1">Time left in session</h2>
+<div id="clock" role="timer" aria-live="off">20:00</div>
+<div class="row"><button id="start">Start</button><button id="reset">Reset</button></div>
+<div id="now" role="status" aria-live="polite" aria-atomic="true"><span id="status"></span><strong id="stage"></strong></div>
+<div id="leftInStage"></div>
+<p id="next"></p>
+<button id="jumpStage">Read this step</button>
+</section>
+<button id="goCard">Object Card</button>
+<p>The timer is silent. It pauses when you go back to the list. Reset changes only this timer.</p>
+</aside>
+<div class="steps">
+<button id="miniClock" hidden aria-label="Back to timer"><span>↑ Timer</span><span id="miniStatus"></span><span id="miniTime" aria-live="off"></span></button>
+<h2 id="readHead">At the table</h2>
+<p>Open any step. Pick one or two questions and give each person time to answer. Anyone can pass or just listen.</p>
+<div id="steps"></div>
+<section id="card" class="panel" aria-labelledby="cardTitle">
+<h2 id="cardTitle" tabindex="-1"></h2>
+<p>Keep a word or two, or let the conversation stand. Ask before writing down someone else’s idea.</p>
+<div id="fields"></div>
+<p id="saved" role="status" aria-live="polite"></p>
+<div class="row" id="finish"><button id="complete" class="primary">Mark complete</button><button id="backTimer">Back to timer</button></div>
+<p id="doneNote" role="status"></p>
+</section>
+<button id="backBottom">← All sessions</button>
+</div>
+</div>
+</section>
+</main>
+<footer class="wrap row"><span>Eunju Song · Wren &amp; Reason</span><span>HOST · Volume 06</span></footer>
+<dialog id="confirm" aria-labelledby="clearTitle" aria-describedby="clearText">
+<h2 id="clearTitle">Clear saved data?</h2>
+<p id="clearText">This erases all 24 cards, progress, and timers for this volume in this browser. You’ll need the book code again. This action can’t be undone.</p>
+<div class="row"><button autofocus id="keep">Cancel</button><button id="clearYes">Clear everything</button></div>
+</dialog>
+<script id="data" type="application/json">[{"title":"One More Bowl of Soup","object":"a worn soup ladle","intro":"Imagine a ladle lying on a white tablecloth. We have a little time before the soup is ready.","look":["Where does the handle begin to curve toward the bowl?","Which part of the ladle catches the most light?","How deep does that bowl look from where you sit?","Where would a thumb have worn the handle smooth?","What sound might the rim make against a soup pot?"],"else":["What might a gardener want to scoop with it?","If the ladle held water, what might a sparrow do?","What could you see in the back of a shiny ladle?","How could a stage crew use it to make the sound of rain?","If the bowl were a boat, what would the handle be?"],"story":["Who made enough soup to fill the biggest pot in town?","What floats to the top as the ladle dips in?","Who brings a bowl just as the pot looks empty?","How does the cook stretch the soup a little farther?","What does the last guest leave behind for the cook?"],"last":"Where would you expect to find a drop of soup still hanging on?","carry":"At your next meal, notice the shape of the spoon someone chose for serving.","examples":["The bowl shines along one edge.","A sparrow could take a bath in it.","The cook adds a little broth and a handful of peas."]},{"title":"The Button That Stands Out","object":"a tin of mismatched buttons","intro":"Picture the lid coming off a tin of buttons. Let’s take a moment to see which one draws us in.","look":["Which color stands out against the inside of the tin?","Do you see a button with a rim like a little saucer?","How are the holes arranged on the biggest button?","What might be hiding under that top layer?","How would one big button sound among the little ones?"],"else":["Which button would make a fine wheel for a toy truck?","How could the buttons show where people sit at a table?","What kind of flower could you make from a handful?","Which two would you pick for eyes on a puppet?","What game could we play with the lid and three buttons?"],"story":["A coat arrives at a tailor’s shop. What’s missing?","Where does the tailor keep the button tin?","Which button does the owner of the coat pick out?","Why might the tailor sew it on with bright red thread?","Who notices the new button on the walk home?"],"last":"Which button would you recognize by its shape alone?","carry":"Look for a button that quietly blends in with the cloth around it.","examples":["One red button has four holes in a square.","Two pearl buttons could be owl eyes.","The tailor lets the customer sew the last stitch."]},{"title":"A Key with No Address","object":"an unmarked brass key","intro":"Here’s a brass key without a tag. Its teeth make a little skyline if you picture it on its side.","look":["Where is the brass brightest?","Which edge looks smoother than the others?","What shape is the opening for the key ring?","How much of the key would show between two fingers?","What might we hear if it landed in an empty dish?"],"else":["What would the teeth of this key print in soft clay?","How could a baker use its outline on a cake?","What would you add to turn the key into a pendant?","If the key were a clock hand, where would it point?","How could this key serve as a prize in a town contest?"],"story":["Who finds the key in the pocket of a borrowed coat?","What makes them try the lock on a little blue box?","What sound comes from the box when the key turns?","What’s wrapped in tissue paper inside?","Where do they put the key this time?"],"last":"What small mark could you add to tell this key from another?","carry":"Think of a word or two that would fit on a tag for the key in our story.","examples":["The teeth look like rooftops to me.","I’d press the key into clay to make a street of houses.","Inside the tissue paper is a tiny pair of shoes."]},{"title":"A Breeze in the Folds","object":"a folding paper fan","intro":"Let’s picture a paper fan opening a little at a time. Even the plainest paper makes a pattern as it folds.","look":["What shape does the fan make when it’s halfway open?","Where do the folds crowd closest together?","Which side of a fold would catch the afternoon sun?","How might the edge look after a long summer?","What sound do you imagine as the fan snaps shut?"],"else":["How could a dancer use the fan to suggest a wave?","What bird could we draw around an open fan?","How might the folds help a shopkeeper display postcards?","What kind of roof would it make for a model building?","What could an orchestra leader signal with one quick flick?"],"story":["Who brings a folded fan to an outdoor concert?","What picture appears when the music starts and the fan opens?","Who leans over for a better look at the picture?","How does the fan move during the fastest song?","What does someone ask the musician to write on the fan?"],"last":"If a fan has a picture on it, what part might show when it’s closed?","carry":"See if you can spot the same fan shape in a leaf, a shell, or a patch of light.","examples":["The ridges are darker on one side.","I’d tuck a photo between every other fold.","The musician signs the fan across three folds."]},{"title":"Shoulders Without a Coat","object":"a wooden clothes hanger","intro":"For a moment, picture the closet with just one empty hanger. We can see the whole sweep of the wood.","look":["How steeply do the wooden shoulders slope?","Where does the grain of the wood change direction?","What does the curve of the hook remind you of?","Which part looks thick enough to hold a heavy coat?","What might two hangers sound like as they bump together?"],"else":["What would you hang from each end to make a mobile?","How could a florist use this shape in a window display?","What sort of bird has wings like those wooden shoulders?","How could you turn the hanger into a sign for a doorway?","If the hook were a question mark, what could be the dot?"],"story":["Who hangs a raincoat by the door of a small café?","What else goes on the hook above the coat?","Who comes in wearing a coat just like it?","How do the two diners tell their coats apart?","What stays on the hanger long after the rain has stopped?"],"last":"Where would a wet coat leave a mark on this wood?","carry":"Picture a favorite piece of clothing and the shape it takes when it’s hanging up.","examples":["The hook curls in like a wave.","A red ball below that hook would finish the question mark.","One coat has two movie tickets in the pocket."]},{"title":"A Little Earth on the Blade","object":"a garden trowel","intro":"Let’s give this little garden tool a place at the table. A bit of dirt in a groove might tell us where it’s been.","look":["How does the blade narrow toward the tip?","Where might a streak of soil stay after a good rinse?","What color would make the handle easy to spot in tall grass?","Which end looks heavier, the handle or the blade?","What sound would tell you the trowel had met a pebble?"],"else":["What sort of tracks could the tip draw in sand?","How could the curved blade help build a model canal?","What marks could a painter make with that curved edge?","Where would a trowel fit in a sculpture of a fish?","How might a shop use it to show the price of seedlings?"],"story":["Who brings a trowel to a patch of ground beside a bench?","What do they plan to plant where people sit?","What does the trowel turn up beneath the first scoop of dirt?","Who stops to see what the gardener has found?","What can you see from the bench a month later?"],"last":"Which part of this tool looks most ready for another day outside?","carry":"Notice a small patch of ground and imagine what one scoop of it would hold.","examples":["There’s a line of dirt where the blade meets the handle.","That blade could be the tail of a silver fish.","Up comes a little blue tile with a number on it."]},{"title":"A Jar Full of Swirls","object":"a jar of marbles","intro":"Imagine a jar of marbles near a window. A little light slips through the gaps and lands on the sill.","look":["Which marble catches your eye first?","What pattern runs through the middle of that marble?","How does the curved glass change the shapes near the edge?","Where can you see a gap between three marbles?","How heavy would the full jar feel compared with an empty one?"],"else":["What could the jar hold upright on a crowded desk?","How could the marbles stand in for planets on a map of the sky?","Which marble would make a good eye for a painted dragon?","If each marble stood for a mile, where could this jar take us?","How might a photographer use the colors on the windowsill?"],"story":["Who sets the jar in the front window of a little shop?","What’s for sale on either side of it?","Why does a passerby come in to ask about one green marble?","What does the shopkeeper offer in place of that marble?","What new sight in the window brings the passerby back?"],"last":"What do you notice now about the light between the marbles?","carry":"Keep an eye out for a spot where colored glass casts a patch of color nearby.","examples":["I see a streak of green inside the blue.","That blue one could be a planet with a storm brewing.","The shopkeeper offers a bag of green glass beads."]},{"title":"The Dent by the Spout","object":"a dented teakettle","intro":"Our kettle is cool and empty. Let’s picture a dent by the spout and see what it does to the light.","look":["What shape is the dent when you see it from the side?","How high does the handle rise above the lid?","Where does the metal look darker than the rest?","How wide is the spout where it meets the kettle?","What sound might the loose lid make on a bumpy ride?"],"else":["What flowers would suit a dented kettle on a porch?","How could the spout help water a row of small pots?","What animal could an artist make out of this shape?","What could a theater crew hide in it for a surprise onstage?","If the kettle were a house, where would the stairs go?"],"story":["Who packs this kettle for a weekend at a cabin?","What else is rattling around in the same box?","When does someone notice the new dent by the spout?","What explanation gets a laugh around the table?","Who asks to take the kettle along on the next trip?"],"last":"What would you miss about this kettle if the dent disappeared?","carry":"See if a small dent or scratch helps you pick out a familiar object.","examples":["The dent has a bright lip and a dark center.","I’d let a few daisies lean out of the spout.","Someone packed the kettle right under the horseshoes."]},{"title":"The Last Inch of Thread","object":"a wooden thread spool","intro":"There’s just a bit of thread left on our spool. Let’s picture the bare wood where the rest used to be.","look":["How does the color of the middle compare with the ends?","Where might the loose end of the thread be tucked?","How much light could come through the hole in the center?","What would you expect to see on a faded paper label?","What sound would the spool make rolling across a wooden floor?"],"else":["What else could you wind around this little spool?","How could two spools help a toy wagon move?","What pattern could the end stamp along a paper border?","If this were a stool, who might sit on it?","Where could a spool go in a model of a harbor?"],"story":["Who is down to the last inch of blue thread?","What tiny job is still waiting on the sewing table?","Where does the empty spool roll when the job is done?","What else turns up when someone goes looking for it?","What could someone make with the two things they found?"],"last":"What color thread would you wind onto the bare wood next?","carry":"Look for a line of stitching and notice where the thread comes to an end.","examples":["The thread left a pale band around the wood.","A row of spools could hold up a tiny pier.","The spool rolls under the chair and finds a thimble."]},{"title":"A Handful of Change","object":"a small coin bank","intro":"Picture a small bank on a low shelf, the slot just in view. Imagine there’s one coin inside.","look":["What shape do you give the bank in your mind?","How wide is the slot compared with the coin?","Where would you expect to find a shiny spot from handling?","What keeps this bank steady on the shelf?","How would the sound of a second coin differ from the first?"],"else":["What kind of little messages could go through that slot?","How could the bank help us choose a song for a gathering?","What could it hold down on a breezy picnic table?","Where would you put it in a model town?","How could the bank become a mascot for a local team?"],"story":["Who puts a paper label on the front of this bank?","What outing is everyone saving up for?","Where does the last coin come from?","What happens to the bank on the day of the outing?","What does the new label say the next morning?"],"last":"Where would a paper label fit best on this bank?","carry":"Imagine a small treat for two people that a handful of change might buy.","examples":["The slot is shiny at both ends.","I’d fill it with song requests on slips of paper.","The new label says we’re saving for front row seats."]},{"title":"A Row of Fine Teeth","object":"a pocket comb","intro":"Let’s imagine a comb slipping out of a jacket pocket. Its teeth cast a neat row of shadows on the table.","look":["How far apart are the teeth at each end?","Where does the light come through the comb most clearly?","What shape do the tips of the teeth have?","Which corner might be smooth from years in a pocket?","What sound do you imagine as a finger runs along the teeth?"],"else":["What marks could a comb leave in a stripe of wet paint?","How could the teeth help space a row of seeds?","What would its shadow add to a picture of a farm?","What song would sound good on a comb wrapped in wax paper?","If the teeth were piano keys, which one would you play first?"],"story":["Who’s getting ready for a group photo at the park?","What does the wind do just before the picture?","Who pulls out a pocket comb at the very last second?","What makes the whole row of people laugh?","Where can you spot the comb in the finished photo?"],"last":"What would a single missing tooth do to that row of shadows?","carry":"Watch for a comb’s pattern in a fence, a row of chairs, or a patch of shade.","examples":["The teeth at one end look as fine as eyelashes.","I’d drag it through blue paint to make waves.","The comb peeks out of the tall man’s shirt pocket."]},{"title":"A Basket on the Doorstep","object":"a woven basket","intro":"Picture a basket on a doorstep in the morning sun. We can follow one strip as it slips over and under the others.","look":["Where does the weave look tightest?","How does the pattern change as it comes up the sides?","Which strip looks lighter than its neighbors?","What shape does the rim make when seen from above?","What kind of shadow would the basket cast on the step?"],"else":["How could this basket bring some order to a busy entryway?","What might a puppeteer hide under an upside-down basket?","What would you weave through the sides to dress it up?","How could the pattern inspire a design for a garden path?","If this basket hung from a hot air balloon, what would you pack?"],"story":["Who leaves a covered basket on a neighbor’s step at dawn?","What scent slips out from under the cloth?","Who opens the door and spots the basket first?","What goes into the empty basket for the trip back?","Which doorstep does it visit the following week?"],"last":"Where might you tuck a thank-you note into the weave?","carry":"Look for another place where strips cross, from a pie crust to a woven chair seat.","examples":["There’s a little daylight between the strips.","That weave would make a good pattern for paving stones.","The basket comes back with a jar of peach jam."]},{"title":"Flour in the Grain","object":"a wooden rolling pin","intro":"Picture a dark counter dusted with flour. Let’s see where the flour might still be hiding on this rolling pin.","look":["Where does the wood go from thick to thin?","Which way do the lines in the wood run?","What part looks smooth enough to catch a little light?","Where would a dusting of flour leave a white ring?","How wide a path would one roll clear on the counter?"],"else":["What pattern would you carve on it to print a border?","How could a set designer turn this pin into a fallen log?","What might a mapmaker wrap around the barrel?","What could a weaver wind around the long middle?","If this were a bridge, what could cross it?"],"story":["A pie shop is down to its last ball of dough. Who has the pin?","What fruit is waiting in a bowl by the window?","Who asks for a little strip of dough, and what for?","What shape do they add to the top of the pie?","When the pin goes back on its hook, who gets the first slice?"],"last":"Where would you expect to see the first sign of wear on this pin?","carry":"Look for a pale streak of flour the next time you pass a bakery window.","examples":["A trace of flour circles the handle.","I’d roll up a map of the whole river.","A little strip of dough becomes a vine on the pie."]},{"title":"A Minute Before Six","object":"a windup alarm clock","intro":"Picture a clock on a bedside table before dawn. Let’s give the room a moment to fill with ticking.","look":["What stands out on the dial from across the room?","How can you tell the hands apart by their shapes?","Where on the case might you find a winding key?","Does the clock stand tall or sit low on its feet?","What sort of tick would fit a clock this size?"],"else":["How could the clock give a band its opening beat?","What could the hands point to on a restaurant menu?","If the face became a compass, where would north go?","What event would you start with the ring of the bell?","How might a florist turn the dial into a garden plan?"],"story":["It’s one minute to six. Who wakes up ahead of the alarm?","What’s packed in the truck for the morning market?","Why does the clock get a ride on the front seat?","Who stops at the stand to ask about the clock?","At noon, what does the vendor set the alarm for?"],"last":"Where would the hands be at your favorite time of day?","carry":"Pick out one steady sound in a quiet room and give it a few seconds.","examples":["The short hand is thick and blunt.","The long hand could point to today’s soup.","The bell tells the market crew it’s time for lunch."]},{"title":"A Clip in the Breeze","object":"a wooden spring clothespin","intro":"A whole sheet can billow in the wind while this little clip stays put. Let’s give the clip a moment of its own.","look":["Where do the two pieces of wood meet?","Which end reminds you of a pair of open arms?","What shape is the gap where the line would sit?","How does the metal stand out against the wood?","What sound do you imagine as the jaws snap shut?"],"else":["Where could a clip hold a page open for a cook?","What small sign could stand upright in its jaws?","What would a pair of clips add to a model airplane?","If the clip could talk, whose voice would suit its little jaws?","What could a row of clips keep in order at a party?"],"story":["An outdoor art show opens on a clothesline. Who hung the first picture?","What’s on the card held by the very last clip?","A gust turns the card around. What’s written on the back?","Who asks the artist to leave that side showing?","Where does the artist clip the card the next morning?"],"last":"Which tiny part of the clip seems to do the most work?","carry":"See if you can spot another small fastener holding something much larger in place.","examples":["The spring looks like a coil of silver thread.","I’d clip place cards to the backs of chairs.","On the back is a sketch of the crowd at the show."]},{"title":"The World Inside a Rim","object":"a magnifying glass","intro":"Imagine a single printed word under this glass. Let’s follow one letter all the way out to the rim.","look":["How thick is the rim compared with the handle?","Where does the glass seem to bulge?","What color do you see along the edge of the lens?","How might a straight line look near the rim?","Which end looks heavier?"],"else":["How could an artist use the round shadow in a drawing?","How might a puppeteer turn this lens into a porthole?","What would you put behind it for a shop window display?","Where would this glass fit on a parade float?","What scene would you frame in a tiny round theater?"],"story":["Someone brings a faded postcard to a print shop. Who takes a closer look?","Under the lens, what can you read on the sign above the door?","How does the shop owner know that street?","What does the owner pull from a drawer to show the visitor?","Which detail would the visitor like to see on a poster?"],"last":"What would you like to see as big as the whole lens?","carry":"Take a second look at the smallest bit of lettering on a package.","examples":["The rim makes a dark circle around the word.","I’d make it the round window of a ship.","The shop owner brings out a photo of that very door."]},{"title":"The Blue Line at the Lip","object":"an enamel mug with a blue rim","intro":"Here’s a plain mug with a stripe of blue around the top. Let’s start with that thin band of color.","look":["Is the blue closer to faded denim or to midnight?","How does the rim curl over the edge?","Where might a chip show the metal underneath?","How much space is there inside the loop of the handle?","What kind of clink would a spoon make against the side?"],"else":["What could this mug scoop out of a garden bin?","What could a painter keep in a mug by the easel?","How could a row of mugs make music?","If the rim made a circle in clay, what could that circle become?","What would you plant in a row of these along a fence?"],"story":["A blue-rimmed mug hangs in a boat shed. Whose peg is it on?","What does the first person in the shed pour into it?","Which boat goes by just as the steam begins to rise?","Who waves, and how does the person with the mug wave back?","What’s different about the view by the last sip?"],"last":"Which bit of blue would still show if the mug were upside down?","carry":"Notice where a maker chose to put a single stripe of color on something plain.","examples":["That blue looks like a pair of old jeans.","I’d keep the long brushes in it, bristles up.","Someone waves back with a folded newspaper."]},{"title":"Stripes at the Station","object":"a striped scarf","intro":"Imagine this scarf draped over the back of a chair. Let’s follow one stripe as it dips into the folds.","look":["Which two colors sit side by side?","Where does a wide stripe seem to narrow?","What do the ends look like up close?","Which part looks as if it would flutter first in a breeze?","How much of the pattern can you see in one fold?"],"else":["How could the stripes mark lanes in a tabletop race?","What could the fringe become in a window display?","How might the scarf help someone spot a suitcase?","What would you wrap in it for a gift with no paper?","If each stripe stood for a sound, what beat might you hear?"],"story":["Who’s wearing the striped scarf on a crowded train platform?","Who’s looking for those colors from a window seat?","What did the two of them agree to do when the train pulled in?","What can they see over the crowd besides the scarf?","Where do the stripes turn up in a photo taken that day?"],"last":"Which stripe would you pick out first in a sea of gray coats?","carry":"See how a familiar pattern changes when fabric falls into folds.","examples":["A stripe disappears at the bend of the scarf.","I’d tie it around the handle of my black suitcase.","The stripes show up in the train window twice."]},{"title":"Room at the Edge","object":"a small empty picture frame","intro":"The picture is out of the frame for a moment. That gives us a chance to look at the corners.","look":["How do the edges come together at each corner?","Which side casts the longest shadow?","What detail repeats all the way around?","How wide is the border compared with the empty space?","What on the back might tell us how the frame once stood?"],"else":["What view would you choose if this were a little window?","How might the frame help plan a flower bed on paper?","What could hang from the top in a puppet show?","If the frame marked a parking spot, what could park there?","How could it turn a museum label into the main attraction?"],"story":["A photographer sets the empty frame on a park bench. Who notices?","What does the newcomer see through the empty frame?","Who else wants to squeeze into the shot?","What slips into the picture just before the click?","Whose elbow reaches past the frame in the finished photo?"],"last":"What would draw your eye to one corner of this frame?","carry":"Choose a window and notice one small thing at the very edge of the view.","examples":["One corner has a hairline gap.","I’d hang a paper moon from the top.","A squirrel gets into the picture, tail first."]},{"title":"Three Rings on Stage","object":"a three-ring binder","intro":"Let’s picture the binder lying open and empty. For once, the rings get as much attention as the pages.","look":["Where does the cover bend when the binder opens?","What shape do the rings make against the flat cover?","How far apart do the three rings look?","Where might the cover be starting to soften?","What sound would carry across the room as the rings closed?"],"else":["How might a tailor use the rings to show off ribbon samples?","How could the open cover give a tabletop stage two walls?","What could a shop display on the spine alone?","If the rings became arches, what would travel under them?","How would you turn the binder into a flip sign for a crowd?"],"story":["A band sets up in the park. Who brings the binder onstage?","What’s written on the tab for the opening number?","Who adds a handwritten request to the front pocket?","What makes the band flip all the way to the back?","When the last note fades, what goes into the binder for next time?"],"last":"Which part would give this binder away even in a close-up photo?","carry":"Look for a label on a shelf that hints at a whole collection inside.","examples":["Each ring has a tiny seam at the top.","A toy canal boat could slip under the rings.","A fan asks for the first song the band ever played."]},{"title":"A Shore in a Spiral","object":"a spiral seashell","intro":"Let’s picture a shell that fits in a coat pocket. We can start at its smallest curl and work our way out.","look":["Where do the curves begin to widen?","How does the color change along the ridges?","What shape does the opening bring to mind?","Where might sand linger after a wave rolls back?","Which part looks most polished by the water?"],"else":["What could a potter borrow from this shell for a bowl?","If the spiral became a staircase, where would it lead?","How could the shell mark a stop on a map of a beach town?","What could the shell hold on a bedside table?","How might a designer turn the ridges into a roof?"],"story":["Who empties a beach bag on the last day of a trip?","What tumbles out beside the shell?","Why does someone hold this shell up to the map?","Which bend in the coastline looks just like the spiral?","Where does the shell ride on the way home?"],"last":"How much of the spiral could you show with one curved line?","carry":"Look for a spiral far from the water, perhaps in a fern or a cinnamon roll.","examples":["Sand could settle in that last deep groove.","I’d give a bowl a lip that curls just like this.","A little sand spills out beside the shell."]},{"title":"The Orchard Stamp","object":"a rubber stamp with an apple","intro":"Imagine a rubber apple design under a wooden handle. Let’s picture the mark it might leave on paper.","look":["How does the handle fit the shape of a hand?","Which parts of the apple stand out from the rubber?","What color might be left in the grooves?","Where would a worn edge leave a gap in the print?","How much room does the stem take up in the design?"],"else":["What border could you make by turning every other apple upside down?","How might an apple mark help sort a pile of envelopes?","What pattern could this stamp press into soft clay?","If one apple stood for a whole tree, what could you map?","How could an apple print become the face of a clock?"],"story":["Who stamps the first paper bag at an orchard stand?","What does a customer ask to have stamped besides the bag?","The red ink runs out. What color is in the spare pad?","Who comes looking for that new color the next day?","What sign does the owner make with the two colors that evening?"],"last":"What tiny change would give each apple print a look of its own?","carry":"See if a small picture on a sign tells you what’s inside a shop before you read its name.","examples":["One side of the leaf still has green ink on it.","I’d stamp an orchard map, one tree at a time.","A customer holds out the corner of a shopping list."]},{"title":"One Thumb on the Rail","object":"a single knit mitten","intro":"One mitten is resting on a porch rail with its thumb sticking out. Let’s picture how it looks from the steps.","look":["Which way does the thumb point?","How do the stitches change from the cuff to the palm?","Where does the yarn look a little fuzzy?","What shape do the stitches make at the tip?","Which part looks roomy enough for a little extra air?"],"else":["What could the mitten keep snug in a packed suitcase?","How would you turn the thumb into a puppet’s nose?","What could peek out of the cuff in a winter window display?","If this mitten were an island, where would the boats dock?","What could the outline of a mitten stand for on a road sign?"],"story":["Who puts one mitten on the porch rail after a snowy walk?","What makes the thumb look as if it’s pointing down the street?","Who follows its lead, just for fun?","What are the neighbors building at the end of the block?","Where does the mitten end up in the neighborhood photo?"],"last":"Would you recognize this mitten by the cuff alone?","carry":"Notice a spot on a well-loved sleeve where the threads have grown soft.","examples":["The knit gets tighter at the wrist.","The thumb could be a sheltered cove.","The mitten ends up waving from a snow fort."]},{"title":"A Bowl Full of Light","object":"a metal colander","intro":"Imagine a colander in a patch of sunlight. Let’s look at the bowl first and then at the table underneath.","look":["How are the holes arranged around the bowl?","Where does the metal form an unbroken band?","What shape do the handles add to the outline?","Which spots of light on the table might look oval?","How does the pattern change near the bottom?"],"else":["What design could you make by threading yarn through the holes?","What could this dome shelter in a model town?","If the bowl were a lampshade, what would appear on the ceiling?","How could a florist use the holes to arrange a few stems?","What would you name a constellation shaped like one row of holes?"],"story":["At dusk, a café owner puts a tiny battery light under the bowl. Who looks up?","Where does the first patch of stars appear in the courtyard?","What does someone at the corner table see in the pattern?","Who asks for a seat under those stars?","What name goes in the reservation book for that table?"],"last":"Which would you draw first, the bowl or the dots of light?","carry":"Let a patch of light on the wall lead your eye back to the object that shaped it.","examples":["The holes make little necklaces around the bowl.","I’d arrange daisies in a wide ring.","The corner table is booked under the name Orion."]}]</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const all=JSON.parse($('data').textContent);
+const phases=['Welcome','Look Closely','What Else Could It Be?','Tell Its Story','Closing'];
+const clockNames=phases.map(name=>name.replace('?',''));
+const cues=['What you need: the object (or just its name)','Pick one detail. Give everyone time to look.','Choose a question and try out a new job.','Start with the first question or follow your own scene.'];
+const span=[120,300,360,300,120];
+const ends=span.map((_,i)=>span.slice(0,i+1).reduce((a,b)=>a+b,0));
+const duration=ends.at(-1);
+const labels=['Object','What I notice','Another use','A story we liked'];
+const key='wr.host.vol06.v1';
+const number=i=>String(i+1).padStart(2,'0');
+const fresh=()=>({unlocked:false,done:[],cards:{},clocks:{},last:0});
+let state=fresh(),current=-1,deadline=0,ticker=null,step=0,asked=0;
+function warn(){
+ $('saveError').textContent='This browser could not save your changes. Keep this page open and copy any notes you want to keep.';
+}
+try{
+ const old=JSON.parse(localStorage.getItem(key));
+ if(old && typeof old.unlocked==='boolean' && Array.isArray(old.done) && old.cards && old.clocks)state=old;
+}catch{warn()}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state));$('saveError').textContent='';return true}
+ catch{warn();return false}
+}
+function jump(el){el.focus();el.scrollIntoView({block:'start'})}
+function make(tag,cls,content){
+ const el=document.createElement(tag);
+ if(cls)el.className=cls;
+ if(content!==undefined)el.textContent=content;
+ return el;
+}
+function drawList(){
+ $('locked').hidden=state.unlocked;
+ $('available').hidden=!state.unlocked;
+ const from=(state.last>0&&state.unlocked)?state.last:0;
+ $('try').firstElementChild.textContent=state.unlocked||state.cards[0]||state.done.length||state.clocks[0]!==undefined?'Open session '+number(from):'Try session 01';
+ $('count').textContent=state.done.length+' of 24 complete';
+ $('fill').style.width=(state.done.length/24*100)+'%';
+ $('choices').replaceChildren();
+ all.forEach((s,i)=>{
+  const open=!i||state.unlocked,done=state.done.includes(i);
+  const b=make('button','choice');
+  if(open)b.dataset.active='';
+  if(done)b.dataset.done='';
+  b.id='choice'+i;
+  const top=make('span','row');
+  top.append(make('b',null,'Session '+number(i)),make('span',null,'p. '+(16+i*6)));
+  const foot=make('span','row foot'),sign=make('span','state');
+  const icon=done?'<path d="M4 12l5 5L20 6"/>':open?'<path d="M3 12H21M13 4L21 12L13 20"/>':'<rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v4"/>';
+  sign.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2">'+icon+'</svg>';
+  sign.append(done?'Complete':open?'Open':'Locked');
+  foot.append(make('span',null,'20 min'),sign);
+  b.append(top,make('span','title',s.title),make('span','thing',s.object),foot);
+  b.onclick=()=>{
+   if(open){enter(i);return}
+   asked=i;
+   $('feedback').textContent='Enter the code to open session '+number(i)+'.';
+   $('code').focus();$('locked').scrollIntoView({block:'center'});
+  };
+  $('choices').append(b);
+ });
+}
+$('try').onclick=()=>enter(state.unlocked?state.last:0);
+$('choose').onclick=()=>jump($('sessionsHead'));
+$('unlock').onclick=()=>{
+ if($('code').value.trim()!=='4106'){
+  $('feedback').textContent='That code doesn’t match. Check the four digits on page 184.';
+  $('code').setAttribute('aria-invalid','true');$('code').focus();$('code').select();return;
+ }
+ $('code').value='';$('feedback').textContent='';$('code').removeAttribute('aria-invalid');
+ state.unlocked=true;save();drawList();
+ $('gateNote').textContent='Your book code worked.';
+ if(asked){jump($('choice'+asked));asked=0}
+ else{jump($('sessionsHead'))}
+};
+$('code').onkeyup=e=>{if(e.key==='Enter')$('unlock').click()};
+$('clear').onclick=()=>$('confirm').showModal();
+$('keep').onclick=()=>$('confirm').close();
+$('clearYes').onclick=()=>{
+ $('confirm').close();state=fresh();asked=0;
+ try{localStorage.removeItem(key);$('saveError').textContent=''}
+ catch{$('saveError').textContent='This browser could not erase its saved data.'}
+ $('fields').replaceChildren();$('steps').replaceChildren();
+ $('code').value='';$('code').removeAttribute('aria-invalid');
+ $('feedback').textContent='';$('gateNote').textContent='';
+ drawList();jump($('book'));window.scrollTo(0,0);
+};
+function format(seconds,pad=false){
+ return String(Math.floor(seconds/60)).padStart(pad?2:1,'0')+':'+String(seconds%60).padStart(2,'0')
+}
+function change(el,value){if(el.textContent!==value)el.textContent=value}
+function nowLeft(){
+ return deadline?Math.max(0,deadline-Date.now()):(state.clocks[current]??duration*1000);
+}
+function stop(){
+ window.clearInterval(ticker);ticker=null;deadline=0
+}
+function paint(){
+ if(current<0)return;
+ const ms=nowLeft(),left=Math.ceil(ms/1000),elapsed=duration-left;
+ if(deadline&&!left){stop();state.clocks[current]=0;save()}
+ const found=ends.findIndex(t=>elapsed<t);
+ step=found<0?4:found;
+ change($('clock'),format(left,true));
+ $('miniClock').hidden=ms===duration*1000&&!deadline;
+ change($('miniStatus'),!left?'Time':deadline?'Step '+(step+1)+'/5':'Paused');
+ change($('miniTime'),format(left,true));
+ change($('start'),deadline?'Pause':left?'Start':'Start again');
+ change($('status'),!left?'Time':(deadline?'Running':ms<duration*1000?'Paused':'Ready')+' · Step '+(step+1)+' of 5');
+ change($('stage'),clockNames[step]);
+ change($('leftInStage'),left?format(ends[step]-elapsed)+' left in this step':'Session finished');
+ change($('next'),!left?'Save a thought on your card.':step===4?'Next · Time':'Next · '+clockNames[step+1]+' · '+format(span[step+1]));
+ for(let i=0;i<5;i++){
+  const el=$('step'+i),live=i===step&&left>0;
+  el.classList.toggle('current',live);
+  change($('slot'+i),format(span[i])+(live?' · Current step':''));
+ }
+}
+function pause(){
+ if(current<0||!deadline)return;
+ state.clocks[current]=nowLeft();stop();paint();save()
+}
+$('start').onclick=()=>{
+ if(deadline){pause();return}
+ deadline=Date.now()+(nowLeft()||duration*1000);
+ ticker=setInterval(paint,200);paint()
+};
+$('reset').onclick=()=>{stop();delete state.clocks[current];paint();save()};
+$('jumpStage').onclick=()=>{
+ const item=$('step'+step);item.open=true;jump(item.querySelector('summary'));
+};
+$('goCard').onclick=()=>jump($('cardTitle'));
+$('miniClock').onclick=$('backTimer').onclick=()=>jump($('timeTitle'));
+window.addEventListener('pagehide',pause);
+document.addEventListener('visibilitychange',()=>{
+ if(current<0||!deadline)return;
+ if(document.hidden){state.clocks[current]=nowLeft();save()}
+ else{paint()}
+});
+function makeSteps(s){
+ $('steps').replaceChildren();
+ phases.forEach((title,i)=>{
+  const dt=make('details'),sum=make('summary'),group=make('span'),when=make('span','slot');
+  dt.id='step'+i;when.id='slot'+i;
+  group.append(make('strong',null,title),when);
+  sum.append(make('span','idx',number(i)),group);
+  const section=make('div','read');
+  if(i<4)section.append(make('p','cue',cues[i]));
+  if(i===0){section.append(make('p','welcome',s.intro))}
+  else if(i===4){
+   section.append(make('h4',null,'Last Look'),make('p','last',s.last),make('h4',null,'One Thing to Carry Home'),make('p','carry',s.carry));
+   const n=(current+1)%24;
+   section.append(make('p','after','Next session '+number(n)+' · '+all[n].title+' · p. '+(16+6*n)));
+  }else{
+   const ol=make('ol');
+   for(const q of [s.look,s.else,s.story][i-1])ol.append(make('li',null,q));
+   section.append(ol);
+   if(s.examples){
+    const box=make('div','example');
+    box.append(make('h4',null,'One way in'),make('p',null,s.examples[i-1]));
+    section.append(box);
+   }
+  }
+  dt.append(sum,section);$('steps').append(dt)
+ });
+}
+function makeCard(s){
+ $('cardTitle').textContent='Object Card '+number(current);
+ $('fields').replaceChildren();$('saved').textContent=state.cards[current]?'Card reopened.':'Your notes save here as you type.';
+ labels.forEach((name,i)=>{
+  const label=make('label',null,name),area=make('textarea');
+  area.rows=i===0?2:3;area.id='entry'+i;
+  area.value=state.cards[current]?.[i]??(i===0?s.object:'');
+  area.oninput=()=>{
+   state.cards[current]=Array.from($('fields').querySelectorAll('textarea'),el=>el.value);
+   change($('saved'),save()?'Saved in this browser.':'Unable to save. Copy your notes before leaving.')
+  };
+  label.append(area);$('fields').append(label)
+ });
+ showDone();
+}
+function showDone(){
+ const done=state.done.includes(current);
+ $('complete').textContent=done?'Mark incomplete':'Mark complete';
+ $('doneNote').textContent=(done?'Session complete. ':'')+state.done.length+' of 24 complete.';
+}
+$('complete').onclick=()=>{
+ if(state.done.includes(current))state.done=state.done.filter(i=>i!==current);
+ else {state.done.push(current);pause()}
+ save();showDone()
+};
+function enter(i){
+ if(!all[i]||(i&&!state.unlocked))return;
+ current=i;state.last=i;asked=0;save();
+ const s=all[i];
+ $('home').hidden=true;$('session').hidden=false;
+ $('sessionNo').textContent='Session '+number(i)+' · 20 min';
+ $('pageNum').textContent='Pages '+(16+i*6)+'–'+(21+i*6);
+ $('sessionTitle').textContent=s.title;$('objectName').textContent=s.object;
+ makeSteps(s);makeCard(s);paint();$('step'+step).open=true;
+ $('sessionTitle').focus();window.scrollTo(0,0);
+}
+function leave(){
+ const last=current;pause();current=-1;
+ $('session').hidden=true;$('home').hidden=false;
+ $('gateNote').textContent='';$('feedback').textContent='';
+ drawList();jump($('choice'+last))
+}
+$('back').onclick=leave;$('backBottom').onclick=leave;
+drawList();
+</script>
+</body>
+</html>
