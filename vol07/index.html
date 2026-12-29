@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; font-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#2C3F27">
+<title>On the Neighborhood Airwaves | HOST07 Session Companion</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--paper:#F7F1E3;--leaf:#425E3B;--deep:#2C3F27;--gold:#A5762F;--ink:#232B22;--cream:#fffdf6;--mist:#e6ecd9;--amber:#ffda8f;--line:#cec9b6;--muted:#485044;--serif:Georgia,"Iowan Old Style","Liberation Serif",serif;--sans:"Avenir Next","Segoe UI",Arial,sans-serif;font:normal 112.5%/1.5 var(--sans);color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p,blockquote,ul{margin:0}
+body{overflow-wrap:anywhere}
+[tabindex="-1"]{scroll-margin-top:1rem}
+.mini{display:none}
+@media (max-width:950px),(max-height:649px){
+ .mini{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:.25rem;padding:.45rem .65rem;background:var(--deep);color:var(--cream);border-bottom:2px solid var(--amber);border-radius:0 0 .6rem .6rem}
+ .mini span{font-weight:700;color:var(--amber);line-height:1.12;font-variant-numeric:tabular-nums}
+ .mini button{padding:.35rem .55rem}
+ .mini #quick{background:var(--amber)}
+ .workspace [tabindex="-1"],.workspace textarea,.workspace button{scroll-margin-top:5rem}
+}
+@media (max-width:370px){.mini span{max-width:6rem}}
+
+[hidden]{display:none!important}
+svg{flex-shrink:0;display:block}
+h1,h2,h3,h4,blockquote{font-family:var(--serif);line-height:1.1;color:var(--deep);text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,3.85rem);letter-spacing:-.04em;line-height:.99}
+h2{font-size:clamp(1.85rem,4vw,2.35rem);letter-spacing:-.024em;margin:.2rem 0 .45rem}
+h3{font-size:1.7rem;letter-spacing:-.015em;margin-bottom:.6rem}
+h4{font-size:1.42rem;margin-bottom:.55rem}
+button,input,textarea{font:inherit;color:inherit;min-height:52px;min-width:52px;background:var(--cream);border-radius:.45rem;border:1.5px solid var(--leaf);padding:.5rem .85rem;max-width:100%}
+button{font-weight:650;line-height:1.23;display:inline-flex;gap:.52rem;justify-content:center;align-items:center;cursor:pointer;color:var(--deep);touch-action:manipulation}
+button:not(:disabled):hover{background:var(--mist)}
+button:disabled{cursor:default;opacity:1}
+button.primary,.tabs [aria-pressed=true]{background:var(--leaf);color:white;border-color:var(--leaf)}
+button.primary:hover,.tabs [aria-pressed=true]:hover{background:var(--deep)}
+:focus-visible{outline:3px solid #1a4dab;outline-offset:3px;box-shadow:0 0 0 3px white}
+[tabindex="-1"]:focus{outline:none;box-shadow:none}
+.skip{position:absolute;inset-inline-start:.5rem;top:-10rem;z-index:4;background:white;color:var(--deep);padding:.8rem}
+.skip:focus{top:.7rem}
+.wrap{width:min(1180px,92%);margin:auto}
+.topbar{color:var(--cream);background:var(--deep)}
+.topbar .wrap,.sessionhead,.mast,.row,footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.topbar .wrap{padding:.65rem 0;font-weight:600}
+.mark{display:flex;align-items:center;gap:.6rem;font:700 1.22rem/1.25 var(--serif)}
+.smallcap{font-weight:700;color:var(--leaf);font-size:1rem;letter-spacing:.055em;line-height:1.3}
+.mast{padding:1.15rem 0 1.25rem;border-bottom:3px double var(--gold);position:relative}
+.mast .smallcap{display:flex;align-items:center;gap:.55rem;margin-bottom:.5rem}
+.mast .smallcap:before{content:"";width:1.8rem;height:2.5px;background:var(--gold)}
+.radio{width:clamp(175px,23%,278px);margin-inline-end:1.1rem}
+.sessionhead{padding:1.4rem 0;gap:1.25rem;flex-wrap:wrap}
+.sessionhead>div:first-child{flex:1 1 24rem}
+.sessionhead p:last-child{font-size:1.12rem}
+.choose{display:flex;flex-direction:column;gap:.45rem;text-align:center;min-width:11rem}
+.gauge{height:7px;border-radius:8px;background:#d4d5bb;overflow:hidden}
+#fill{height:100%;background:var(--leaf)}
+#progress{font-weight:600;color:var(--deep)}
+.board{display:grid;gap:1.35rem;grid-template-columns:minmax(345px, .54fr) minmax(0,1fr);align-items:start}
+.clock{background:var(--deep);color:var(--cream);text-align:center;border-radius:1rem;box-shadow:0 4px 0 #202c1d;padding:1.15rem 1.1rem 1rem}
+@media (min-width:951px) and (min-height:650px){.clock{position:sticky;top:1rem}}
+.clock h3{display:flex;align-items:center;justify-content:center;gap:.5rem;font:650 1rem var(--sans);letter-spacing:.03em;margin:0;color:var(--cream)}
+#digits{font-size:clamp(3.5rem,6vw,4.6rem);font-variant-numeric:tabular-nums;letter-spacing:-.03em;line-height:1.06;margin:.4rem auto .55rem;font-weight:600}
+#stage{color:var(--amber);font:bold 1.65rem/1.15 var(--serif);margin-top:.75rem}
+#next{margin:.18rem auto 1rem}
+.segments{display:flex;gap:5px}
+.segments i{display:block;border-radius:10px;height:.4rem;background:#697b5f;flex:3;overflow:hidden}
+.segments i:first-child{flex:1}
+.segments b{display:block;height:100%;background:var(--amber)}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.controls button{background:none;border:1.5px solid #d5d9c7;color:var(--cream);padding:.35rem .28rem}
+.controls button:disabled{color:#d2d8c8;border-color:#839079;border-style:dashed}
+.controls button:not(:disabled):hover{color:var(--deep);background:var(--cream)}
+.controls .active{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.schedule{display:grid;grid-template-columns:1fr 1fr;text-align:left;gap:.3rem .85rem;font-variant-numeric:tabular-nums;border-top:1px solid #79886e;margin-top:1.1rem;padding-top:.8rem}
+.schedule div{display:flex;justify-content:space-between;gap:.3rem}
+.schedule div[aria-current=step]{color:var(--amber);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.workspace{padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:1rem;background:var(--cream);box-shadow:0 3px 0 #e8e0cd;min-width:0}
+.tabs{display:flex;gap:.5rem;margin-bottom:1.25rem}
+.tabs button{flex:1 0 auto;padding:.52rem .55rem}
+blockquote{font-size:1.38rem;line-height:1.25;border-left:4px solid var(--gold);padding:.1rem 0 .1rem 1rem;margin:.7rem 0 1rem}
+.pale{background:var(--mist);border-radius:.5rem;padding:.85rem 1rem}
+.desk{margin:1.25rem 0;padding-top:1.1rem;border-top:1px solid var(--line)}
+.desk h4{display:flex;gap:.55rem;align-items:center}
+.desk p+p,.sample p,.gap{margin-top:.6rem}
+.desk b,.sample b{color:var(--deep)}
+.sample{margin-bottom:1.1rem}
+textarea,input{display:block;width:100%;background:#fff;padding:.55rem .65rem}
+textarea{margin-top:.25rem;resize:vertical;line-height:1.45;font-weight:400}
+label{display:block;font-weight:700}
+#fields label{margin:1.05rem 0}
+.cardstatus,#storage,.sub{color:var(--muted)}
+#cardState{margin-bottom:.85rem}
+#close h4{margin-top:1.3rem}
+#close p:last-of-type{margin-bottom:1rem}
+#readout{padding:1.15rem 0;border-block:1px solid var(--line);margin:1.1rem 0}
+#readout p{font:1.48rem/1.4 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}
+#readout p+p{margin-top:.7rem}
+#readout p:first-child{font-weight:700}
+.under{display:flex;justify-content:space-between;gap:.7rem;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:1.25rem;padding-top:1rem}
+.under button,.row button{min-width:fit-content}
+#picker{padding-top:1.2rem}
+#unlockPanel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.8rem 1.2rem;padding:1rem 1.1rem;background:var(--mist);border:1px solid #adbda1;border-radius:.7rem;margin-top:1rem}
+.enter{display:flex;align-items:center;gap:.55rem}
+#code{max-width:7.5rem;width:100%;font-size:1.12rem;letter-spacing:.16em}
+#wrong{color:#8c2a17;font-weight:700;grid-column:1/-1}
+#wrong:empty,#message:empty{display:none}
+#message,#warning{font-weight:650;margin:1rem 0}
+#warning{border:2px solid #8c2a17;color:#732917;padding:.7rem;background:var(--cream)}
+#list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:0;margin:1.25rem 0}
+#list button{height:100%;width:100%;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:.5rem;text-align:left;padding:1rem;line-height:1.35;font-weight:400;background:var(--cream)}
+#list button:not(:disabled):hover{background:var(--mist)}
+#list button[aria-current=true]{box-shadow:inset 0 0 0 2px var(--leaf)}
+#list button[data-locked=yes]{background:#f2eee2;border-color:#b5b3a6;color:var(--muted)}
+#list .choiceTitle{font:700 1.36rem/1.1 var(--serif)}
+#list .selection{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;margin-top:auto;padding-top:.5rem;border-top:1px solid var(--line)}
+#list .selection b{text-align:right}
+footer{margin-top:2rem;border-top:1px solid var(--line)}
+footer .wrap{padding:1.25rem 0;flex-wrap:wrap}
+footer p{flex:1 1 19rem}
+dialog{width:min(92%,26rem);background:var(--cream);border:2px solid var(--deep);padding:1.35rem;color:var(--ink);border-radius:.85rem}
+dialog::backdrop{background:rgb(22 30 21 / .63)}
+dialog .row{margin-top:1rem;flex-wrap:wrap;gap:.6rem}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media (max-width:1100px){.schedule{grid-template-columns:1fr}.tabs button{flex:1 1 auto}}
+@media (max-width:950px){
+.board{grid-template-columns:minmax(0,1fr)}
+.clock{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:0 1.4rem}
+.schedule{grid-template-columns:1fr 1fr}.period{grid-column:1;grid-row:1/3}.controls,.schedule{grid-column:2}
+#digits{font-size:3.35rem}#next{margin-bottom:0}
+#list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.radio{margin-inline-end:0}
+}
+@media (max-width:785px){
+.clock{display:block}.schedule{display:flex;justify-content:space-between;flex-wrap:wrap}
+.schedule div{display:block}.schedule span{display:block}
+#next{margin-bottom:.8rem}
+#unlockPanel{grid-template-columns:minmax(0,1fr)}
+.mast{gap:.5rem}.radio{width:22%;min-width:105px}
+}
+@media (max-width:635px){
+.wrap{width:calc(100% - 32px)}
+.mark{font-size:1.03rem;gap:.38rem}.mark svg{width:26px}
+.topbar .wrap{gap:.3rem;flex-wrap:wrap;padding:.5rem 0}
+.mast{padding:1rem 0;display:block}
+.mast .smallcap{font-size:1rem;letter-spacing:.02em}
+.mast h1{font-size:clamp(1.72rem,8.4vw,2.5rem);max-width:73%;letter-spacing:-.025em}
+.radio{position:absolute;right:0;bottom:1rem;width:28%;min-width:0}
+.sessionhead{padding:1.05rem 0;gap:1rem}
+.sessionhead p:last-child{font-size:1.04rem}
+.choose{width:100%;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.2rem .7rem}
+.choose button{grid-row:1/3;padding:.45rem .7rem}.choose .gauge{max-width:12rem;width:100%;margin-inline:auto}
+.clock{padding:1rem}.schedule{display:grid;grid-template-columns:1fr 1fr;gap:.4rem .9rem}
+.schedule div{display:flex}.schedule span{display:inline}
+.board{gap:1rem}
+.workspace{padding:.85rem}
+.tabs button{padding:.4rem .25rem;flex:1 1 0;min-width:0}
+.tabs button:nth-child(2){flex-grow:1.36}
+.tabs{gap:.35rem}
+#list{grid-template-columns:1fr}
+#picker>.row{flex-wrap:wrap;gap:.4rem}
+.under{display:grid;grid-template-columns:1fr}
+#unlockPanel{padding:1rem}
+#close h4{font-size:1.3rem}
+#storage{flex-basis:100%}
+}
+@media (max-width:370px){
+.schedule,.choose,.tabs{display:grid;grid-template-columns:1fr}
+.choose button{grid-row:auto}
+.topbar .wrap{justify-content:center;gap:.3rem .75rem}
+}
+@media print{
+.topbar,.mast,.clock,.tabs,.choose,.under,footer,#picker,#warning,.workspace button,#cardState,#guide,#close,#card{display:none!important}
+.board{display:block}
+.workspace{border:0;box-shadow:none;padding:0}
+.mini,#reader>h3,#reader>p{display:none!important} #reader,#readout{display:block!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to session</a>
+<header>
+<div class="topbar"><div class="wrap">
+<div class="mark"><img src="data:image/jpeg;base64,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" alt="" width="34" height="34" style="border-radius:50%">Wren &amp; Reason</div>
+<div>HOST · Volume 07</div>
+</div></div>
+<div class="wrap mast">
+<div><p class="smallcap">Session Companion</p><h1>On the Neighborhood<br>Airwaves</h1></div>
+<svg class="radio" viewBox="0 0 285 182" fill="none" stroke="#2c3f27" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<ellipse cx="142" cy="167" rx="123" ry="8" stroke="none" fill="#e5d9bd"/>
+<circle cx="138" cy="88" r="81" fill="#ebdfc3" stroke="none"/>
+<path d="M33 109Q-2 74 29 39M42 94Q21 73 39 52M47 64q-7 10 2 17M245 40q35 34 6 67M238 52q22 20 4 42M230 62q10 11 1 21" stroke="#a5762f" stroke-width="4"/>
+<path d="m196 64 43-57m-45 52 23-29" stroke-width="4"/><circle cx="239" cy="7" r="4" fill="#ffda8f"/>
+<path d="M103 65V47q0-12 12-12h45q12 0 12 12v16" stroke-width="10"/><path d="M118 35h39" stroke="#ffda8f" stroke-width="5"/>
+<path d="M68 151v13h20l4-13m88 0 3 13h21v-13" fill="#2c3f27"/>
+<rect x="50" y="56" width="174" height="100" rx="17" fill="#425e3b"/>
+<rect x="50" y="56" width="164" height="100" rx="16" fill="#f1bf68"/>
+<rect x="60" y="66" width="144" height="81" rx="9" fill="#fff4d7"/>
+<rect x="72" y="77" width="121" height="19" rx="4" fill="#425e3b"/>
+<path d="M82 83v6m9-3v3m9-6v6m9-3v3m9-6v6m9-3v3m9-6v6m9-3v3m9-6v6m9-3v3m9-6v6m9-3v3" stroke="#fff4d7" stroke-width="2"/>
+<path d="M148 79v14" stroke="#ffba60" stroke-width="4"/>
+<path d="M74 108h63m-63 9h63m-63 9h63m-63 9h63" stroke-width="4"/>
+<g fill="#425e3b"><circle cx="157" cy="122" r="10"/><circle cx="183" cy="122" r="10"/></g>
+<path d="m157 122 3-5m23 5-4-4" stroke="#fff4d7"/>
+<path d="M219 166q1-30 28-54m-20 29q-20-15-5-27 15 17 5 27m9-14q-2-23 18-24 1 19-18 24m-12 19q13-23 40-15-7 19-40 15" fill="#86a270"/>
+<path d="M64 167q-9-23-43-31m24 11q-20 5-31-15 24-2 31 15m11 10q-18-32-5-39 13 10 5 39" fill="#86a270"/>
+</svg>
+</div>
+</header>
+<main class="wrap" id="main" tabindex="-1">
+<noscript>Turn on JavaScript to open the session cards and run the timer.</noscript>
+<p id="warning" role="alert" hidden>Browser storage is unavailable. Changes made here may be lost when you leave this page.</p>
+<section id="picker" aria-labelledby="pickTitle" hidden>
+<div class="row"><h2 id="pickTitle" tabindex="-1">All sessions</h2><button id="back">Return to session</button></div>
+<p id="pickProgress"></p>
+<div id="unlockPanel">
+<div><label for="code" id="codeLabel">Unlock sessions 02–24</label><p id="codeHint">Find the four-digit code on the Digital Companion page of your HOST book (page 184).</p></div>
+<div class="enter">
+<input id="code" type="text" autocomplete="off" inputmode="numeric" aria-describedby="codeHint wrong">
+<button id="unlock" class="primary">Unlock</button>
+</div>
+<p id="wrong" role="alert"></p>
+</div>
+<p id="message" role="status" aria-live="polite"></p>
+<ol id="list"></ol>
+<button id="backBottom">Return to session</button>
+</section>
+<section id="room" aria-labelledby="sessionTitle">
+<div class="sessionhead">
+<div><p class="smallcap" id="folio"></p>
+<h2 id="sessionTitle" tabindex="-1"></h2>
+<p id="prompt"></p></div>
+<div class="choose">
+<button class="primary" id="browse"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></svg>All sessions</button>
+<p id="progress" aria-live="polite"></p><div class="gauge" aria-hidden="true"><div id="fill"></div></div>
+</div>
+</div>
+<div class="board">
+<aside class="clock" id="clock" aria-labelledby="timeLabel" tabindex="-1">
+<div class="period">
+<h3 id="timeLabel"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="13.5" r="8.5"/><path d="M12 5V2m-3 0h6m4 5 2-2m-9 9V8"/></svg>Session time left</h3>
+<div id="digits" role="timer" aria-labelledby="timeLabel">30:00</div>
+<div class="segments" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<p id="stage"></p><p id="next"></p></div>
+<div class="controls"><button id="start">Start</button><button id="pause">Pause</button><button id="reset">Reset</button></div>
+<div class="schedule">
+<div>Welcome <span>3:00</span></div><div>Assign <span>9:00</span></div>
+<div>Rehearse <span>9:00</span></div><div>Broadcast <span>9:00</span></div>
+</div>
+</aside>
+<div class="mini" id="mini" hidden><span id="miniTime"></span><button id="quick">Pause</button><button id="showFull">Timer</button></div>
+<div class="workspace">
+<nav class="tabs" aria-label="Session tools">
+<button id="guideBtn" aria-controls="guide">Desk guide</button>
+<button id="cardBtn" aria-controls="card">Broadcast card</button>
+<button id="closeBtn" aria-controls="close">Closing</button>
+</nav>
+<section id="guide" aria-labelledby="guideTitle">
+<h3 id="guideTitle" tabindex="-1">The Newsroom</h3>
+<p>Read this aloud to welcome the group.</p>
+<blockquote id="opening"></blockquote>
+<p id="cue" class="pale"></p>
+<p class="gap">Split into three teams. Give each desk its mission and a fact from this imaginary market. Try the frame or use your own words.</p>
+<div id="desks"></div>
+<div class="pale sample"><b>Sample script</b><p id="sample"></p></div>
+<button id="goCard" class="primary">Open broadcast card</button>
+</section>
+<section id="card" aria-labelledby="cardTitle" hidden>
+<h3 id="cardTitle" tabindex="-1">Broadcast card</h3>
+<p id="cardPage" class="smallcap"></p>
+<p class="gap">Collect one line from each desk. Practice the lines separately. In the last nine minutes, the host checks the card, reads it aloud once and invites a closing thought.</p>
+<div id="fields"></div>
+<p id="cardState" class="cardstatus" role="status"></p>
+<button id="read" class="primary">Show reading view</button>
+</section>
+<section id="reader" aria-labelledby="readerTitle" hidden>
+<h3 id="readerTitle" tabindex="-1">Your broadcast</h3>
+<p>Read from top to bottom. Leave a breath between desks.</p>
+<div id="readout"></div>
+<button id="edit">Edit card</button> <button id="goClose" class="primary">Go to closing</button>
+</section>
+<section id="close" aria-labelledby="closeTitle" hidden>
+<h3 id="closeTitle" tabindex="-1">Closing</h3>
+<p class="smallcap" id="hook"></p><h4>Last Look</h4><blockquote id="question"></blockquote>
+<h4>One Thing to Carry Home</h4><p id="carry"></p>
+<h4>Next session</h4><p id="upcoming"></p>
+<button id="nextSession" class="primary">Open next session</button>
+</section>
+<div class="under"><button id="toTimer">Back to timer</button><button id="done" class="primary">Mark complete</button></div>
+</div>
+</div>
+</section>
+<p id="announce" class="sr" aria-live="polite" aria-atomic="true"></p>
+</main>
+<footer><div class="wrap">
+<p id="storage">Cards and progress save in this browser. Others who use it can see your entries. No audio is recorded. Your words stay here.</p>
+<button id="clear">Reset all</button>
+</div></footer>
+<dialog id="confirmBox" aria-labelledby="askTitle" aria-describedby="askText">
+<h3 id="askTitle"></h3><p id="askText"></p>
+<div class="row"><button id="cancel" autofocus>Cancel</button><button id="accept" class="primary">Reset all</button></div>
+</dialog>
+<script>
+"use strict";
+const sessions=[{"id":1,"title":"Ribbons in the Wind","prompt":"Follow a red ribbon from stall to stroller.","opening":"Look up over the tomatoes. What would a row of ribbons tell us about the wind?","missions":["Give the breeze a direction.","Name two colors above the tomatoes.","Tell us where one ribbon goes for a ride."],"facts":["A breeze blows from the square toward the river.","Red and yellow ribbons fly over the tomato stand.","A shopper ties a spare red ribbon to the handle of a stroller."],"frames":["The breeze is blowing toward ___.","Over the tomatoes, ___ ribbons fly.","One shopper ties a red one to ___."],"sample":"The breeze is blowing toward the river. Over the tomatoes, red and yellow ribbons fly. One shopper ties a red one to a stroller handle.","question":"Where did you picture the red ribbon by the end of the story?","carry":"Watch a strip of fabric give the wind a shape.","cue":"Trace the ribbon’s path with one finger as you introduce it.","hook":"A splash of red","signoff":"A wave from the tomato stand!"},{"id":2,"title":"A Pear Under Glass","prompt":"Tell how a whole pear got inside a bottle.","opening":"At the fruit stand, the neck of a bottle is much narrower than the pear inside. How did it get there?","missions":["Show where the light falls.","Compare the pear with the neck of its bottle.","Share the secret of how the fruit grew."],"facts":["The morning sun shines through the east window of the market hall.","The fruit stand has a pear in a bottle with a neck too small for the fruit.","The grower put a bottle around a tiny pear on the tree and let the fruit grow inside."],"frames":["Sunlight streams through ___.","This pear is wider than ___!","The pear grew inside it, right ___."],"sample":"Sunlight streams through the east window. This pear is wider than the neck of the bottle it’s in! The pear grew inside it, right on the tree.","question":"What detail would you save for the very end of the pear story?","carry":"A small opening can make a fine mystery.","cue":"Pause just before the grower’s explanation.","hook":"A curious bottle","signoff":"That’s the news from the fruit stand."},{"id":3,"title":"A Hat for a Melon","prompt":"Find out why a melon is wearing a straw hat.","opening":"Someone at the market has a very round head and a fine straw hat. Let’s find out who it is.","missions":["Say when the shade leaves the steps.","Give the hat a temporary home.","Explain why the owner needs both hands."],"facts":["By noon, the market steps are in full sun.","A straw hat sits on the biggest melon at the corner stand.","The hat’s owner put it on the melon so she could braid her hair."],"frames":["By noon, the steps are ___.","A straw hat tops ___.","The hat’s owner needs both hands to ___."],"sample":"By noon, the steps are in full sun. A straw hat tops the biggest melon at the corner stand. The hat’s owner needs both hands to braid her hair.","question":"What would you call a photo of that hat perched on the melon?","carry":"Look for a familiar object in an unlikely spot.","cue":"Give the room a moment to picture the hat before the last line.","hook":"A borrowed perch","signoff":"Hats off to our listeners!"},{"id":4,"title":"Snails in the Window","prompt":"Count the snails at the bakery window.","opening":"The baker made six snails out of dough this morning. Why does a passerby count seven?","missions":["Tell us what the rain leaves on the glass.","Describe the six rolls on the bakery sill.","Reveal which snail is on the move."],"facts":["The rain stops, leaving drops on the bakery window.","At the market bakery, six rolls shaped like snails sit on the windowsill.","A passerby spots a real snail inching up the outside of the glass."],"frames":["Raindrops cling to ___.","On the sill sit ___ shaped like snails.","Outside, a passerby spots ___."],"sample":"Raindrops cling to the bakery window. On the sill sit six rolls shaped like snails. Outside, a passerby spots a real snail inching up the glass.","question":"Which detail gave away the seventh snail?","carry":"A familiar shape can turn up on both sides of a window.","cue":"Slow down on the word “inching.”","hook":"A seventh snail","signoff":"So long from the bakery window."},{"id":5,"title":"The Button Jar","prompt":"Track down the missing mate to a tiny moon.","opening":"A coat has one moon for a button and an empty spot for another. Let’s take a look in the button jar.","missions":["Tell us what people are wearing in the cold.","Pick out a shape in the jar.","Describe the match a tailor spots."],"facts":["A cold snap has shoppers buttoning up their coats.","A jar at the sewing stall holds star buttons and one silver moon button.","A tailor finds it matches the lone moon on a child’s coat."],"frames":["In this cold, shoppers are ___.","A silver moon button sits among ___.","A tailor spots its twin on ___."],"sample":"In this cold, shoppers are buttoning up their coats. A silver moon button sits among star buttons in a jar. A tailor spots its twin on a child’s coat.","question":"Which word in your report made that little button easy to picture?","carry":"Take a closer look at a button on a favorite coat.","cue":"Invite someone to describe the moon button in two words.","hook":"A matching moon","signoff":"Stay warm on your way home."},{"id":6,"title":"Two Blue Baskets","prompt":"Sort out a mix-up at the market gate.","opening":"Two friends each came home with the other’s groceries. Let’s trace the mix-up back to the gate.","missions":["Tell us what sent shoppers running for cover.","Say where the two look-alike baskets stood.","Say what the friends traded back."],"facts":["A sudden shower sends shoppers rushing for cover at the gate.","Two blue baskets stand side by side at the gate and look exactly alike.","Two friends take the wrong baskets, then meet to trade back their plums and onions."],"frames":["A sudden shower sends shoppers ___.","At the gate, two ___ sit side by side.","Two friends meet to trade back ___."],"sample":"A sudden shower sends shoppers running for cover. At the gate, two matching blue baskets sit side by side. Two friends meet to trade back their plums and onions.","question":"How could the friends tell their baskets apart next time?","carry":"Notice a small detail that makes an everyday item yours.","cue":"Hold up two fingers for the baskets as you set the scene.","hook":"Plums and onions","signoff":"See you at the gate next time."},{"id":7,"title":"Rain on Canvas","prompt":"Bring listeners under the awning in a shower.","opening":"Let’s stand under the canvas with the flower seller. We can tell how hard it’s raining just by listening.","missions":["Tell us how the shower changes.","Give the awning a sound of its own.","Show what the flower seller does in time with the rain."],"facts":["A light sprinkle turns into a steady rain.","Drops drum on the canvas above the buckets of roses.","The flower seller taps a pencil to the beat on an empty bucket."],"frames":["A sprinkle turns into ___.","Drops drum on ___ above the roses.","The flower seller taps along with ___."],"sample":"A sprinkle turns into a steady rain. Drops drum on the canvas above the roses. The flower seller taps along with a pencil on an empty bucket.","question":"How did the sound change when the pencil joined in?","carry":"Listen for two ordinary sounds that fall into step.","cue":"Tap lightly twice to introduce the sound of the drops.","hook":"A rainy beat","signoff":"Keep dry under the canvas."},{"id":8,"title":"A Very Quiet Cart","prompt":"Explain why nobody heard the milk cart arrive.","opening":"Usually we hear this cart long before we see it. Today the bottles are here and we haven’t heard a thing.","missions":["Locate the frost on the cart’s route.","Introduce the silent delivery at the dairy stall.","Tell how a neighbor took care of a squeak."],"facts":["A thin coat of frost covers the grass along the milk cart’s route.","The milk cart rolls up to the dairy stall without its usual squeak.","A neighbor oiled the noisy wheel last night."],"frames":["A thin frost covers ___.","The milk cart arrives without ___.","Last night a neighbor ___."],"sample":"A thin frost covers the grass along the path. The milk cart arrives without its usual squeak. Last night a neighbor oiled the noisy wheel.","question":"What other sound might tell a shopper the milk had arrived?","carry":"Listen for a sound you usually take for granted.","cue":"Leave a beat of silence where the squeak used to be.","hook":"The missing squeak","signoff":"A quiet goodbye from the dairy."},{"id":9,"title":"Peas in a Tin","prompt":"Listen for a scoopful of peas landing in a tin.","opening":"Our next sound is somewhere between a rattle and a roll. Picture an empty tin at the market.","missions":["Say what the hail hit earlier.","Tell us what rattles in the tin.","Give the shopper’s reason for looking up."],"facts":["A brief hail shower struck the metal roof at dawn.","A clerk pours dried peas from a scoop into a tin.","A shopper looks up to see if the hail is back."],"frames":["At dawn, hail rattled on ___.","Now a clerk pours ___ into a tin.","A shopper looks up, wondering if ___."],"sample":"At dawn, hail rattled on the metal roof. Now a clerk pours dried peas into a tin. A shopper looks up, wondering if the hail is back.","question":"What two sounds could you easily mistake for each other?","carry":"An indoor sound can bring the outdoors to mind.","cue":"Invite the desks to try saying “rattle” softly.","hook":"Two kinds of rattle","signoff":"That’s the last scoop for today."},{"id":10,"title":"The Noon Echo","prompt":"Follow the noon chime across the courtyard.","opening":"The clock strikes once for each hour, but someone in the courtyard hears a little extra. Let’s listen in.","missions":["Put the clock tower against the sky.","Set the scene at the lunch counter at noon.","Describe what a cook hears after the last stroke."],"facts":["The sky above the clock tower is clear and blue.","At noon, the market lunch counter opens onto the stone courtyard.","The last stroke of noon echoes off the far wall, just loud enough for the cook to hear."],"frames":["Over the clock tower, the sky is ___.","At noon, ___ opens onto the courtyard.","The cook hears the last chime ___."],"sample":"Over the clock tower, the sky is clear and blue. At noon, the market lunch counter opens onto the courtyard. The cook hears the last chime bounce back from the far wall.","question":"Where would you stand to hear that echo?","carry":"Notice how a wall can give a sound back to you.","cue":"Ask for one word that suggests distance across the courtyard.","hook":"A stone courtyard","signoff":"See you here at noon tomorrow."},{"id":11,"title":"The Humming Jugs","prompt":"Find the source of a hum at the pottery stall.","opening":"The potter says the stall has found its voice. What can we tell listeners about the breeze and those jugs?","missions":["Follow the gusts between the stalls.","Tell us how the wind makes the jugs hum.","Say which jug has the deeper voice."],"facts":["Short gusts sweep down the narrow market aisle.","Air blowing across the mouths of two clay jugs makes them hum.","A shopper asks which jug has the deeper hum, and the potter points to the brown one."],"frames":["Gusts sweep down ___.","Wind blowing across ___ makes them hum.","The potter says the deeper hum comes from ___."],"sample":"Gusts sweep down the narrow aisle. Wind blowing across the tops of two clay jugs makes them hum. The potter says the deeper hum comes from the brown jug.","question":"Which sound word would you use to describe the brown jug’s voice?","carry":"Listen to what a breeze can do in a narrow space.","cue":"Let the group pick a word for the lower of the two notes.","hook":"Clay in the wind","signoff":"A low hum to send you on your way."},{"id":12,"title":"When the Shutters Close","prompt":"Catch the last sound as the market closes.","opening":"The stalls are closing. Once the shutters come down, what can we hear from the bench across the way?","missions":["Describe the evening air by the pond.","Tell how the row of stalls closes for the night.","Reveal the sound two neighbors can finally hear."],"facts":["By the pond, the evening breeze fades as daylight gives way to dusk.","Shopkeepers pull the metal shutters down one by one.","From a bench, two neighbors hear frogs calling after the last clatter."],"frames":["At dusk the wind dies down by ___.","Down come the shutters, ___.","From a bench, two neighbors can hear ___."],"sample":"At dusk the wind dies down by the pond. Down come the shutters, one by one. From a bench, two neighbors can hear frogs calling.","question":"What sound would you leave hanging in the air as you sign off?","carry":"Stay a moment after a busy place settles down.","cue":"Slow the pace on the words “one by one.”","hook":"Frogs at dusk","signoff":"Good night from the pond."},{"id":13,"title":"A Bag in a Pocket","prompt":"Tell how a spare bag saved a dozen plums.","opening":"Imagine a paper bag with a damp bottom. What would you do if you saw a plum peeking through?","missions":["Tell us what the mist has left on the tables.","Give the number of plums in each bag.","Describe what one shopper pulls from a pocket."],"facts":["Morning mist has left the market tables damp.","The fruit stand sells plums by the dozen in paper bags.","When a bag splits, a shopper offers a folded cloth bag from her pocket."],"frames":["Mist has left the tables ___.","Plums come ___ in paper bags.","When a bag splits, one shopper offers ___."],"sample":"Mist has left the tables damp. Plums come a dozen at a time in paper bags. When a bag splits, one shopper offers a cloth bag from her pocket.","question":"What could you picture tucked inside that pocket?","carry":"A whole bag can fold down to the size of a handkerchief.","cue":"Pause after the split so the offer comes as a surprise.","hook":"A spare cloth bag","signoff":"Take care on the way home."},{"id":14,"title":"The Faded Recipe","prompt":"Report how a recipe gets a fresh copy.","opening":"A recipe at the herb stand is hard to read. Let’s find out who steps in to help.","missions":["Point out the change in the sky above the roofs.","Name the herb in the tea recipe.","Tell listeners who makes the next copy and how."],"facts":["Gray clouds are gathering above the rooftops.","A faded recipe for mint tea hangs beside the fresh mint.","A neighbor copies the recipe in thick black ink for the herb seller."],"frames":["Above the rooftops, ___ are gathering.","Beside the mint hangs ___.","A neighbor makes a fresh copy in ___."],"sample":"Above the rooftops, gray clouds are gathering. Beside the mint hangs a faded recipe for mint tea. A neighbor makes a fresh copy in thick black ink.","question":"Which words would you write largest on the new card?","carry":"A few bold strokes can make a recipe easier to share.","cue":"Give the last three words about the ink a little weight.","hook":"A recipe in bold ink","signoff":"Enjoy that cup of mint tea."},{"id":15,"title":"Half a Bench for Two","prompt":"Find the first dry seat after a shower.","opening":"The shower is over, the sandwich stall is open, and every seat is wet. Shall we find a spot for lunch?","missions":["Say what is still dripping after the shower.","Put the lunch stall and the bench in the same picture.","Show how a lunch guest makes room for a stranger."],"facts":["Water still drips from the awnings after a brief shower.","The sandwich stall faces a long wooden bench.","A diner wipes half the bench dry and waves a stranger over to share the dry spot."],"frames":["The shower has passed, but ___ still drip.","Across from the sandwich stall sits ___.","A diner dries half of it and ___."],"sample":"The shower has passed, but the awnings still drip. Across from the sandwich stall sits a long wooden bench. A diner dries half of it and waves a stranger over.","question":"How might you invite someone to sit without saying a word?","carry":"A wave can tell someone that the seat beside you is open.","cue":"Try a small wave as you introduce the Story Desk.","hook":"Sharing a dry seat","signoff":"Save us a seat for tomorrow."},{"id":16,"title":"An Awning for Two","prompt":"Follow the shade from bread to flowers.","opening":"It’s a hot day for a flower seller. Let’s look over at the bakery stand and see what the baker can do.","missions":["Describe the sunny side of the market.","Tell us what sits just beyond the baker’s shade.","Explain how the baker helps the flower seller."],"facts":["The east row of market stalls is baking in the sun.","At the bread stall, buckets of daisies sit just outside the awning’s shade.","The baker rolls the awning out another foot to cover the flowers."],"frames":["At the bread stall, the sun beats down on ___.","Just beyond the shade are ___.","The baker rolls the awning out ___ for the flowers."],"sample":"At the bread stall, the sun beats down on the east row. Just beyond the shade are buckets of daisies. The baker rolls the awning out another foot for the flowers.","question":"What difference does the phrase “another foot” make to the story?","carry":"Even a narrow strip of shade can shelter a bucket of daisies.","cue":"Show a foot of space with your hands if you like.","hook":"Shade for daisies","signoff":"Stay cool in the shade."},{"id":17,"title":"Four Wheels Home","prompt":"Give two pumpkins a ride home.","opening":"Picture a shopper with two big pumpkins and a hill to climb. Who has something useful on wheels?","missions":["Describe the breeze coming down the hill.","Say what the farm stand sells in pairs.","Tell how the pumpkins get a ride and who lends the wheels."],"facts":["A cool breeze blows down the hill toward the market.","The farm stand has a special on pairs of large pumpkins.","A bookseller offers a shopper a four-wheeled cart to carry both pumpkins up the hill."],"frames":["Down the hill comes ___.","The farm stand has a special on ___.","A bookseller lends ___ for the climb."],"sample":"Down the hill comes a cool breeze. The farm stand has a special on pairs of big pumpkins. A bookseller lends a shopper a cart for the climb.","question":"Which part of the trip can you picture most clearly?","carry":"A cart that carries books all week can carry pumpkins, too.","cue":"Point down the hill, then back up as you mention the climb.","hook":"A bookseller’s cart","signoff":"See you at the top of the hill."},{"id":18,"title":"A Map on a Napkin","prompt":"Guide a newcomer to the pear stand.","opening":"A visitor is looking for pears in a busy market. Let’s give our listener one landmark to look for.","missions":["Tell us where the wind is blowing the leaves.","Give the new location of the pear stand.","Describe the map the soup seller draws for a visitor."],"facts":["A gust has swept a pile of leaves against the gate.","The pear stand has moved to the far side of the fountain.","The soup seller draws a visitor a map on a napkin and marks the spot with a tiny pear."],"frames":["A gust has swept leaves against ___.","Look for pears just beyond ___.","The soup seller marks the spot with ___."],"sample":"A gust has swept leaves against the gate. Look for pears just beyond the fountain. The soup seller marks the spot with a tiny pear on a napkin map.","question":"What else would you put on a map small enough to fold in a pocket?","carry":"A little picture can do the work of a whole line of directions.","cue":"Trace the route from gate to fountain with one finger.","hook":"A tiny pear on a map","signoff":"Meet us by the fountain next time."},{"id":19,"title":"Red in the Fog","prompt":"Pick out the first color in the dawn fog.","opening":"Imagine walking into the market just as it opens. The far end is still lost in fog. What comes into view?","missions":["Set the hour and describe how far you can see.","Put the first trays of fruit near the entrance.","Tell us what a shopper spots before the seller comes into view."],"facts":["At dawn, a bank of fog hides the far end of the market.","The first trays of strawberries are out by the entrance.","A shopper sees a flash of red berries before she can make out the seller’s face."],"frames":["At dawn, fog hides ___.","By the entrance, the first ___ are out.","A shopper sees ___ before she sees the seller."],"sample":"At dawn, fog hides the far end of the market. By the entrance, the first trays of strawberries are out. A shopper sees a flash of red before she sees the seller.","question":"How does the fog change the way you picture the berries?","carry":"Look for the first bit of color that catches your eye on a gray morning.","cue":"Give the room a moment to picture the fog before the fruit.","hook":"Dawn strawberries","signoff":"Good morning from the berry stand."},{"id":20,"title":"A Dozen Little Suns","prompt":"Show how sunlight gets through a colander.","opening":"A cook has picked up a colander in the morning sun. Let’s look down at the table under it.","missions":["Tell listeners when the clouds break.","Describe what is for sale on the kitchenware table.","Follow the spots of light as the cook lifts a colander."],"facts":["Sunlight breaks through the clouds at midmorning.","Metal colanders are stacked on a blue tablecloth.","A cook lifts one, and a dozen bright dots slide across the cloth."],"frames":["The clouds part at ___.","On a blue cloth sits a stack of ___.","A cook lifts one, and ___ slide across the cloth."],"sample":"The clouds part at midmorning. On a blue cloth sits a stack of metal colanders. A cook lifts one, and a dozen dots of sunlight slide across the cloth.","question":"What would you call that pattern of light on the blue cloth?","carry":"Watch for a familiar kitchen tool casting an unfamiliar shadow.","cue":"Let the group try a few verbs for the moving dots.","hook":"Sun through a colander","signoff":"Here’s to a little sunshine."},{"id":21,"title":"The Shortest Shadow","prompt":"Look for a tiny shadow at high noon.","opening":"The market square is bright enough to make us squint. Where would a flowerpot hide its shadow?","missions":["Place the sun high over the square.","Compare the sizes of the pots at the pottery stall.","Describe what the potter notices at the foot of the smallest pot."],"facts":["The noon sun is high in a cloudless sky.","Three clay pots stand in a row, from tall to tiny.","The potter points to a sliver of shadow under the rim of the tiniest pot."],"frames":["At noon, the sun is high in ___.","Three clay pots line up from ___.","The potter points to ___ under the smallest rim."],"sample":"At noon, the sun is high in a cloudless sky. Three clay pots line up from tall to tiny. The potter points to a sliver of shadow under the smallest rim.","question":"What would you compare that thin shadow to?","carry":"A shadow can be as thin as the edge of a coin.","cue":"Invite someone to show “a sliver” with two fingers.","hook":"Three pots at noon","signoff":"So long from the pottery stall."},{"id":22,"title":"A Glass of Gold","prompt":"Catch the afternoon sun in a glass of cider.","opening":"A glass of cider sits on the counter. Let’s see what happens to its color when someone lifts it.","missions":["Show where the afternoon sun falls.","Tell listeners what the orchard stand is pouring.","Describe the change a visitor sees in the glass."],"facts":["Slanting sunlight reaches the orchard stand late in the afternoon.","The grower is pouring samples of fresh apple cider into little glasses.","A visitor holds a glass up to the light, and the amber cider looks gold."],"frames":["Late afternoon sun slants across ___.","The grower pours ___ into little glasses.","A visitor lifts a glass, and the amber cider ___."],"sample":"Late afternoon sun slants across the orchard stand. The grower pours fresh apple cider into little glasses. A visitor lifts a glass, and the amber cider turns to gold in the light.","question":"What other everyday thing changes color when you lift it to the light?","carry":"A different angle can turn a glass of cider into a glass of gold.","cue":"Pause just before the last color in the story.","hook":"Cider in sunlight","signoff":"A toast to the afternoon sun."},{"id":23,"title":"The Upside-Down Market","prompt":"Find a second market in a puddle at sunset.","opening":"The rain has stopped, and the market seems to have doubled in size. Let’s look down at the pavement.","missions":["Tell us what the sky looks like after the rain.","Place the striped tents along the curb.","Show what a passing cyclist sees in a puddle."],"facts":["The sky has turned pink after a shower at sunset.","Striped tents stretch from one end of the curb to the other.","A cyclist stops to look at the whole row reflected upside down in a puddle."],"frames":["After a sunset shower, the sky is ___.","A row of ___ lines the curb.","In a puddle, a cyclist sees ___."],"sample":"After a sunset shower, the sky is pink. A row of striped tents lines the curb. In a puddle, a cyclist sees the whole row upside down.","question":"What might the cyclist see if a wheel rolled through the puddle?","carry":"A puddle at your feet can hold a whole row of tents.","cue":"Save the words “upside down” for the end of the report.","hook":"Tents in a puddle","signoff":"Until the next pink sky!"},{"id":24,"title":"A Bowlful of Moon","prompt":"Close the market with a moon in a bowl.","opening":"One bowl of water is still out at the flower stall. Before we pack up, let’s take one last look inside.","missions":["Describe the night sky as the market closes.","Say what is left after the last flowers are sold.","Tell us why the florist waits before emptying the bowl."],"facts":["The sky is clear tonight, with a full moon high above the market.","The last flowers are gone, leaving a white bowl of water on the table.","Before emptying the bowl, the florist shows a neighbor the moon reflected in it."],"frames":["A full moon hangs high in ___.","The flowers are gone, but ___ remains.","The florist stops to show a neighbor ___."],"sample":"A full moon hangs high in a clear night sky. The flowers are gone, but a white bowl of water remains. The florist stops to show a neighbor the moon in the bowl.","question":"What picture would you like to leave with the people listening tonight?","carry":"When something makes you pause, there may be time to share it.","cue":"Leave a little silence between the bowl and the sign-off.","hook":"Moonlight at closing","signoff":"Good night under the full moon."}];
+const key="wr.host.vol07.v1", $=id=>document.getElementById(id), put=(id,s)=>$(id).textContent=s;
+const dt=n=>String(n).padStart(2,"0"), dash=n=>16+6*(n-1);
+const fields=["Headline","Weather line","Market note","Story line","Sign-off"];
+const desks=["Weather Desk","Market Desk","Story Desk"];
+const names=["Welcome","Assign","Rehearse","Broadcast"], lengths=[180,540,540,540], bounds=[0,180,720,1260,1800];
+const blank=()=>({access:false,id:1,done:[],cards:{},remaining:1800000,deadline:0});
+let s=blank(),pending=0,action=null,lastState="",stored=true;
+function alertStorage(){
+ stored=false;$("warning").hidden=false;
+ put("storage","Entries can be used while this page stays open. No audio is recorded. Your words stay here.");
+}
+try{
+ const x=JSON.parse(localStorage.getItem(key));
+ if(x&&Number.isInteger(x.id)&&x.id>0&&x.id<=24&&(x.id===1||x.access===true)&&Array.isArray(x.done)&&x.cards&&typeof x.cards==="object"&&Number.isFinite(x.remaining)&&x.remaining>=0&&x.remaining<=1800000&&Number.isFinite(x.deadline))s=x;
+}catch(e){alertStorage()}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(s))}
+ catch(e){alertStorage()}
+}
+function locate(id){$(id).focus();$(id).scrollIntoView({block:"start"})}
+function make(tag,text,cl){
+ const node=document.createElement(tag);
+ if(text!==undefined)node.textContent=text;
+ if(cl)node.className=cl;
+ return node
+}
+function progress(){
+ const count=s.done.length+" of 24 complete",done=s.done.includes(s.id);
+ put("progress",count);put("pickProgress",count);$("fill").style.width=s.done.length/24*100+"%";
+ put("done",done?"Undo completion":"Mark complete");
+}
+function list(){
+ progress();$("unlockPanel").hidden=s.access;
+ put("message",s.access?"All 24 sessions are open.":"Session 01 is open to everyone.");
+ $("list").replaceChildren();
+ sessions.forEach(r=>{
+   const li=make("li"),b=make("button"),footer=make("span",undefined,"selection");
+   const status=s.done.includes(r.id)?"Complete":s.access||r.id===1?"Open":"Locked";
+   if(r.id===s.id)b.setAttribute("aria-current","true");
+   b.append(make("b","Session "+dt(r.id)+" · 30 min"),make("span",r.title,"choiceTitle"),make("span",r.prompt,"choicePrompt"));
+   footer.append(make("span","Page "+dash(r.id)),make("b",status));b.append(footer);
+   b.dataset.locked=status==="Locked"?"yes":"no";b.dataset.id=r.id;b.addEventListener("click",()=>select(r.id));li.append(b);$("list").append(li);
+ })
+}
+function browse(target=0){
+ $("mini").hidden=true;
+ $("room").hidden=true;$("picker").hidden=false;
+ pending=target;put("wrong","");$("code").removeAttribute("aria-invalid");$("code").value="";
+ put("codeLabel","Unlock sessions 02–24");list();
+ if(target)invite(target);else locate("pickTitle");
+}
+function invite(id){
+ pending=id;put("codeLabel","Enter the code to open session "+dt(id));put("wrong","");
+ $("code").removeAttribute("aria-invalid");$("code").focus();$("unlockPanel").scrollIntoView({block:"center"})
+}
+function unlock(){
+ if($("code").value.trim()!=="4107"){
+  $("code").setAttribute("aria-invalid","true");put("wrong","That code didn’t match. Check page 184 and try again.");$("code").focus();$("code").select();return;
+ }
+ s.access=true;save();$("code").value="";put("wrong","");$("code").removeAttribute("aria-invalid");list();
+ const nextId=pending;pending=0;if(nextId)select(nextId);else locate("pickTitle");
+}
+function menu(on,focus=false){
+
+ for(const name of ["guide","card","reader","close"]){
+  $(name).hidden=name!==on;
+  if(name!=="reader")$(name+"Btn").setAttribute("aria-pressed",String(name===on||on==="reader"&&name==="card"));
+ }
+ if(on==="reader")readout();
+ if(focus)locate(on+"Title")
+}
+function readout(){
+ const lines=Array.from($("fields").querySelectorAll("textarea"),e=>e.value.trim()).filter(Boolean);
+ $("readout").replaceChildren(...(lines.length?lines:["Your card is blank. Choose Edit card to add the first line."]).map(t=>make("p",t)));
+}
+function fillSession(){
+ const r=sessions[s.id-1],first=dash(s.id),next=sessions[s.id%24];
+ put("folio","Session "+dt(s.id)+" · Pages "+first+"–"+(first+5));
+ put("sessionTitle",r.title);
+ for(const name of ["opening","question","carry","sample","prompt","cue","hook"])put(name,r[name]);
+ $("desks").replaceChildren();
+ desks.forEach((name,i)=>{
+   const box=make("div",undefined,"desk");box.append(make("h4",name));
+   for(const [label,property] of [["Mission","missions"],["Bulletin","facts"],["Frame","frames"]]){
+    const p=make("p");p.append(make("b",label+" · "),make("span",r[property][i],property));box.append(p)
+   }
+   $("desks").append(box)
+ });
+ put("cardPage","Broadcast Sheet "+dt(s.id)+" · Page "+(first+4));$("fields").replaceChildren();
+ fields.forEach((name,i)=>{
+   const lab=make("label",name),field=make("textarea");field.id="entry"+i;field.rows=2;field.autocomplete="off";
+   field.value=s.cards[s.id]?.[i]||"";
+   field.addEventListener("input",()=>{
+    if(!Array.isArray(s.cards[s.id]))s.cards[s.id]=Array(5).fill("");
+    s.cards[s.id][i]=field.value;save();put("cardState",stored?"Saved in this browser.":"Changes are temporary.");
+   });
+   if(i===4){
+     const hint=make("p","Try “"+r.signoff+"”","pale");hint.id="signoffHint";
+     field.setAttribute("aria-describedby","signoffHint");$("fields").append(hint);
+   }
+   lab.append(field);$("fields").append(lab)
+ });
+ put("cardState",stored?"Changes save automatically in this browser.":"Changes are temporary.");
+ put("upcoming",(s.id===24?"Start again with ":"")+dt(next.id)+" · "+next.title+" · Page "+dash(next.id));
+ put("nextSession",s.id===24?"Return to session 01":"Open next session");
+ menu("guide");progress();tick();
+}
+function back(){
+ $("room").hidden=false;$("picker").hidden=true;pending=0;locate("sessionTitle");
+}
+function ask(title,text,button,cb){
+ action=cb;put("askTitle",title);put("askText",text);put("accept",button);$("confirmBox").showModal()
+}
+function select(id){
+ if(!s.access&&id!==1){
+  if($("picker").hidden)browse(id);else invite(id);
+  return
+ }
+ if(id===s.id){back();return}
+ const open=()=>{s.id=id;s.remaining=1800000;s.deadline=0;save();fillSession();back()};
+ if(s.remaining!==0&&(s.deadline||s.remaining<1800000)){
+   ask("Switch sessions?","Opening session "+dt(id)+" resets the timer. Your cards and progress stay here.","Switch",open);
+ }else open()
+}
+function clear(){
+ ask("Reset this volume?","This clears all 24 cards, progress, timer and book access in this browser. You’ll need the code again.","Reset all",()=>{
+  try{localStorage.removeItem(key)}catch(e){alertStorage()}
+  s=blank();pending=0;put("wrong","");$("code").value="";$("readout").replaceChildren();list();fillSession();back();put("announce","Reset complete. Session 01 is open.");
+ })
+}
+const fmt=n=>dt(Math.floor(n/60))+":"+dt(n%60);
+function left(){return s.deadline?Math.max(0,Math.min(1800000,s.deadline-Date.now())):s.remaining}
+function compact(){
+ const show=!$("room").hidden&&$("clock").getBoundingClientRect().bottom<=0&&(s.deadline||s.remaining<1800000);
+ $("mini").hidden=!show;
+}
+window.addEventListener("scroll",compact,{passive:true});
+window.addEventListener("resize",compact);
+function tick(){
+ const rest=Math.ceil(left()/1000),elapsed=1800-rest;
+ if(!rest&&s.deadline){s.deadline=0;s.remaining=0;save()}
+ const j=rest?bounds.findIndex(t=>t>elapsed)-1:4;
+ const phase=j===4?"Time":names[j],state=!rest?"Finished":s.deadline?"Running":rest===1800?"Ready":"Paused";
+ const changed=phase+state!==lastState;
+ if(changed){
+   const activeId=document.activeElement.id;
+   const next=j<3?"Next · "+names[j+1]:j===3?"Last step · Read once":"Start again or close the session.";
+   put("next",next);put("announce",phase+". "+state+". "+next);
+   $("start").disabled=!!s.deadline;$("pause").disabled=!s.deadline;
+   $("start").classList.toggle("active",!s.deadline);$("pause").classList.toggle("active",!!s.deadline);
+   document.querySelectorAll(".schedule div").forEach((el,i)=>{
+    if(i===j)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current")
+   });
+   put("quick",s.deadline?"Pause":"Start");compact();
+   if(activeId==="start"&&s.deadline)$("pause").focus();
+   if(activeId==="pause"&&!s.deadline)$("start").focus();
+   lastState=phase+state;
+ }
+ const digits=rest?fmt(rest):"Time";
+ if(!changed&&$("digits").textContent===digits)return;
+ put("digits",digits);put("miniTime",rest?phase+" · "+digits:"Time");
+ put("stage",j===4?"00:00":phase+" · "+fmt(bounds[j+1]-elapsed));
+ if(state==="Paused")put("next","Paused · "+(j<3?"Next · "+names[j+1]:"Last step"));
+ document.querySelectorAll(".segments b").forEach((el,i)=>{
+   el.style.width=Math.min(1,Math.max(0,(elapsed-bounds[i])/lengths[i]))*100+"%"
+ })
+}
+function start(){if(!s.deadline){if(!s.remaining)s.remaining=1800000;s.deadline=Date.now()+s.remaining;save();tick()}}
+function pause(){if(s.deadline){s.remaining=left();s.deadline=0;save();tick()}}
+function reset(){s.remaining=1800000;s.deadline=0;save();tick()}
+$("start").onclick=start;$("pause").onclick=pause;$("reset").onclick=reset;
+$("browse").onclick=()=>browse();$("back").onclick=$("backBottom").onclick=back;
+$("code").onkeydown=e=>{if(e.key==="Enter")unlock()};$("unlock").onclick=unlock;
+for(const p of ["guide","card","close"])$(p+"Btn").onclick=()=>menu(p);
+$("goCard").onclick=$("edit").onclick=()=>menu("card",true);
+$("read").onclick=()=>menu("reader",true);$("goClose").onclick=()=>menu("close",true);
+$("quick").onclick=()=>s.deadline?pause():start();
+$("showFull").onclick=$("toTimer").onclick=()=>locate("clock");
+$("done").onclick=()=>{
+ if(s.done.includes(s.id))s.done=s.done.filter(k=>k!==s.id);else s.done.push(s.id);
+ save();progress();
+};
+$("nextSession").onclick=()=>select(s.id%24+1);
+$("cancel").onclick=()=>{$("confirmBox").close();action=null};
+$("accept").onclick=()=>{$("confirmBox").close();const fn=action;action=null;if(fn)fn()};
+$("clear").onclick=clear;
+window.addEventListener("beforeprint",readout);
+document.addEventListener("visibilitychange",tick);
+fillSession();window.setInterval(tick,250);
+</script>
+</body>
+</html>
