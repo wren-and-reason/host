@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; font-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#2C3F27">
+<title>Show Me How You Do It | HOST · Volume 08</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--paper:#F7F1E3;--leaf:#425E3B;--pine:#2C3F27;--gold:#A5762F;--ink:#232B22;--sheet:#fffdf8;--tint:#e9eee4;--line:#c8c9b9;--sepia:#714b17;--quiet:#495347;--focus:#175097;--serif:Georgia,"Times New Roman",serif;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{font:18px/1.48 Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);scroll-padding-top:1rem}
+body,h1,h2,h3,h4,p,ol,ul,fieldset,blockquote,dd,dl{margin:0}
+body{overflow-wrap:anywhere}
+header,footer{background:var(--pine);color:var(--paper)}
+header{border-bottom:4px solid var(--gold)}
+.frame{width:min(1160px,calc(100% - 5rem));margin:auto}
+.row{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.brand{padding:1rem 0;font-weight:700}
+.brand strong{font:700 1.36rem/1.2 var(--serif)}
+.brand svg{width:2rem;height:2rem}
+.label{font-weight:700;letter-spacing:.045em}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.12;color:var(--pine);text-wrap:pretty}
+h1{font-size:clamp(2.35rem,5.3vw,3.7rem);letter-spacing:-.042em}
+h2{font-size:clamp(1.85rem,3.4vw,2.45rem);letter-spacing:-.027em}
+h3{font-size:1.57rem;letter-spacing:-.017em}
+h4{font-size:1.3rem}
+button,input,textarea{font:inherit;min-width:0;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:2px solid var(--leaf);border-radius:.52rem;background:var(--leaf);color:white;font-weight:700;line-height:1.28;min-width:52px;min-height:54px;max-width:100%;padding:.7rem 1rem;cursor:pointer;touch-action:manipulation}
+button:hover{background:var(--pine);border-color:var(--pine)}
+button:active{transform:translateY(1px)}
+button.ghost{background:transparent;color:var(--pine);border-color:var(--leaf)}
+button.ghost:hover{background:var(--tint)}
+button.plain{background:transparent;border-color:transparent;color:var(--pine);padding:.45rem .3rem;text-decoration:underline;text-underline-offset:.2em}
+button.plain:hover{text-decoration-thickness:.14rem}
+button.light,button.light:hover{background:var(--paper);color:var(--pine);border-color:var(--paper)}
+button.outline{background:transparent;border-color:var(--paper);color:var(--paper)}
+button.light:hover,button.outline:hover{text-decoration:underline;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px;box-shadow:0 0 0 4px white}
+footer button:focus-visible,#clock button:focus-visible,#mini button:focus-visible{outline-color:#ffe696;box-shadow:0 0 0 4px var(--pine)}
+[tabindex="-1"]:focus{outline:none;box-shadow:none}
+svg{display:block;flex:none;max-width:100%}
+p+p{margin-top:.6rem}.card p+p{margin-top:0}
+.quiet{color:var(--quiet)}
+.kicker{display:flex;align-items:center;gap:.65rem;color:var(--sepia);font-weight:bold;letter-spacing:.035em}
+.kicker::before{content:"";display:block;width:1.75rem;height:3px;background:var(--gold);flex:none}
+.hero{display:grid;grid-template-columns:1fr minmax(230px,26%);gap:1.4rem;align-items:center;padding:2.1rem 0;border-bottom:1px solid #acae99}
+.hero h1{margin:.45rem 0 .75rem}
+.hero .intro{max-width:53ch;font-size:1.12rem}
+.hero .row{margin-top:1.3rem}
+.summary{padding:1.25rem 1.4rem;border:1px solid var(--line);border-radius:.6rem;background:var(--sheet)}
+.summary strong{font:700 1.52rem/1.28 var(--serif);color:var(--pine)}
+.track{background:#dbe0d4;border-radius:8px;height:10px;overflow:hidden;margin:.85rem 0}
+.track span{display:block;background:var(--leaf);height:100%}
+.catalog{margin:1.6rem 0 3.2rem}
+.search{display:flex;align-items:center;gap:.5rem;max-width:100%}
+.field{position:relative;min-width:0}
+.field svg{position:absolute;left:.85rem;top:calc(50% - 12px);color:var(--leaf)}
+input,textarea{display:block;border:1.8px solid #687260;border-radius:.45rem;background:white;line-height:1.45;padding:.72rem .8rem;min-height:54px;width:100%;max-width:100%}
+input::placeholder,textarea::placeholder{color:#565f52;opacity:1}
+input[type=search]{padding-left:2.65rem;width:18rem;max-width:100%}
+#count{margin:.7rem 0;color:var(--quiet)}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.panel{background:var(--sheet);border:1px solid var(--line);border-radius:.75rem;padding:1.4rem;box-shadow:0 3px 0 #3938250b}
+.card{display:flex;flex-direction:column;align-items:stretch;gap:.76rem;padding:1.2rem}
+.card h3{font-size:1.55rem}
+.card .flag{color:var(--leaf);font-weight:bold}
+.number{display:inline-grid;place-content:center;font:bold 1.28rem var(--serif);background:var(--tint);color:var(--pine);width:2.56rem;height:2.56rem;border-radius:50%}
+.meta{color:var(--quiet);font-weight:bold;gap:.42rem}
+.card .tools{border-top:1px solid var(--line);padding-top:.7rem;margin-bottom:.35rem}
+.card button{margin-top:auto;width:100%}
+.card .running{color:var(--sepia);font-weight:bold}
+#empty{margin:1rem 0}
+#empty h3{margin-bottom:.5rem}
+#empty button{margin-top:.85rem}
+dialog{background:var(--sheet);border:1px solid var(--line);border-top:6px solid var(--gold);width:min(27rem,calc(100% - 1.5rem));color:var(--ink);padding:clamp(1.15rem,4vw,1.8rem);border-radius:.75rem}
+dialog::backdrop{background:#152413a8}
+dialog h2{margin-bottom:1rem}
+dialog .row{margin-top:1rem}
+dialog .row button{flex:auto}
+#code{font-size:1.55rem;letter-spacing:.25rem;text-align:center;padding:.45rem;margin-top:.42rem}
+#access label{margin-top:1.15rem;display:block;font-weight:bold}
+#error{color:#8d2a19;font-weight:bold;margin-top:.55rem}
+#warning{padding:1rem;background:#fff1c8;color:#4d3513}
+#nav{padding:.8rem 0}
+#nav button{padding-inline:.55rem}
+#bookhead{margin:0 0 1.5rem}
+#bookhead h1{font-size:clamp(2.04rem,4vw,3.05rem);margin-top:.35rem}
+#workspace{display:grid;grid-template-columns:minmax(310px,33%) minmax(0,1fr);gap:1.25rem;margin-bottom:2.8rem;align-items:start}
+#clock{background:var(--pine);color:var(--paper);border:0;padding:1.35rem}
+#clock h2{color:inherit;font:700 1.06rem/1.3 Arial,Helvetica,sans-serif}
+#clock .track{background:#72836b;margin:.9rem 0}
+#clock .track span{background:#f1ce85}
+#clock #left{display:block;font:bold clamp(3.8rem,6vw,4.7rem)/1.1 Arial,Helvetica,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:.42rem 0}
+#clock .row button{flex:auto;min-width:0;padding-inline:.45rem}
+#clock .row{margin-top:1.05rem}
+#clock .row+button{width:100%;margin-top:.25rem}
+#stage{font-weight:bold;color:#ffe1a6;font-size:1.17rem}
+#guide{display:grid;gap:1.1rem;min-width:0}
+#guide .panel{padding:clamp(1.15rem,3vw,2rem)}
+#guide .phase-head{margin-bottom:1.05rem}
+.phase-head strong{color:var(--sepia)}
+#guide section[data-active]{border-left:5px solid var(--gold);padding-left:calc(clamp(1.15rem,3vw,2rem) - 4px)}
+.callout{font:700 1.32rem/1.33 var(--serif);color:var(--pine);margin-bottom:.85rem}
+#guide p,#guide li,#guide dd,#guide blockquote{font-size:1.065rem;line-height:1.56}
+#guide button.jump{margin-top:.85rem}
+ol{list-style:none;counter-reset:sequence;padding:0}
+li{counter-increment:sequence;position:relative;padding:.9rem 0 .9rem 2.8rem}
+li::before{content:counter(sequence);font-weight:700;background:var(--tint);color:var(--pine);border-radius:50%;position:absolute;left:0;top:.77rem;width:2rem;height:2rem;display:grid;place-content:center}
+li+li{border-top:1px solid var(--line)}
+blockquote{padding:.9rem 1.15rem;background:var(--paper);border-left:4px solid var(--gold);font-family:var(--serif);margin-top:.65rem}
+dt,legend,label{font-weight:700}
+dt{color:var(--leaf);margin:.9rem 0 .2rem}
+.closing{border-top:1px solid var(--line);padding-top:1.15rem;margin-top:1.15rem}
+#tip{background:#fffefa;border-top:5px solid var(--gold)}
+#tip label{display:block;margin-top:1rem}
+#tip input,#tip textarea{margin-top:.38rem;font-weight:400}
+textarea{resize:vertical}
+fieldset{border:none;padding:0;min-width:0;margin:1rem 0}
+fieldset legend{padding:0}
+#tip fieldset label{margin-top:.5rem;display:grid;grid-template-columns:1.5rem 1fr;align-items:center}
+#saved{color:var(--leaf);min-height:1.5rem;margin-top:.5rem}
+.finish{border-top:1px solid var(--line);margin-top:1rem;padding-top:1.1rem}
+.finish .row{margin-top:.8rem}
+#mini{position:fixed;top:0;left:0;right:0;padding:.4rem .9rem;background:var(--pine);color:var(--paper);border-bottom:3px solid var(--gold);z-index:3;box-shadow:0 3px 9px #0002}
+#mini .row{gap:.42rem;flex-wrap:nowrap}
+#mini button{padding-inline:.65rem;flex:none}
+#compact{font-weight:bold;font-variant-numeric:tabular-nums}
+html:has(body.in-session #mini:not([hidden])){scroll-padding-top:5rem}
+#guide section,#tip label,#tip button,#guide button{scroll-margin-top:1.15rem}
+footer .frame{padding:1.5rem 0}
+footer strong{font:700 1.36rem/1.35 var(--serif)}
+footer p{margin:.3rem 0}
+.sr{position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+@media(min-width:901px) and (min-height:700px){
+#side{position:sticky;top:1rem}
+#guide section,#tip label,#tip button,#guide button{scroll-margin-top:.4rem}
+}
+@media(max-width:1050px){.frame{width:calc(100% - 3rem)}#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;padding:1.5rem 0;gap:1.1rem}
+.summary{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;padding:.8rem 1rem}
+.summary .track{flex:1;min-width:4rem;margin:0}
+.summary strong{font-size:1.2rem}
+#workspace{grid-template-columns:1fr}
+#clock{padding:1.15rem}
+}
+@media(max-width:680px){
+.frame{width:calc(100% - 1.8rem)}
+.brand{padding:.86rem 0;gap:.45rem}
+.brand strong{font-size:1.13rem}
+.brand .row{gap:.4rem}
+.brand svg{width:1.62rem;height:1.62rem}
+.brand .label{letter-spacing:0}
+.hero{padding:1.35rem 0 1.15rem}
+.hero h1{font-size:clamp(2.17rem,9.8vw,2.74rem);max-width:15ch;text-wrap:balance}
+.hero .intro{font-size:1.04rem}
+.hero .row{margin-top:1rem;gap:.55rem}
+.hero button{flex:auto;padding-inline:.65rem}
+.catalog{margin-top:1.2rem}
+#grid{grid-template-columns:1fr}
+.card{padding:1rem}
+#count{margin-top:.58rem}
+.search,.field,input[type=search]{width:100%}
+.search{margin-top:.12rem}
+#nav{padding:.45rem 0;gap:.2rem}
+#nav button{padding-inline:.18rem}
+#bookhead{margin-bottom:1rem}
+#guide .panel{padding:1rem}
+#guide section[data-active]{padding-left:calc(1rem - 4px)}
+#guide h2{font-size:1.63rem}
+li{padding-left:2.4rem}
+li::before{width:1.74rem;height:1.74rem;top:.85rem}
+#workspace{gap:.95rem}
+#guide{gap:.95rem}
+.finish .row button{flex:1 1 auto}
+}
+@media(max-width:375px){.brand{justify-content:center}.brand .label{width:100%;text-align:center}.summary .track{min-width:2rem}#mini .row{flex-wrap:wrap}}
+@media(forced-colors:active){button,input,textarea{border:2px solid ButtonText}:focus-visible{outline:3px solid Highlight}#guide section[data-active]{border-left:5px solid Highlight}}
+</style>
+</head>
+<body>
+<header>
+  <div class="frame row spread brand">
+    <strong class="row"><img alt="" src="data:image/png;base64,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" width="36" height="36" style="border-radius:50%;background:white">Wren &amp; Reason</strong>
+    <span class="label">HOST · Volume 08</span>
+  </div>
+</header>
+<p role="alert" id="warning" hidden></p>
+<div class="sr" aria-live="polite" aria-atomic="true" id="notice"></div>
+<main class="frame">
+  <div id="landing">
+    <section class="hero">
+      <div>
+        <div class="kicker">Session Companion</div>
+        <h1 id="home" tabindex="-1">Show Me How You Do It</h1>
+        <p class="intro">Sit down with someone of a different age. In 20 minutes, you’ll each show a handy trick and try it the other person’s way.</p>
+        <div class="row">
+          <button id="first">Try session 01 <span aria-hidden="true">→</span></button>
+          <button id="unlock" class="ghost">Enter book code</button>
+        </div>
+      </div>
+      <div class="summary">
+        <strong id="total">0 of 24 complete</strong>
+        <div class="track" aria-hidden="true"><span id="bar"></span></div>
+        <p id="availability">Your first session is open.</p>
+      </div>
+    </section>
+    <section class="catalog" aria-labelledby="heading">
+      <div class="row spread">
+        <h2 id="heading" tabindex="-1">All sessions</h2>
+        <div class="search">
+          <div class="field">
+            <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+            <label for="query" class="sr">Find a session by number, title, trick or material</label>
+            <input id="query" type="search" placeholder="Find a trick or material">
+          </div>
+        </div>
+      </div>
+      <p id="count" role="status"></p>
+      <div id="grid"></div>
+      <div class="panel" id="empty" hidden>
+        <h3>Try another word</h3>
+        <p>Look for an item on your table, or enter a session number.</p>
+        <button id="clearSearch" class="ghost">Show all 24</button>
+      </div>
+    </section>
+  </div>
+  <div id="reader" hidden>
+    <div id="nav" class="row spread">
+      <button id="back" class="plain"><span aria-hidden="true">←</span> All sessions</button>
+      <button id="toCard" class="plain">Tip Card <span aria-hidden="true">↓</span></button>
+    </div>
+    <div id="bookhead">
+      <div class="kicker" id="folio"></div>
+      <h1 id="bookTitle" tabindex="-1"></h1>
+    </div>
+    <div id="workspace">
+      <aside id="side" aria-label="Session timer">
+        <div id="clock" class="panel" tabindex="-1">
+          <h2>Session time left</h2>
+          <span id="left" role="timer" aria-label="Total time remaining">20:00</span>
+          <div class="track" aria-hidden="true"><span id="progress"></span></div>
+          <div id="stage"></div>
+          <div id="next"></div>
+          <div id="handoff" style="margin-top:.45rem;font-weight:bold" hidden></div>
+          <div class="row">
+            <button class="light" id="toggle">Start</button>
+            <button class="outline" id="reset">Reset</button>
+          </div>
+          <button class="plain" style="color:var(--paper)" id="follow">Read this step <span aria-hidden="true">↓</span></button>
+        </div>
+        <p style="margin:.9rem .4rem 0" class="quiet">The timer runs silently, even if you return to the list. Reset returns it to 20:00 and keeps your card.</p>
+      </aside>
+      <div id="guide">
+        <section id="phase0" class="panel" tabindex="-1">
+          <div class="row spread phase-head"><h2>Welcome</h2><strong>2:00</strong></div>
+          <p class="callout" id="prompt"></p>
+          <p><strong>What you need</strong><br><span id="materials"></span></p>
+          <p>Make room for two. Decide who will go first. Either of you can point, talk through a move or watch.</p>
+          <blockquote id="welcome"></blockquote>
+        </section>
+        <section id="phase1" class="panel" tabindex="-1">
+          <div class="row spread phase-head"><h2>Show It</h2><strong>6:00</strong></div>
+          <p>Show your way first. Use these steps if you like.</p>
+          <ol role="list" id="show"></ol>
+          <blockquote id="quote"></blockquote>
+        </section>
+        <section id="phase2" class="panel" tabindex="-1">
+          <div class="row spread phase-head"><h2>Try It</h2><strong>8:00</strong></div>
+          <p>Take the first four minutes to try the moves. Choose a question as you go.</p>
+          <ol role="list" id="try"></ol>
+          <div class="closing" id="trade" tabindex="-1" style="scroll-margin-top:1.25rem">
+            <h3>Halfway through Try It</h3>
+            <p style="margin-top:.65rem">Show a change and let your partner try it.</p>
+          </div>
+        </section>
+        <section id="phase3" class="panel" tabindex="-1">
+          <div class="row spread phase-head"><h2>Swap &amp; Close</h2><strong>4:00</strong></div>
+          <p>Spend two minutes comparing your ways. Let each person pick a move to keep. Use one minute for the card and one for a last look.</p>
+          <dl>
+            <dt>Another way</dt><dd id="swap0"></dd>
+            <dt>What helped</dt><dd id="swap1"></dd>
+            <dt>Keep this one</dt><dd id="swap2"></dd>
+          </dl>
+          <dl class="closing">
+            <dt>Last Look</dt><dd id="last"></dd>
+            <dt>One Thing to Carry Home</dt><dd id="keep"></dd>
+          </dl>
+        </section>
+        <section class="panel" id="tip" tabindex="-1">
+          <div class="row spread phase-head"><h2 id="cardTitle"></h2><strong id="cardPage"></strong></div>
+          <p class="callout" id="cue"></p>
+          <p class="quiet">Your notes save as you type in this browser. You can leave any line blank. Ask before adding a name.</p>
+          <label>Tip<textarea rows="2" maxlength="2000" data-field="0"></textarea></label>
+          <label>Shown by<input type="text" maxlength="160" data-field="1" autocomplete="off"></label>
+          <fieldset>
+            <legend>Three steps</legend>
+            <label><span>1</span><textarea rows="2" maxlength="2000" data-field="2" aria-label="Step 1"></textarea></label>
+            <label><span>2</span><textarea rows="2" maxlength="2000" data-field="3" aria-label="Step 2"></textarea></label>
+            <label><span>3</span><textarea rows="2" maxlength="2000" data-field="4" aria-label="Step 3"></textarea></label>
+          </fieldset>
+          <label>One change I will try<textarea rows="2" maxlength="2000" data-field="5"></textarea></label>
+          <div class="row spread">
+            <span id="saved" aria-live="polite"></span>
+            <button class="plain" id="eraseCard">Clear this card</button>
+          </div>
+          <div class="finish">
+            <p id="doneState"></p>
+            <div class="row">
+              <button id="complete">Mark complete</button>
+              <button class="ghost" id="return">All sessions</button>
+              <button class="plain" id="up">Back to timer <span aria-hidden="true">↑</span></button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div id="mini" hidden>
+      <div class="frame row spread">
+        <span id="compact"></span>
+        <button id="toTimer" class="outline">Timer <span aria-hidden="true">↑</span></button>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="frame row spread">
+    <div>
+      <strong>Wren &amp; Reason</strong> · Eunju Song
+      <p>On a shared device, clear your saved data before you leave.</p>
+    </div>
+    <button class="outline" id="erase">Clear saved data</button>
+  </div>
+</footer>
+<dialog id="access" aria-labelledby="codeTitle" aria-describedby="codeHint">
+  <h2 id="codeTitle">Open all 24 sessions</h2>
+  <p id="codeHint">Find the four-digit code on the Digital Companion page of your HOST book, page 184.</p>
+  <label for="code">Book code</label>
+  <input id="code" type="text" inputmode="numeric" autocomplete="off" aria-describedby="codeHint error" autofocus>
+  <div id="error" role="alert"></div>
+  <div class="row">
+    <button id="cancel" class="ghost">Cancel</button>
+    <button id="submit">Unlock all</button>
+  </div>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+  <h2 id="confirmTitle"></h2>
+  <p id="confirmText"></p>
+  <div class="row">
+    <button id="stop" class="ghost" autofocus>Cancel</button>
+    <button id="yes"></button>
+  </div>
+</dialog>
+<script id="sessions" type="application/json">[{"id":1,"title":"The Cloth Bundle","prompt":"Wrap a book with one soft knot.","materials":"A large square scarf and a small paperback","show":["Spread the scarf like a diamond. Set the book in the middle.","Bring the near point over the book. Tuck the tip under the far edge.","Fold the far point toward you. Turn any extra fabric under.","Lift the two side points. Cross one over the other and tuck it through.","Cross the ends the other way and tuck again. Ease the knot flat."],"quote":"I leave the ends long enough for you to untie it.","swap":["Show me a way to hide the loose tip without lifting the book.","Which move gave you enough cloth for the second crossing?","Try your partner’s way of starting the knot. Which start suits you?"],"last":"If this were a gift, where would you want to find the ends?","keep":"Leave a tail the next person can catch.","cue":"Center the book before you tie the ends.","try":["Turn a point toward you. Can both side corners reach the middle?","Slide the book an inch. Where do the two ends come out even?","Smooth the first flap. What keeps it still as the second comes over?","Try the first crossing. Which end feels natural on top?","Finish the knot and undo it. How loose can you leave it?"],"start":16,"card":20,"welcome":"I’ve got a book to give you and no wrapping paper. Which corner would you pick up first?"},{"id":2,"title":"A Pocket for a Spoon","prompt":"Turn a napkin into a flat pocket.","materials":"A square cloth napkin and a spoon","show":["Lay the napkin flat with one edge facing you.","Fold the bottom edge up about a third of the way.","Flip the napkin over from left to right. Keep the fold near you.","Bring both sides in like doors, overlapping them in the middle.","Turn it faceup again. Slip the spoon handle into the pocket."],"quote":"I keep one palm on the fold while I turn the napkin over.","swap":["Could you show me how you’d make the pocket a little deeper?","What kept the sides from spreading when you flipped it?","Borrow your partner’s grip. Would you use it to set two places?"],"last":"What tells a guest which end of this pocket opens?","keep":"Adjust the pocket to the handle you have.","cue":"Keep the folded band nearest you.","try":["Fold up a shallow band. How much of the handle will it cover?","Turn the napkin over. Where could you hold both layers?","Overlap the sides. What happens if you make the pocket narrower?","Flip it faceup and slide in the spoon. Can you see the whole bowl?","Slide the spoon back out. Which fold would you change for a fork?"],"start":22,"card":26,"welcome":"What if the spoon had a place of its own? Let’s make one right here in the napkin."},{"id":3,"title":"The Towel on the Shelf","prompt":"Size a towel fold to fit a shelf.","materials":"A small hand towel and a sheet of paper","show":["Lay the paper across the table. Its short side is your shelf depth.","Spread the towel beside it with the long edges running away from you.","Fold the far end toward you by one shelf depth, using the paper as a guide.","Fold the near end over it. Tuck in any fabric that sticks out.","Turn the smooth fold toward you. Check the depth against the paper."],"quote":"I take the paper to the shelf first. Then I can fold anywhere.","swap":["Show how you would start with the towel folded in half.","Which part of the paper did you use as your stopping point?","Try both front edges. Which one would you put on display?"],"last":"How could you help someone match the next towel to this one?","keep":"Use a piece of paper to bring a shelf measurement to the table.","cue":"Let one paper edge stand in for the shelf.","try":["Line up one end with the paper. Which edge marks the depth?","Fold to the mark. Would you rather slide the paper or the towel?","Bring up the lower end. Where does it hang over?","Turn the bundle around. Which edge looks smooth from the front?","Unfold it and try again. How would a shallower shelf change your fold?"],"start":28,"card":32,"welcome":"My towels always hang over the edge. Would you show me how you decide where to fold?"},{"id":4,"title":"A Stripe in the Spotlight","prompt":"Bring a favorite stripe to the front.","materials":"A square scarf with a colorful border","show":["Point one corner toward you. Pick a patch of color near that point.","Keep the color face down. Fold the far corner almost to the near one.","Roll the long folded edge toward you. Stop just short of the patch.","Turn the last point up over the roll to show the color.","Lay the scarf across the table with that point facing your partner."],"quote":"That little bit of blue is the reason I keep this scarf.","swap":["Can you fold from a different corner to bring out another color?","How did you know when to stop rolling?","Copy your partner’s last turn. Which part of the pattern will you keep?"],"last":"Which two folds would you use to show both sides of this scarf?","keep":"Choose the bit you want to see before you make the first fold.","cue":"Stop rolling just before the detail you like.","try":["Choose a stripe near one tip. Which way should it face before you fold?","Bring the points together. How much of a gap leaves your detail clear?","Roll one turn. Would a wider roll change the pattern you see?","Flip up the tip. What would you like to show a little more of?","Turn the scarf around. What catches your partner’s eye first?"],"start":34,"card":38,"welcome":"See that narrow stripe? Let’s see if we can make it the first thing you notice."},{"id":5,"title":"A Shirt You Can Spot","prompt":"Roll a T-shirt with the design showing.","materials":"A T-shirt with a design near the collar","show":["Lay the shirt face down with the collar away from you.","Fold each sleeve toward the middle so the sides run straight.","Roll from the bottom hem toward the collar.","Pause near the top. Lift the roll a little to find the design.","Finish with the design facing up. Rest the loose edge underneath."],"quote":"A glimpse of the lettering saves me a whole drawer of unrolling.","swap":["If the picture sits low on the shirt, which end would you roll first?","What let you see the print without undoing the roll?","Try the other starting edge. Which way will you put the shirt away?"],"last":"How little of the design do you need to tell this shirt from another?","keep":"Start rolling at the end farthest from the detail you want to see.","cue":"Put the loose edge under the finished roll.","try":["Find the design. Which end of the shirt is it closest to?","Turn the shirt over. How wide a strip of the front do you need?","Fold in both sleeves. Is any of the lettering folded under?","Roll toward the collar. Where does the first bit of color appear?","Turn the roll a little. Can you spot the shirt from across the table?"],"start":40,"card":44,"welcome":"Imagine opening a drawer full of shirts this color. How would you find this one?"},{"id":6,"title":"A Case for the Set","prompt":"Keep a sheet in its matching pillowcase.","materials":"A pillowcase and a folded flat sheet","show":["Lay the case flat with the opening toward you.","Fold the sheet into a stack a little narrower than the opening.","Turn the rim of the case back to make a wide cuff.","Slide the sheet in against the closed end. Smooth the cuff back out.","Fold the empty part of the case under the stack."],"quote":"I turn the cuff back so I can tell when I’ve caught both layers.","swap":["Can you show me how you’d put the case over the stack instead?","What gave the corners enough room to slide in?","Use your partner’s way to close the bundle. Which edge stays put?"],"last":"What part of the pattern would tell you which bed this set fits?","keep":"Leave a little space on both sides of the folded sheet.","cue":"Turn the opening back to make a cuff.","try":["Feel along the rim. Where do the two layers come apart?","Make a cuff. How wide does it need to be to stay open?","Set the sheet on top. Will it fit with room for your hand?","Ease it inside. Is one corner of the sheet stopping short?","Fold the flap under. Which side would you want facing out?"],"start":46,"card":50,"welcome":"I’d like to pull out a whole set at once. Want to help me put the pieces together?"},{"id":7,"title":"A Cup for Paper Scraps","prompt":"Fold a square into a cup for dry scraps.","materials":"Two large squares of plain paper","show":["Fold one square into a triangle. Set the long edge nearest you.","Fold the left corner to the right slope so the flap has a level top.","Bring the right corner across to the left end of that level edge.","Fold one top point down in front and the other down in back.","Ease the two sides apart at the rim. Hold the cup in your palm."],"quote":"I watch the top of that first flap. It tells me where the next corner goes.","try":["Fold your square diagonally. Which edge will you keep close to you?","Swing one corner across. Where does the flap look level?","Cross the second flap. Can you feel where the two top edges meet?","Separate the points. Which way would you fold the first one?","Open the rim a little. How do you like to hold the cup?"],"swap":["Can you show me how you would start from the right?","Which edge did you follow when you brought the second corner over?","Try my way of opening the rim. Which finger would you use next time?"],"last":"Where would a little cup of paper scraps come in handy?","keep":"Use the first flap as a guide for the second.","cue":"Keep the top of the first flap level.","start":52,"card":56,"welcome":"These little bits of paper need a home. What can we make from a single square?"},{"id":8,"title":"A Place Card That Stands","prompt":"Make a name stand up on its own.","materials":"Two blank index cards and a broad marker","show":["Lay a card flat with a long edge toward you.","Bring the two long edges together and press the fold.","Open the card flat again. Keep the crease running left to right.","Write a name on the lower half. Keep the tops of the letters near the crease.","Raise the fold like a roof. Spread the two long edges on the table."],"quote":"I write the name while the card is flat. Then I lift it by the roof.","try":["Turn your card sideways. Which two edges will rest on the table?","Match those edges. Where do you like to start pressing the fold?","Lay it open again. How much room do you have below the fold?","Write a name or a nickname. Which letter needs the most space?","Stand it up. How wide a base keeps the name easy to read?"],"swap":["How would you fold the card if you wanted a taller sign?","What made the name easy to read from the other seat?","Try the angle your partner chose. Where would you put this card?"],"last":"What would you write on the side facing the person in that seat?","keep":"Leave a little air between the name and the fold.","cue":"Put the tops of the letters near the fold.","start":58,"card":62,"welcome":"Where would you sit if you saw your name across the table? Let’s make a sign for that spot."},{"id":9,"title":"The Accordion Grocery List","prompt":"Fold a list to show one aisle at a time.","materials":"Two sheets of paper and a broad marker","show":["Lay a sheet sideways. Fold the right third over the middle.","Fold the left third behind the middle. Look for a Z from the side.","Open the sheet. Write three stops, one per panel, in order from the left.","Add one item per stop, such as apples, bread or milk.","Fold the sheet back into a Z with the first stop facing you."],"quote":"I put the bakery in the middle. It’s on my way to the milk.","try":["Lay out your sheet. How wide would you like each list to be?","Fold one end forward and one back. Can you see the Z from the side?","Spread the panels out. Which three sections would you visit in order?","Write a sample item in each panel. Which word takes the most room?","Make the Z again and turn it over. Which stop is on display now?"],"swap":["Can you show me how to put the last stop on the outside of the stack?","What helped you flip from one part of the list to the next?","Try the folds in reverse. Which stop would you put on the front?"],"last":"What would you put on the back for the trip home?","keep":"Fold the other panels behind the list you need.","cue":"Give each stop its own panel.","start":64,"card":68,"welcome":"I keep going back for the milk. What order would you put the aisles in?"},{"id":10,"title":"A Pocket for the Page","prompt":"Fold a bookmark that hugs a page corner.","materials":"Two paper squares and a paperback","show":["Fold a square diagonally. Set the triangle with its long side nearest you.","Fold both lower corners up to the top point, then unfold just those two folds.","Bring only the front top point down to the middle of the long edge.","Raise the two side corners again. Tuck both tips behind the front flap.","Turn the pocket to fit over the top corner of a page and slip it on."],"quote":"I leave a little room under that flap until both tips are in.","try":["Make your triangle. Can you separate the two layers at the top?","Fold the sides up and back out. Where do the creases meet?","Fold the front tip to the base. Where can you lift the flap for a tuck?","Tuck one side in at a time. Which one slides in more easily?","Try it on a page corner. Where might you ease a tight fold?"],"swap":["Will you show me how you hold the pocket open for the last tip?","Which crease helped you find the middle of the long edge?","Use your partner’s tuck. Which page corner would you mark with it?"],"last":"What part of the bookmark is easiest to spot in a closed book?","keep":"Lift the front flap a bit to give the tips room to slide.","cue":"Fold down only the front point.","start":70,"card":74,"welcome":"I’m halfway through this book. Let’s mark the spot without turning down the page."},{"id":11,"title":"Four Equal Spaces","prompt":"Fold a strip into four equal sections.","materials":"Two long strips of scrap paper","show":["Lay a strip across the table and bring its short ends together.","Pinch the bend, then open the strip flat to find the center line.","Bring the left end to that line and crease the fold.","Bring the right end in to meet it, as if closing a pair of doors.","Open both doors and run a finger across the four spaces."],"quote":"I like that little doorway in the middle. It tells me when to stop.","try":["Match the ends of your strip. Which hand keeps them together?","Open the strip. Would a deeper crease make the center easier to spot?","Fold one end to the middle. Which edge helps you keep the fold straight?","Bring the other end in. How do the two doors meet?","Unfold both ends. Where would you place a dot in each of the four spaces?"],"swap":["How would you make quarters by folding the strip in half twice?","Which way gave you a clearer line through the middle?","Try your partner’s fold. Where could you use four even spaces?"],"last":"What would you put in the four spaces on a shopping list?","keep":"To space four marks evenly, put one in the middle of each section.","cue":"Fold both short ends to the same line.","start":76,"card":80,"welcome":"We have one strip and four ideas to write on it. How much space can we give each one?"},{"id":12,"title":"A Letter That Fits","prompt":"Use an envelope to size a letter fold.","materials":"Two letter sheets and a No. 10 envelope","show":["Lay a sheet upright. Set the closed envelope across its bottom edge.","Slide the envelope down so just a quarter inch sticks out below the sheet.","Pinch the paper at the envelope’s top edge. Move the envelope aside.","Fold the bottom up at your mark, then fold the top down over it.","Slip the folded letter into the envelope with a smooth edge first."],"quote":"I leave a little wiggle room so the letter comes back out easily.","try":["Set the envelope across your sheet. Which way leaves room on each side?","Leave a sliver showing below the sheet. Is it even all the way across?","Mark the fold with a pinch. Would a pinch at each side help?","Fold up, then down. Does the top flap lie within the folded letter?","Slide the letter in. Which edge is easy to catch when you take it out?"],"swap":["How would you size the folds by eye before reaching for the envelope?","What kept the sides of the letter lined up as you folded?","Try the other way of sliding it in. Which edge would you lead with?"],"last":"How could you leave just enough of a flap for a fingertip to lift?","keep":"Use the envelope itself to leave room for a letter to slide.","cue":"Allow a little space inside the envelope.","start":82,"card":86,"welcome":"Here’s a letter and the envelope it needs to fit. Which one would you pick up first?"},{"id":13,"title":"A Deal for Two","prompt":"Deal two hands without losing your place.","materials":"Six playing cards and two coasters","show":["Put a coaster in front of each of you. Hold the cards face down.","Slide one card toward your partner. Let it touch the coaster.","Send the next one to your own coaster.","Repeat, leaving a strip of each earlier card in view.","Pause after five cards. Deal the last one to the shorter row."],"quote":"When the doorbell rings, I let the two rows remember whose turn it is.","swap":["Show how you’d deal with the deck resting flat on the table.","Did the coasters or the exposed edges tell you where to go next?","Try your partner’s spacing. How much of each card will you leave in view?"],"last":"If you paused halfway through a deal, what would help you pick it up again?","keep":"Leave a strip of each card showing so you can count at a glance.","cue":"Fan each hand toward its own coaster.","try":["Set out two coasters. Which one would you start with?","Slide one card to each. How far apart would you put the rows?","Overlap the next pair. Can you see four edges?","Stop after one more card. Which row is waiting for a card?","Finish both hands. How would you gather yours in one sweep?"],"start":88,"card":92,"welcome":"Imagine someone knocks while we’re dealing. What would tell us whose card comes next?"},{"id":14,"title":"A Tab for Tomorrow","prompt":"Leave a starter tab on a roll of tape.","materials":"A roll of paper masking tape","show":["Find the end of the tape. Peel back about two inches.","Hold the strip out from the roll with the sticky side up.","Bend the very tip back so a little adhesive meets itself.","Press the doubled tip flat to make a tab.","Wind the strip back onto the roll. Leave the tab sticking out."],"quote":"That tiny flag is a favor I do for myself before I put the tape away.","swap":["Can you turn down just one corner to make a triangle?","Which shape was easier to find by touch?","Try lifting your partner’s tab. What size would you leave on the roll?"],"last":"What else comes on a roll that could use a starting tab?","keep":"Fold the sticky faces together to leave a smooth grip.","cue":"Leave the doubled tip clear of the roll.","try":["Peel back a little tape. Can you hold the roll steady on the table?","Turn the sticky side up. Where would you like the fold?","Bend the tip back. Can you feel the smooth part on both sides?","Flatten the tab. How wide a grip feels comfortable?","Wind it back and turn the roll. How did you find the end this time?"],"start":94,"card":98,"welcome":"I’m always hunting for the end of the tape. Would you leave me a clue?"},{"id":15,"title":"A Recipe That Stays Open","prompt":"Prop a cookbook open with a soft weight.","materials":"A paperback cookbook and a pair of clean socks","show":["Open the cookbook to a page near the front. Let it rest on the table.","Notice which side starts to lift when you let go.","Fold the socks flat and lay them across that page’s bottom margin.","Nudge them toward the outer corner until the page stays flat.","Slide the socks aside to turn a page. Put them back below the print."],"quote":"It took me a while to notice that only one side needed help.","swap":["Where could you set the socks if the recipe ran all the way to the bottom?","What kept the page flat without hiding the ingredients?","Use your partner’s placement. Which corner would you choose next time?"],"last":"How would you move the weight to read a note in the margin?","keep":"A soft weight near the outer edge can hold a curling page.","cue":"Watch which page lifts before adding weight.","try":["Open near the back. Which page wants to turn by itself?","Try the socks at the bottom. Can you read the last line?","Move them a little farther out. Where do they hold the page best?","Turn one leaf. Which hand would you like to have available?","Try a page in the middle. Do you still need the weight?"],"start":100,"card":104,"welcome":"I need this page to stay open while I read. Which side is trying to close?"},{"id":16,"title":"A Tray Within Reach","prompt":"Slide a tray with two cups on it.","materials":"A small tray and two empty plastic cups","show":["Set the tray flat between you. Leave it on the table.","Place a cup near each end. Point out the spaces left for hands.","Move both cups toward the middle, a little apart.","Rest your palms against opposite edges. Slide the tray halfway across.","Pause while your partner takes the edges and slides it the rest of the way."],"quote":"I wait for your hands to arrive before mine leave.","swap":["Could you turn the tray sideways and show a shorter handoff?","Where did you have room to take hold without bumping a cup?","Try your partner’s signal. Which word or gesture felt clear?"],"last":"What would you change on a small table with very little room to slide?","keep":"Agree on the stopping place before you slide the tray.","cue":"Give each person an empty edge to hold.","try":["Face the tray the long way. Can you both reach an edge?","Set the cups apart. How much space do you want for your hands?","Bring the cups inward. Where can they sit without touching?","Slide the tray slowly. Where does your partner want you to stop?","Trade places at the edges. What could signal that it’s time to let go?"],"start":106,"card":110,"welcome":"I’d like to pass you the tray. Let’s find a spot where we can both reach it."},{"id":17,"title":"Errands in a Row","prompt":"Sort mail into a row you can scan.","materials":"Three empty envelopes and a broad marker","show":["Write a different errand in the upper left corner of each envelope.","Lay one envelope flat with the word facing you.","Set the next one on top, a little lower so the first word shows.","Add the third the same way. Read all three words from your seat.","Slide the middle envelope out, then slip it back under the top one."],"quote":"The word in the corner tells me what to grab on the way out.","swap":["Can you stack them sideways with the words still showing?","Which corner made the row easiest to scan from your seat?","Try the other layout. Which one would you use by the door?"],"last":"Which errand would you leave in front for tomorrow morning?","keep":"Put every label in the same corner so you can see the whole list.","cue":"Leave a band of writing above each layer.","try":["Pick three errands. Which label is longest?","Place the first envelope. Can you read it from where you sit?","Add another below it. How much space does the first label need?","Layer the last one. Can you spot all three words without moving a thing?","Pull out one errand. Where will you put it when it’s done?"],"start":112,"card":116,"welcome":"The library books go back today. Can we make that errand easy to see at a glance?"},{"id":18,"title":"The Last Few Scraps","prompt":"Sweep paper bits into a folded chute.","materials":"Two sheets of paper and a few paper scraps","show":["Crease one sheet lengthwise, then open it nearly flat.","Lay a long edge beside the paper bits. Hold the edge down.","Use the other sheet like a broom to slide the bits onto the first.","Lift both long sides so the bits settle into the crease.","Tip one end toward your partner’s cupped hands. Let the bits slide out."],"quote":"I move the paper right up to the scraps so they have less ground to cover.","swap":["Could you gather the bits by sliding the folded sheet under them?","What kept the last little scrap from slipping underneath?","Try the other sweep. Which sheet would you fold for the next pass?"],"last":"Where could you use a paper chute to put things back in a box?","keep":"Press the paper edge flat before you sweep toward it.","cue":"Lift the sides only after the last sweep.","try":["Make a shallow crease. Which side of the fold sits low?","Press one edge flat. Where is there a gap under the paper?","Sweep with the other sheet. Would a folded edge make it stiffer?","Raise both sides. How narrow a channel holds all the scraps?","Tip the paper gently. At what angle do the scraps begin to move?"],"start":118,"card":122,"welcome":"The last few scraps keep getting away. How would you scoop them up with paper?"},{"id":19,"title":"A Ribbon Ready to Unroll","prompt":"Wind ribbon around a card for storage.","materials":"A yard of wide ribbon and an index card","show":["Turn the card so a long edge faces you.","Lay one end of the ribbon across the middle, from top to bottom.","Hold that end in place. Wind the ribbon the short way around the card.","Guide each new layer over the last one. Leave a short tail.","Slip the tail under the last loop with just the tip showing."],"quote":"I leave enough ribbon peeking out to catch with two fingers.","try":["Set the ribbon on the card. Where would you like to start winding?","Hold the first end down. Which hand would you like to use to wind?","Wrap the card once. How loosely can you wind it and keep it flat?","Add the next few turns. What tells you the ribbon has a twist?","Tuck the tail and pull it out again. How much do you want to leave out?"],"swap":["Could you show me a way to turn the card while the ribbon stays still?","What helped the ribbon lie flat as it went around the edge?","Borrow your partner’s way of tucking the tail. How does it unwind?"],"last":"How would you store a second color on the same card?","keep":"Leave a short ribbon tip showing for the next person.","cue":"Wrap the short way around a stiff card.","start":124,"card":128,"welcome":"I’d like this ribbon to lie flat the next time I need it. Shall we wind it together?"},{"id":20,"title":"Receipts in Date Order","prompt":"File receipts so the newest is on top.","materials":"Three sample receipts and a small box","show":["Spread out three receipts with different dates. Use made-up examples.","Turn each one so you can read the date from your seat.","Put the oldest in the box with the date face up.","Lay the middle one on top, then add the newest.","Lift the top two together to show how to reach the oldest slip."],"quote":"I start with the year. January can come after December in this box.","try":["Lay the slips side by side. Where did each store print the date?","Turn the dates toward you. Would you like them along the same edge?","Find the oldest slip. Which part of the date did you look at first?","Stack the next two in order. Which one will you see when you open the box?","Take out the middle slip. What helps you put it back in its place?"],"swap":["How would you arrange the slips if you needed the oldest one for a return?","What made a short slip easy to find under a long one?","Try your partner’s order. Which slip would you want to see first at home?"],"last":"Where would you put a wide receipt that hides all the shorter ones?","keep":"Put the slip you expect to reach for first on top.","cue":"Turn all the dates toward the same seat.","start":130,"card":134,"welcome":"I need the slip from yesterday. Where would you look for it in this box?"},{"id":21,"title":"A Stack That Comes Apart","prompt":"Nest empty tubs so each lifts out easily.","materials":"Three plastic tubs in different sizes","show":["Set the open tubs in a row with the largest on your left.","Lower the middle tub into the largest, leaving its rim in reach.","Lift it by the rim. Nest it again if it lifts easily, or set it aside.","Try the smallest tub inside the middle one without pressing down.","Take the tubs out one at a time, starting with the smallest."],"quote":"I want to be able to pick up one tub without bringing the whole stack along.","try":["Line up the tubs. Which two look as if they might fit together?","Lower one inside the other. How much of the inner rim can you see?","Lift the inner tub. Does the outer one try to come along?","Try a different pair. Where is there space for your fingertips?","Build a loose stack. Which tub would you leave on its own?"],"swap":["Could you show me a different spot for the tub you use most often?","Where did a little extra space make a big difference?","Try your partner’s stack. Which rim is easiest to grasp?"],"last":"Which two tubs would you reach for together on a busy morning?","keep":"Give every nested tub a rim you can reach.","cue":"Leave a snug tub beside the stack.","start":136,"card":140,"welcome":"I like it when just one tub comes out of the cupboard. Let’s find a pair that slides apart."},{"id":22,"title":"Socks Without a Knot","prompt":"Pair socks with a single cuff fold.","materials":"A clean pair of soft crew socks","show":["Lay the socks one on top of the other, with both heels facing up.","Match the two cuffs and smooth the toes away from you.","Open just the cuff of the top sock.","Turn a little of that cuff inside out over both socks.","Lift the pair by the folded band and show how the toes hang loose."],"quote":"I turn down just a little collar. The rest can hang straight.","try":["Stack the socks. Would you rather line up the heels or the toes first?","Bring the cuffs together. Which one feels easier to open?","Lift the top cuff. Can you feel the other sock underneath?","Turn the cuff over both socks. How small a fold will hold the pair?","Undo the fold. Where did you find a loose edge to lift?"],"swap":["How would you keep these together without turning a cuff?","What made it easier to catch both socks in the fold?","Try the fold you just saw. How would you lay the pair in a drawer?"],"last":"What part of a patterned sock would you like to see in the drawer?","keep":"Turn down only enough cuff to hold the socks together.","cue":"Let the toes hang loose below the fold.","start":142,"card":146,"welcome":"How do you keep two socks together from the laundry basket to the drawer?"},{"id":23,"title":"A Tote That Folds Flat","prompt":"Leave a handle out to open a folded tote.","materials":"An empty, soft cloth shopping bag","show":["Lay the tote flat with its handles pointing away from you.","Bring the two sides in toward the middle to make a long strip.","Fold the handles down on top of the strip.","Fold the bottom third of the strip up over the middle third.","Lift one handle out of the way and fold the bottom up again. Leave a loop out."],"quote":"I like a little handle sticking out. One tug and I know which end opens.","try":["Flatten the bag. Where does the fabric bunch up?","Fold the sides in. Would a wider strip fit the space you have in mind?","Lay the handles down. Which one will be easier to reach?","Fold the bottom third up. Can you still see the tops of both handles?","Leave a loop out as you finish. How does the tote open when you pull it?"],"swap":["Can you show me a way to fold this bag with both handles tucked away?","Which fold helped keep the handles from tangling?","Try the other fold. Would you keep a loop out for a bag in a deep drawer?"],"last":"Where would you want the loop if the tote sat in a deep basket?","keep":"Leave a loop where you can find it by touch.","cue":"Save one handle for the final fold.","start":148,"card":152,"welcome":"Imagine reaching into a basket for this bag. What would you like to find first?"},{"id":24,"title":"A Head Start on the Puzzle","prompt":"Save the puzzle edges for the next pair.","materials":"A small boxed jigsaw puzzle and a large envelope","show":["Lay the pieces of a small jigsaw puzzle picture side up.","Find the four corners. Trace the two straight sides of one.","Slide pieces with one straight side into a row beside the corners.","Put the row of pieces in the envelope, then tuck the corners in on top.","Lay the envelope on top of the other pieces in the puzzle box."],"quote":"When we open this again, the four corners will be waiting for us.","try":["Spread the pieces out. Would you like the picture or the plain side up?","Find a corner. Which two sides could meet the edges of the box?","Slide out the border pieces. Does looking along a row help?","Fill the envelope. Which pieces would you like to pull out first?","Set it in the box. How will the next pair know where to start?"],"swap":["How would you group a few pieces by picture instead of by shape?","What helped you spot a straight edge in the middle of a busy picture?","Try your partner’s idea. Which group would you save for next time?"],"last":"What small favor would you like to find when you open a puzzle box?","keep":"Put the corners in last so they come out first.","cue":"Save the corners for the top of the pile.","start":154,"card":158,"welcome":"Someone else will open this box tomorrow. How could we give them a head start?"}]</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), all=selector=>Array.from(document.querySelectorAll(selector));
+const data=JSON.parse($('sessions').textContent);
+const fields=all('[data-field]');
+const names=['Welcome','Show It','Try It','Swap & Close'], ends=[120,480,960,1200], lengths=[120,360,480,240];
+const key='wr.host.vol08.v1';
+const blank=()=>({open:false,done:{},cards:{},timers:{},last:0});
+const fresh=()=>({ms:1200000,at:0});
+const pad=n=>String(n).padStart(2,'0'), time=n=>pad(Math.floor(n/60))+':'+pad(n%60);
+const set=(id,s)=>{if($(id).textContent!==s)$(id).textContent=s;};
+const jump=id=>{$(id).focus();$(id).scrollIntoView({block:'start'});if(id.startsWith('phase')||id==='tip'||id==='trade'){mini();$(id).scrollIntoView({block:'start'});}};
+const announce=s=>set('notice',s);
+function warn(){
+  set('warning','This browser can’t save your changes. Keep this tab open and copy any notes you want to keep.');
+  $('warning').hidden=false;
+}
+function read(){
+  try{
+    let d=JSON.parse(localStorage.getItem(key));
+    if(d&&d.cards&&d.timers&&d.done&&typeof d.open==='boolean')return d;
+  }catch{warn()}
+  return blank();
+}
+let state=read(), id=0, pending=0, previous=-1, previousCue="", confirmAction=null;
+const isOpen=n=>n===1||state.open;
+const count=()=>data.filter(s=>state.done[s.id]).length;
+function save(){
+  try{
+    localStorage.setItem(key,JSON.stringify(state));
+    $('warning').hidden=true;
+    return true;
+  }catch{warn();return false}
+}
+function remaining(t){
+  return Math.max(0,Math.min(t.ms,t.ms-(t.at?Math.max(0,Date.now()-t.at):0)));
+}
+const clock=n=>state.timers[n]||fresh();
+function drawStatus(){
+  set('total',count()+' of 24 complete');
+  $('bar').style.width=(100*count()/24)+'%';
+  set('availability',state.open?'All 24 sessions are open.':'Your first session is open.');
+  $('unlock').hidden=state.open;
+  const prev=Number(state.last), resume=data[prev-1]&&isOpen(prev);
+  $('first').firstChild.textContent=(resume?'Return to session '+pad(prev):'Try session 01')+' ';
+}
+function buildGrid(){
+  data.forEach(s=>{
+    const card=document.createElement('article');
+    card.className='panel card';
+    card.id='entry'+s.id;
+    card.innerHTML='<div class="row spread"><span class="number"><span class="sr">Session </span>'+pad(s.id)+'</span><span class="row meta"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.8"/><path d="M12 5V12L16 15"/></svg>20 min</span></div><h3></h3><p></p><p class="tools"><strong>What you need</strong><br><span></span></p><div class="flag" hidden></div><div class="running" hidden></div><button id="open'+s.id+'"></button>';
+    card.querySelector('h3').textContent=s.title;
+    card.querySelector('p').textContent=s.prompt;
+    card.querySelector('.tools span').textContent=s.materials;
+    card.querySelector('button').onclick=()=>enter(s.id);
+    $('grid').append(card);
+  });
+}
+function updateList(){
+  drawStatus();
+  data.forEach(s=>{
+    const n=s.id, btn=$('open'+n), flag=$('entry'+n).querySelector('.flag');
+    const open=isOpen(n), done=state.done[n], hasNotes=state.cards[n]?.some(x=>x);
+    flag.hidden=!(done||hasNotes);
+    flag.textContent=[done?'✓ Complete':'',hasNotes?'Card saved':''].filter(Boolean).join(' · ');
+    const label=open?'Open session':'Locked · Enter code';
+    btn.className=open?'':'ghost';
+    btn.textContent=label+(open?'  →':'');
+    btn.setAttribute('aria-label',label+' '+pad(n)+', '+s.title);
+  });
+  filter();listTimes();
+}
+function listTimes(){
+  data.forEach(s=>{
+    const t=clock(s.id), el=$('entry'+s.id).querySelector('.running'), seconds=Math.ceil(remaining(t)/1000);
+    el.hidden=seconds===1200&&!t.at;
+    const label=seconds===0?'Time':(t.at?'Running · ':'Paused · ')+time(seconds);
+    if(!el.hidden&&el.textContent!==label)el.textContent=label;
+  });
+}
+function filter(){
+  const q=$('query').value.trim().toLowerCase();
+  let shown=0;
+  data.forEach(s=>{
+    const match=!q||(/^\d+$/.test(q)?Number(q)===s.id:[s.title,s.prompt,s.materials].join(' ').toLowerCase().includes(q));
+    $('entry'+s.id).hidden=!match;
+    if(match)shown++;
+  });
+  set('count',q?shown+' '+(shown===1?'session':'sessions')+' found':'Choose a session by what you have on hand.');
+  $('empty').hidden=shown>0;
+}
+$('query').oninput=filter;
+$('clearSearch').onclick=()=>{$('query').value='';filter();$('query').focus();};
+function askCode(n){
+  pending=n;
+  $('code').value='';
+  set('error','');
+  $('code').removeAttribute('aria-invalid');
+  $('access').showModal();
+  $('code').focus();
+}
+function unlock(){
+  if($('code').value.trim()!=='4108'){
+    set('error','That code didn’t match. Check the four digits on page 184 and try again.');
+    $('code').setAttribute('aria-invalid','true');
+    $('code').select();$('code').focus();
+    return;
+  }
+  state.open=true;save();
+  $('access').close();$('code').value='';
+  updateList();announce('All 24 sessions are open.');
+  if(pending)enter(pending);
+  else jump('heading');
+}
+$('first').onclick=()=>enter(data[Number(state.last)-1]?Number(state.last):1);
+$('unlock').onclick=()=>askCode(0);
+$('cancel').onclick=()=>$('access').close();
+$('submit').onclick=unlock;
+$('code').onkeydown=e=>{if(e.key==='Enter')unlock();};
+$('code').oninput=()=>{set('error','');$('code').removeAttribute('aria-invalid');};
+function steps(name,lines){
+  $(name).replaceChildren();
+  lines.forEach(line=>{const li=document.createElement('li');li.textContent=line;$(name).append(li);});
+}
+function displayCard(){
+  fields.forEach((f,i)=>{f.value=state.cards[id]?.[i]||'';});
+  set('saved',fields.some(f=>f.value)?'Saved in this browser.':'');
+}
+fields.forEach(f=>f.oninput=()=>{
+  if(!id)return;
+  state.cards[id]=fields.map(el=>el.value);
+  set('saved',save()?'Saved in this browser.':'Copy these notes before you close the tab.');
+});
+function status(){
+  const done=!!state.done[id];
+  set('doneState',(done?'Session '+pad(id)+' complete. ':'')+count()+' of 24 complete.');
+  set('complete',done?'Mark incomplete':'Mark complete');
+  $('complete').setAttribute('aria-pressed',String(done));
+}
+$('complete').onclick=()=>{
+  state.done[id]=!state.done[id];save();status();announce($('doneState').textContent);
+};
+function enter(n){
+  if(!data[n-1])return;
+  if(!isOpen(n)){askCode(n);return;}
+  id=n;previous=-1;previousCue="";
+  state.last=id;save();
+  const s=data[id-1];
+  $('landing').hidden=true;$('reader').hidden=false;
+  document.body.classList.add('in-session');
+  document.title=s.title+' | HOST · Volume 08';
+  set('folio','Session '+pad(id)+' · Page '+s.start);
+  set('bookTitle',s.title);set('prompt',s.prompt);set('welcome','“'+s.welcome+'”');set('materials',s.materials);
+  steps('show',s.show);set('quote','“'+s.quote+'”');steps('try',s.try);
+  s.swap.forEach((line,i)=>set('swap'+i,line));
+  set('last',s.last);set('keep',s.keep);set('cue',s.cue);
+  set('cardTitle','Tip Card '+pad(id));set('cardPage','Page '+s.card);
+  displayCard();status();paint();
+  $('bookTitle').focus();window.scrollTo(0,0);mini();
+}
+function leave(top=false){
+  const old=id;
+  id=0;$('mini').hidden=true;
+  document.body.classList.remove('in-session');
+  $('reader').hidden=true;$('landing').hidden=false;
+  document.title='Show Me How You Do It | HOST · Volume 08';
+  updateList();
+  if(top||!old||$('entry'+old).hidden){$('home').focus();window.scrollTo(0,0);}
+  else{$('open'+old).focus();$('entry'+old).scrollIntoView({block:'center'});}
+}
+$('back').onclick=$('return').onclick=()=>leave();
+$('toCard').onclick=()=>jump('tip');
+$('toTimer').onclick=$('up').onclick=()=>jump('clock');
+function mini(){
+  const above=id&&$('clock').getBoundingClientRect().bottom<15;
+  $('mini').hidden=!above;
+}
+window.addEventListener('scroll',mini,{passive:true});
+window.addEventListener('resize',mini);
+function paint(){
+  if(!id){listTimes();return;}
+  const t=clock(id), seconds=Math.ceil(remaining(t)/1000), elapsed=1200-seconds;
+  const phase=ends.findIndex(end=>end>elapsed), finished=seconds===0;
+  const label=finished?'Time':names[phase]+' · '+time(ends[phase]-elapsed);
+  set('left',time(seconds));set('stage',label);
+  set('next',finished?'Take a last look together.':phase===3?'Next up · Time':'Next up · '+names[phase+1]+' '+time(lengths[phase+1]));
+  $('progress').style.width=elapsed/12+'%';
+  set('toggle',finished?'Start again':t.at?'Pause':seconds===1200?'Start':'Resume');
+  const cue=phase===2?(seconds>480?'First turn':'Trade roles'):phase===3?(seconds>120?'Compare your ways':seconds>60?'Pick a tip':'Last Look'):'';
+  $('handoff').hidden=!cue;
+  set('handoff',cue);
+  const brief=cue?cue+' · '+time(ends[phase]-elapsed):label;
+  set('compact',finished?'Time':(t.at?'':seconds===1200?'Ready · ':'Paused · ')+brief);
+  if(cue&&cue!==previousCue&&previous===phase)announce(names[phase]+'. '+cue+'.');
+  previousCue=cue;
+  if(previous!==phase){
+    for(let i=0;i<4;i++)$('phase'+i).toggleAttribute('data-active',phase===i);
+    if(previous>=0)announce(finished?'Time. Your 20 minutes are up.':names[phase]+'. '+lengths[phase]/60+' minutes.');
+    previous=phase;
+  }
+}
+$('follow').onclick=()=>jump(previousCue==='Trade roles'?'trade':'phase'+(previous===-1?3:previous));
+$('toggle').onclick=()=>{
+  const t=clock(id), ms=remaining(t);
+  const pause=t.at&&ms>0;
+  state.timers[id]={ms:ms||1200000,at:pause?0:Date.now()};
+  save();paint();announce((pause?'Paused. ':'Running. ')+$('stage').textContent);
+};
+$('reset').onclick=()=>{
+  state.timers[id]=fresh();
+  save();paint();announce('Timer reset to 20 minutes.');
+};
+function confirmDialog(title,text,action,callback){
+  set('confirmTitle',title);set('confirmText',text);set('yes',action);
+  confirmAction=callback;
+  $('confirm').showModal();$('stop').focus();
+}
+$('stop').onclick=()=>$('confirm').close();
+$('yes').onclick=()=>{$('confirm').close();confirmAction();};
+$('eraseCard').onclick=()=>confirmDialog('Clear Tip Card '+pad(id)+'?','This erases just the six entries on this card. Your timer and progress will stay as they are.','Clear card',()=>{
+  delete state.cards[id];save();displayCard();announce('This card is now blank.');fields[0].focus();
+});
+$('erase').onclick=()=>confirmDialog('Clear saved data?','This removes the notes, timers and completion marks for all 24 sessions in this browser. You’ll need the code to reopen sessions 02 through 24. This can’t be undone.','Clear everything',()=>{
+  state=blank();$('query').value='';$('code').value='';fields.forEach(f=>f.value='');
+  let cleared=true;
+  try{localStorage.removeItem(key);$('warning').hidden=true;}catch{warn();cleared=false;}
+  leave(true);announce(cleared?'Saved data cleared. Session 01 is open.':'Check your browser settings. Stored entries may remain.');
+});
+window.addEventListener('storage',e=>{
+  if(e.key!==key&&e.key!==null)return;
+  state=read();
+  if(!e.newValue||!isOpen(id)&&id){
+    $('access').close();$('confirm').close();fields.forEach(f=>f.value='');leave(true);announce('Data cleared in another tab.');return;
+  }
+  if(state.open&&$('access').open)$('access').close();
+  if(id){displayCard();status();paint();}
+  else updateList();
+});
+buildGrid();updateList();
+setInterval(()=>{if(!document.hidden)paint();},250);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint();});
+</script>
+</body>
+</html>
